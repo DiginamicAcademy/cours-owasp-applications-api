@@ -28,5 +28,6 @@ application FastAPI.
 
 ## État du module
 
-Le séquençage du parcours est en cours d'analyse. Le sommaire détaillé du
-module sera publié ici une fois validé ; aucun chapitre n'est encore rédigé.
+Le programme détaillé du module et ses chapitres seront publiés sur cette page
+avant le début du parcours, le 6 janvier 2027. Aucun chapitre n'est encore
+rédigé.

@@ -139,8 +139,8 @@ Exercices 1 et 2.
 
 Énoncés et corrigés : [exercices 1 et 2](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/01-owasp-et-impact.md#01-exercices).
 
-- 1. Relier un incident à deux catégories et à une mesure de prévention vérifiable.
-- 2. Choisir le référentiel : des demandes réelles, le document qui y répond, et ce qui ne relève d'aucun.
+- 1\. Relier un incident à deux catégories et à une mesure de prévention vérifiable.
+- 2\. Choisir le référentiel : des demandes réelles, le document qui y répond, et ce qui ne relève d'aucun.
 
 ---
 
@@ -211,8 +211,8 @@ Exercices 3 et 4.
 
 Énoncés et corrigés : [exercices 3 et 4](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/02-lire-les-top-10.md#02-exercices).
 
-- 3. Remplir la carte : pour chaque catégorie, la route du labo concernée et la propriété visée.
-- 4. Croiser quatre catégories sur un cas : ce que chaque lecture ajoute au même défaut.
+- 3\. Remplir la carte : pour chaque catégorie, la route du labo concernée et la propriété visée.
+- 4\. Croiser quatre catégories sur un cas : ce que chaque lecture ajoute au même défaut.
 
 ---
 
@@ -286,8 +286,8 @@ class ReservationLue(PlageOccupee):
 
 Énoncés et corrigés : [exercices 5 et 6](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/03-controle-acces.md#03-exercices).
 
-- 5. Placer le contrôle au bon endroit : trois routes et le contrôle qu'elles appliquent aujourd'hui ; dire où il doit se trouver.
-- 6. Écrire la dépendance de propriété dans sa variante qui rend 403, et la comparer au 404 de la section V.
+- 5\. Placer le contrôle au bon endroit : trois routes et le contrôle qu'elles appliquent aujourd'hui ; dire où il doit se trouver.
+- 6\. Écrire la dépendance de propriété dans sa variante qui rend 403, et la comparer au 404 de la section V.
 
 ---
 
@@ -356,8 +356,8 @@ lignes = session.execute(requete, {"motif": f"%{q}%"}).mappings().all()
 
 Énoncés et corrigés : [exercices 7 et 8](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/04-injections.md#04-exercices).
 
-- 7. Réécrire la recherche : deux filtres liés, un tri choisi dans une liste fermée, contrat de réponse inchangé.
-- 8. Une commande, quatre variantes : dire lesquelles sont injectables et réécrire celles qui le sont.
+- 7\. Réécrire la recherche : deux filtres liés, un tri choisi dans une liste fermée, contrat de réponse inchangé.
+- 8\. Une commande, quatre variantes : dire lesquelles sont injectables et réécrire celles qui le sont.
 
 ---
 
@@ -405,7 +405,7 @@ Exercice 9.
 
 Énoncé et corrigé : [exercice 9](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/05-conception-et-flux-metier.md#05-exercices).
 
-- 9. Deux abus et une exigence : décrire deux usages abusifs du parcours de réservation, puis transformer le plus coûteux en exigence vérifiable, avec son seuil et le comportement attendu au-delà.
+- 9\. Deux abus et une exigence : décrire deux usages abusifs du parcours de réservation, puis transformer le plus coûteux en exigence vérifiable, avec son seuil et le comportement attendu au-delà.
 
 ---
 
@@ -471,8 +471,8 @@ Exercices 10 et 11.
 
 Énoncés et corrigés : [exercices 10 et 11](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/06-authentification-defaillante.md#06-exercices).
 
-- 10. Du clair au hachage : remplacer le stockage en clair, migrer les comptes de test, prouver que la vérification passe.
-- 11. Une réponse qui ne dit rien : deux requêtes, une seule réponse.
+- 10\. Du clair au hachage : remplacer le stockage en clair, migrer les comptes de test, prouver que la vérification passe.
+- 11\. Une réponse qui ne dit rien : deux requêtes, une seule réponse.
 
 ---
 
@@ -524,7 +524,7 @@ Exercice 12.
 
 Énoncé et corrigé : [exercice 12](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/07-configuration-supply-chain-integrite.md#07-exercices).
 
-- 12. Trois défauts de configuration, un contrôle : corriger trois réglages dangereux, puis écrire le contrôle qui échoue si l'un revient.
+- 12\. Trois défauts de configuration, un contrôle : corriger trois réglages dangereux, puis écrire le contrôle qui échoue si l'un revient.
 
 ---
 
@@ -575,7 +575,7 @@ Exercice 13.
 
 Énoncé et corrigé : [exercice 13](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/08-cryptographie.md#08-exercices).
 
-- 13. Classer six extraits en correct, à corriger ou à confier à un spécialiste, avec la raison en une phrase pour chacun.
+- 13\. Classer six extraits en correct, à corriger ou à confier à un spécialiste, avec la raison en une phrase pour chacun.
 
 ---
 
@@ -641,8 +641,8 @@ Exercices 14 et 15.
 
 Énoncés et corrigés : [exercices 14 et 15](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/09-risques-api.md#09-exercices).
 
-- 14. Borner la route de liste : pagination de 1 à 100, 60 requêtes par minute, et ce que le cadre rend pour `limit=500`.
-- 15. Une liste d'autorisation qui tient : l'import borné à `partenaire.example` et `catalogue.example`, ports 80 et 443, et la redirection traitée.
+- 14\. Borner la route de liste : pagination de 1 à 100, 60 requêtes par minute, et ce que le cadre rend pour `limit=500`.
+- 15\. Une liste d'autorisation qui tient : l'import borné à `partenaire.example` et `catalogue.example`, ports 80 et 443, et la redirection traitée.
 
 ---
 
@@ -697,7 +697,7 @@ Exercice 16.
 
 Énoncé et corrigé : [exercice 16](https://github.com/DiginamicAcademy/cours-owasp-applications-api/blob/main/10-journalisation-exceptions.md#10-exercices).
 
-- 16. Journaliser un refus sans fuite : l'événement du refus d'autorisation, les champs qu'il porte, et ce qui n'y figure pas.
+- 16\. Journaliser un refus sans fuite : l'événement du refus d'autorisation, les champs qu'il porte, et ce qui n'y figure pas.
 
 ---
 

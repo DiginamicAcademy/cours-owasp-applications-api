@@ -8,9 +8,9 @@
 | Titre visé | TP - Concepteur développeur d'applications (RNCP37873), niveau 6, certificateur Ministère du Travail et des Solidarités |
 | Blocs | RNCP37873BC01 - Développer une application sécurisée ; RNCP37873BC02 - Concevoir et développer une application sécurisée organisée en couches ; RNCP37873BC03 - Préparer le déploiement d'une application sécurisée |
 | Durée | 2 jours, soit 14 heures |
-| Mode de déroulement | mixte : la formation peut se dérouler en présentiel, en distanciel ou en mode mixte |
-| Encadrement | formateur ou formatrice |
-| Évaluation | formative : QCM de 19 questions et TP-04 avec rapport de preuves |
+| Mode de déroulement | Mixte : la formation peut se dérouler en présentiel, en distanciel ou en mode mixte |
+| Encadrement | Formateur ou formatrice |
+| Évaluation | Formative : QCM de 19 questions et TP-04 avec rapport de preuves |
 
 ## 2. Public visé
 
@@ -188,5 +188,5 @@ Portée : soutient O1 et O2, en fixant le vocabulaire commun, et accompagne O3 �
 ## 11. Mise à jour
 
 - Date de dernière mise à jour du syllabus : 10 décembre 2026.
-- Version du cours : v0.0.1.
+- Version du cours : v0.0.3.
 - Référentiel RNCP37873 consulté le 10 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/

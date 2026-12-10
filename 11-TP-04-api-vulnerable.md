@@ -1,4 +1,4 @@
-[← Chapitre précédent](10-journalisation-exceptions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](10-journalisation-exceptions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](12-TP-04-corrige.md)
 
 # TP-04 - Remettre en sécurité une API vulnérable
 
@@ -257,4 +257,4 @@ Avant de rendre, cochez, et nommez la preuve de chaque ligne. Une case cochée s
 
 ---
 
-[← Chapitre précédent](10-journalisation-exceptions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](10-journalisation-exceptions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](12-TP-04-corrige.md)

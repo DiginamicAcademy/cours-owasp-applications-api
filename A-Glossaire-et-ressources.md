@@ -1,4 +1,4 @@
-[← Chapitre précédent](11-TP-04-api-vulnerable.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](12-TP-04-corrige.md) · [Sommaire](Readme.md)
 
 # A - Glossaire et ressources
 
@@ -58,4 +58,4 @@ entre parenthèses est celui qui les travaille.
 
 ---
 
-[← Chapitre précédent](11-TP-04-api-vulnerable.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](12-TP-04-corrige.md) · [Sommaire](Readme.md)

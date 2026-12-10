@@ -17,7 +17,7 @@ style: |
   table { font-size: 0.85em; }
   section img { max-height: 360px; }
   section pre { font-size: 0.9em; }
-  section footer { font-size: 0.68em; color: #c8c4d0; left: 70px; right: 70px; bottom: 32px; border-top: 1px solid #3a3542; padding-top: 6px; }
+  section .glossaire { position: absolute; left: 60px; right: 60px; bottom: 52px; font-size: 0.66em; color: #c8c4d0; border-top: 1px solid #3a3542; padding-top: 6px; }
   section tr, section td { background-color: transparent !important; }
   section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
@@ -131,7 +131,6 @@ Exercices 1 et 2.
 
 ---
 
-<!-- _footer: "**OWASP** : organisation qui publie le classement des risques applicatifs les plus courants." -->
 ## IV. Ni audit, ni certificat : ce n'est pas sa nature
 
 ![OWASP publie les exigences et les méthodes, un tiers vérifie l'application contre un niveau, un rapport se lit, OWASP n'atteste rien](assets/deck/m6c01-qui-verifie.svg)
@@ -139,6 +138,7 @@ Exercices 1 et 2.
 - OWASP publie des exigences et des méthodes, elle ne juge aucun système.
 - L'ASVS 5.0.0 écrit qu'aucune certification se réclamant d'elle n'est approuvée.
 - Un prestataire qui annonce une certification OWASP se trompe, ou vous trompe.
+<div class="glossaire"><strong>OWASP</strong> : organisation qui publie le classement des risques applicatifs les plus courants.</div>
 
 ---
 
@@ -155,7 +155,6 @@ Seul le second se prête à une conformité, et il faut dire contre quel niveau,
 
 ---
 
-<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose à un autre, sous contrat." -->
 ## VI. Deux listes, deux millésimes, deux publics
 
 | Liste | Objet couvert | Édition | Public |
@@ -164,6 +163,7 @@ Seul le second se prête à une conformité, et il faut dire contre quel niveau,
 | API Security Top 10 | API | 2023 | contrats d'échange |
 
 Citer l'une pour parler de l'autre est l'erreur de lecture la plus coûteuse.
+<div class="glossaire"><strong>API</strong> : interface de programmation : ce qu'un programme expose à un autre, sous contrat.</div>
 
 ---
 
@@ -242,7 +242,6 @@ Comparer deux catégories compare deux contenants. Ce qui n'est pas testé ne re
 
 ---
 
-<!-- _footer: "**injection** : défaut où une valeur fournie par l'appelant devient du code exécuté." -->
 ## XIV. Une injection n'est pas un coût, c'est une cause
 
 ![Une faille d'un côté, quatre coûts de l'autre : données, service, confiance, obligations](assets/deck/m6c01-causes-et-couts.svg)
@@ -250,6 +249,7 @@ Comparer deux catégories compare deux contenants. Ce qui n'est pas testé ne re
 - Le coût, c'est la donnée exposée, le service arrêté, le client parti, l'amende.
 - Le coût de données est le seul qui ne se répare pas.
 - Corriger la faille solde le risque, pas la facture.
+<div class="glossaire"><strong>injection</strong> : défaut où une valeur fournie par l'appelant devient du code exécuté.</div>
 
 ---
 
@@ -345,7 +345,6 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 ---
 
-<!-- _footer: "**hachage** : transformation à sens unique, utilisée pour stocker un secret sans le garder." -->
 ## IV. Le mécanisme et la contre-mesure, A01 à A05
 
 | Code | Le mécanisme | La contre-mesure |
@@ -355,6 +354,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 | A03 | une dépendance directe, transitive ou non figée | fichier de verrouillage, empreintes, inventaire rejoué |
 | A04 | une donnée sensible en clair, ou mal protégée | TLS, hachage lent et salé, mode authentifié, clé hors du dépôt |
 | A05 | une valeur de l'appelant devenue de la syntaxe | requête paramétrée, liste fermée, chemin résolu |
+<div class="glossaire"><strong>hachage</strong> : transformation à sens unique, utilisée pour stocker un secret sans le garder.</div>
 
 ---
 
@@ -433,7 +433,6 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 ---
 
-<!-- _footer: "**URL** : adresse d'une ressource : schéma, hôte, chemin, paramètres." -->
 ## XII. Le mécanisme et la contre-mesure, API6 à API10
 
 | Code | Le mécanisme | La contre-mesure |
@@ -443,6 +442,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 | API8 | même famille que A02, côté API | les mêmes réglages, et le même test |
 | API9 | une version ou un environnement exposé hors inventaire | inventaire daté : hôtes, versions, routes retirées |
 | API10 | la réponse d'un tiers crue comme une entrée sûre | validation de la réponse, délais bornés, dégradation honnête |
+<div class="glossaire"><strong>URL</strong> : adresse d'une ressource : schéma, hôte, chemin, paramètres.</div>
 
 ---
 
@@ -478,12 +478,12 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 ---
 
-<!-- _footer: "**SSRF** : requête forgée qui fait appeler par le serveur une adresse interne." -->
 ## XVI. A05 n'a plus de répondant API
 
 - La liste API de 2019 avait un code pour l'injection : API8, retiré en 2023.
 - Une injection reste possible sur une API ; elle n'est plus nommée dans la liste.
 - SSRF, autonome en 2021, rejoint A01 en 2025 : API7 répond donc à A01.
+<div class="glossaire"><strong>SSRF</strong> : requête forgée qui fait appeler par le serveur une adresse interne.</div>
 
 ---
 
@@ -672,7 +672,6 @@ def utilisateur_courant(jeton: str = Depends(lire_jeton)) -> Appelant:
 
 ---
 
-<!-- _footer: "**Ruff** : linter et formateur Python, qui remplace Flake8 et Black réunis." -->
 ## IV. Une route qui authentifie et n'autorise pas
 
 ```python
@@ -691,6 +690,7 @@ def lire_reservation(
 
 - Sans jeton, la route rend 401 : l'authentification fonctionne.
 - `appelant` est déclaré, injecté, et jamais lu ; Ruff le signale comme argument inutilisé.
+<div class="glossaire"><strong>Ruff</strong> : linter et formateur Python, qui remplace Flake8 et Black réunis.</div>
 
 ---
 
@@ -954,12 +954,12 @@ class ReservationLue(PlageOccupee):
 
 ---
 
-<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bâti sur Starlette et Pydantic." -->
 ## XXI. Sans response_model
 
 - Sans `response_model`, FastAPI sérialise l'objet tel qu'il est : toutes ses colonnes.
 - Un dictionnaire construit à la main fige une liste de champs au jour où il est écrit.
 - Un `model_dump()` du modèle de table revient à ne rien déclarer.
+<div class="glossaire"><strong>FastAPI</strong> : cadre d'API web pour Python, bâti sur Starlette et Pydantic.</div>
 
 ---
 
@@ -1251,7 +1251,6 @@ Un modèle ne protège que la requête qu'il produit, rien de ce qui est écrit 
 
 ---
 
-<!-- _footer: "**SQLModel** : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy." -->
 ## XIII. La protection tient à la construction
 
 ```python
@@ -1269,6 +1268,7 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 - `text()` est aussi du SQLModel : une f-string dedans ramène le défaut.
 - Deux gestes encore : un `ORDER BY` venu de l'appelant, un `in_()` mis en texte.
 - Un nom de colonne n'a pas de marqueur possible : il se choisit dans une liste fermée.
+<div class="glossaire"><strong>SQLModel</strong> : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy.</div>
 
 ---
 
@@ -1487,7 +1487,6 @@ def creer_reservation(corps: ReservationCreate, session: SessionDep) -> Reservat
 
 ---
 
-<!-- _footer: "**Pydantic** : bibliothèque qui valide et sérialise à partir des annotations de type." -->
 ## IV. Ce que chaque route garantit, ce qu'aucune ne dit
 
 | Ce qui est garanti | Par quoi | Ce qui reste non dit |
@@ -1498,6 +1497,7 @@ def creer_reservation(corps: ReservationCreate, session: SessionDep) -> Reservat
 | le corps est bien formé | le modèle Pydantic | ce qu'est une réservation active |
 
 La colonne de droite est le sujet du chapitre.
+<div class="glossaire"><strong>Pydantic</strong> : bibliothèque qui valide et sérialise à partir des annotations de type.</div>
 
 ---
 
@@ -2112,7 +2112,6 @@ class Compte(SQLModel, table=True):
 
 ---
 
-<!-- _footer: "**sel** : valeur aléatoire ajoutée avant hachage, pour que deux mots de passe identiques diffèrent." -->
 ## XV. Une empreinte, un sel, un coût
 
 ![Inscription : sel tiré et fonction lente ; connexion : recalcul et comparaison de l’empreinte rangée](assets/deck/m6c06-empreinte.svg)
@@ -2121,6 +2120,7 @@ class Compte(SQLModel, table=True):
 - Le sel n’est pas un secret : il voyage avec l’empreinte, et son unicité suffit.
 - Le coût décide du nombre d’essais par seconde d’un attaquant muni de la base.
 - Ni le sel ni le coût ne réparent une fuite déjà survenue.
+<div class="glossaire"><strong>sel</strong> : valeur aléatoire ajoutée avant hachage, pour que deux mots de passe identiques diffèrent.</div>
 
 ---
 
@@ -2363,7 +2363,6 @@ Exercice 12.
 
 ---
 
-<!-- _footer: "**JSON** : format texte à six types de valeur, celui que l'API échange." -->
 ## II. Quatre réglages, quatre portes
 
 | Réglage | Ce qu'il ouvre |
@@ -2374,6 +2373,7 @@ Exercice 12.
 | compte de démonstration | un accès oublié, avec ses droits |
 
 A02:2025 note que toutes les applications examinées présentaient au moins une faute de cette famille.
+<div class="glossaire"><strong>JSON</strong> : format texte à six types de valeur, celui que l'API échange.</div>
 
 ---
 
@@ -2490,7 +2490,6 @@ async def entetes_de_securite(requete: Request, suite) -> Response:
 
 ---
 
-<!-- _footer: "**pytest** : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions." -->
 ## X. Des bornes flottantes au verrou
 
 ```toml
@@ -2515,6 +2514,7 @@ starlette==0.41.3
 
 - Deux postes installés à trois semaines d'intervalle ne posent pas les mêmes versions.
 - Un changement de version au verrou est une ligne, relue en demande de fusion.
+<div class="glossaire"><strong>pytest</strong> : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions.</div>
 
 ---
 
@@ -2576,7 +2576,6 @@ python -m pip install --require-hashes -r requirements.txt
 
 ---
 
-<!-- _footer: "**HTTP** : protocole requête et réponse sans état, où une méthode dit l'intention." -->
 ## XVI. Deux codes de sortie, tout ce qu'un pipeline demande
 
 ```bash
@@ -2586,6 +2585,7 @@ python -m pip_audit -r requirements.txt -s osv -f json -o audit.json
 
 - `0` quand aucun avis connu ne touche l'arbre, `1` dès qu'un avis existe.
 - `--cache-dir` est un cache HTTP : il n'obtient rien sans réseau.
+<div class="glossaire"><strong>HTTP</strong> : protocole requête et réponse sans état, où une méthode dit l'intention.</div>
 
 ---
 
@@ -2830,13 +2830,13 @@ Exercice 13.
 
 ---
 
-<!-- _footer: "**SQLite** : moteur SQL sans serveur : la base est un fichier." -->
 ## VI. Rien à chiffrer au repos
 
 - En transit, c'est le corps JSON de `POST /reservations`.
 - Au repos, c'est sa ligne dans le fichier SQLite, gardé par les droits du système.
 - Aucun compte réel, service lié à `127.0.0.1` : le mécanisme serait sans menace.
 - Le champ `demandeur` est le seul qui désigne une personne.
+<div class="glossaire"><strong>SQLite</strong> : moteur SQL sans serveur : la base est un fichier.</div>
 
 ---
 
@@ -2886,7 +2886,6 @@ Exercice 13.
 
 ---
 
-<!-- _footer: "**JWT** : jeton signé qui porte des revendications, vérifiable sans consulter de base." -->
 ## XI. L'encodage n'est pas une protection
 
 ```python
@@ -2898,6 +2897,7 @@ b'bW90LWRlLXBhc3Nl'
 - Base64 range trois octets dans quatre caractères, sans clé, sans secret.
 - Un jeton JWT est signé, pas chiffré : le lire n'est pas le falsifier.
 - Une chaîne illisible ressemble à une chaîne protégée, et personne ne la vérifie.
+<div class="glossaire"><strong>JWT</strong> : jeton signé qui porte des revendications, vérifiable sans consulter de base.</div>
 
 ---
 
@@ -3000,7 +3000,6 @@ for bloc in (bloc_a, bloc_b, bloc_a):
 
 ---
 
-<!-- _footer: "**fixture** : préparation réutilisable qu'un test reçoit en paramètre ; pytest l'ouvre avant et la libère après." -->
 ## XXI. Clé en dur, sel absent, vecteur réutilisé
 
 | Défaut | Où il se voit | La garantie perdue |
@@ -3011,6 +3010,7 @@ for bloc in (bloc_a, bloc_b, bloc_a):
 
 - Le sel n'a pas besoin d'être secret : son rôle est d'être neuf à chaque entrée.
 - Sans sel, une table précalculée couvre tous les comptes d'un coup.
+<div class="glossaire"><strong>fixture</strong> : préparation réutilisable qu'un test reçoit en paramètre ; pytest l'ouvre avant et la libère après.</div>
 
 ---
 

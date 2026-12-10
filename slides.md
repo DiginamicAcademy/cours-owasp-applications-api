@@ -17,6 +17,7 @@ style: |
   table { font-size: 0.85em; }
   section img { max-height: 360px; }
   section pre { font-size: 0.9em; }
+  section footer { font-size: 0.42em; color: #8d8a95; bottom: 34px; }
   section tr, section td { background-color: transparent !important; }
   section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
@@ -50,6 +51,7 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 <!-- _header: "" -->
 <!-- _paginate: false -->
 
+<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
 # OWASP pour les applications web et les API
 
 ## I. Diagnostiquer puis corriger une application vulnérable
@@ -65,6 +67,7 @@ Un Top 10 nomme des familles. Il ne dit pas laquelle des six routes du socle est
 
 ---
 
+<!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
 ## I. Ce que couvre ce module
 
 - Situer OWASP : ce qu'il publie, sous quelle licence, et ce qu'il ne délivre jamais.
@@ -76,6 +79,7 @@ Vingt catégories lues, six familles travaillées en atelier, cinq repères situ
 
 ---
 
+<!-- _footer: "**OWASP** : organisation qui publie le classement des risques applicatifs les plus courants." -->
 ## II. Le programme du module
 
 | # | Chapitre | Ce qu'il traite |
@@ -239,6 +243,7 @@ Comparer deux catégories compare deux contenants. Ce qui n'est pas testé ne re
 
 ---
 
+<!-- _footer: "**injection** : defaut ou une valeur fournie par l'appelant devient du code execute." -->
 ## XIV. Une injection n'est pas un coût, c'est une cause
 
 ![Une faille d'un côté, quatre coûts de l'autre : données, service, confiance, obligations](assets/deck/m6c01-causes-et-couts.svg)
@@ -341,6 +346,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 ---
 
+<!-- _footer: "**hachage** : transformation a sens unique, utilisee pour stocker un secret sans le garder." -->
 ## IV. Le mécanisme et la contre-mesure, A01 à A05
 
 | Code | Le mécanisme | La contre-mesure |
@@ -428,6 +434,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 ---
 
+<!-- _footer: "**URL** : adresse d'une ressource : schema, hote, chemin, parametres." -->
 ## XII. Le mécanisme et la contre-mesure, API6 à API10
 
 | Code | Le mécanisme | La contre-mesure |
@@ -472,6 +479,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 ---
 
+<!-- _footer: "**SSRF** : requete forgee qui fait appeler par le serveur une adresse interne." -->
 ## XVI. A05 n'a plus de répondant API
 
 - La liste API de 2019 avait un code pour l'injection : API8, retiré en 2023.
@@ -665,6 +673,7 @@ def utilisateur_courant(jeton: str = Depends(lire_jeton)) -> Appelant:
 
 ---
 
+<!-- _footer: "**Ruff** : linter et formateur Python, qui remplace Flake8 et Black reunis." -->
 ## IV. Une route qui authentifie et n'autorise pas
 
 ```python
@@ -946,6 +955,7 @@ class ReservationLue(PlageOccupee):
 
 ---
 
+<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bati sur Starlette et Pydantic." -->
 ## XXI. Sans response_model
 
 - Sans `response_model`, FastAPI sérialise l'objet tel qu'il est : toutes ses colonnes.
@@ -1242,6 +1252,7 @@ Un modèle ne protège que la requête qu'il produit, rien de ce qui est écrit 
 
 ---
 
+<!-- _footer: "**SQLModel** : bibliotheque qui reunit modele Pydantic et table SQLAlchemy." -->
 ## XIII. La protection tient à la construction
 
 ```python
@@ -1477,6 +1488,7 @@ def creer_reservation(corps: ReservationCreate, session: SessionDep) -> Reservat
 
 ---
 
+<!-- _footer: "**Pydantic** : bibliotheque qui valide et serialise a partir des annotations de type." -->
 ## IV. Ce que chaque route garantit, ce qu'aucune ne dit
 
 | Ce qui est garanti | Par quoi | Ce qui reste non dit |
@@ -2082,6 +2094,7 @@ def verifier_compte(compte: Compte | None, mot_de_passe: str) -> bool:
 
 ---
 
+<!-- _footer: "**SQLModel** : bibliotheque qui reunit modele Pydantic et table SQLAlchemy." -->
 ## XIV. Un mot de passe ne se stocke pas
 
 ```python
@@ -2101,6 +2114,7 @@ class Compte(SQLModel, table=True):
 
 ---
 
+<!-- _footer: "**sel** : valeur aleatoire ajoutee avant hachage, pour que deux mots de passe identiques different." -->
 ## XV. Une empreinte, un sel, un coût
 
 ![Inscription : sel tiré et fonction lente ; connexion : recalcul et comparaison de l’empreinte rangée](assets/deck/m6c06-empreinte.svg)
@@ -2351,6 +2365,7 @@ Exercice 12.
 
 ---
 
+<!-- _footer: "**JSON** : format texte a six types de valeur, celui que l'API echange." -->
 ## II. Quatre réglages, quatre portes
 
 | Réglage | Ce qu'il ouvre |
@@ -2364,6 +2379,7 @@ A02:2025 note que toutes les applications examinées présentaient au moins une 
 
 ---
 
+<!-- _footer: "**JSON** : format texte a six types de valeur, celui que l'API echange." -->
 ## III. Trois adresses que personne n'a déclarées
 
 ![Le réglage ferme les trois adresses d'un coup : elles rendent 404, la route n'existe plus](assets/deck/m6c07-documentation-publiee.svg)
@@ -2374,6 +2390,7 @@ A02:2025 note que toutes les applications examinées présentaient au moins une 
 
 ---
 
+<!-- _footer: "**FastAPI** : cadre d'API web pour Python, bati sur Starlette et Pydantic." -->
 ## IV. La documentation se ferme par le réglage
 
 ```python
@@ -2477,6 +2494,7 @@ async def entetes_de_securite(requete: Request, suite) -> Response:
 
 ---
 
+<!-- _footer: "**pytest** : outil de test Python : il decouvre les fichiers test_*.py et execute leurs fonctions." -->
 ## X. Des bornes flottantes au verrou
 
 ```toml
@@ -2562,6 +2580,7 @@ python -m pip install --require-hashes -r requirements.txt
 
 ---
 
+<!-- _footer: "**HTTP** : protocole requete et reponse sans etat, ou une methode dit l'intention." -->
 ## XVI. Deux codes de sortie, tout ce qu'un pipeline demande
 
 ```bash
@@ -2639,6 +2658,7 @@ sha256sum api-reservation-1.4.0.tar.gz
 
 ---
 
+<!-- _footer: "**Pydantic** : bibliotheque qui valide et serialise a partir des annotations de type." -->
 ## XXIII. Une donnée reçue, un artefact promu
 
 - Une charge désérialisée sans schéma : `pickle`, `eval`, YAML permissif.
@@ -2815,6 +2835,7 @@ Exercice 13.
 
 ---
 
+<!-- _footer: "**SQLite** : moteur SQL sans serveur : la base est un fichier." -->
 ## VI. Rien à chiffrer au repos
 
 - En transit, c'est le corps JSON de `POST /reservations`.
@@ -2870,6 +2891,7 @@ Exercice 13.
 
 ---
 
+<!-- _footer: "**JWT** : jeton signe qui porte des revendications, verifiable sans consulter de base." -->
 ## XI. L'encodage n'est pas une protection
 
 ```python
@@ -2983,6 +3005,7 @@ for bloc in (bloc_a, bloc_b, bloc_a):
 
 ---
 
+<!-- _footer: "**fixture** : preparation reutilisable qu'un test recoit en parametre ; pytest l'ouvre avant et la libere apres." -->
 ## XXI. Clé en dur, sel absent, vecteur réutilisé
 
 | Défaut | Où il se voit | La garantie perdue |
@@ -3266,6 +3289,7 @@ def importer_salles(source: str, session: Session = Depends(get_session)):
 
 ---
 
+<!-- _footer: "**URL** : adresse d'une ressource : schema, hote, chemin, parametres." -->
 ## XV. La redirection, le contrôle qu'on oublie
 
 ![Les quatre contrôles en cascade sur une URL fournie par le client, et les deux sorties : l'appel part, ou rien ne sort](assets/deck/m6c09-liste-blanche.svg)
@@ -3673,6 +3697,7 @@ def reservations_de_la_salle(salle_id: int, session: SessionDep):
 
 ---
 
+<!-- _footer: "**HTTP** : protocole requete et reponse sans etat, ou une methode dit l'intention." -->
 ## XXII. Les deux réponses, pour le même incident
 
 ```text

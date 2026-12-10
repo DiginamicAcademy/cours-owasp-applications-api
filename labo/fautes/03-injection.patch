@@ -1,27 +1,22 @@
-diff --git a/app/routes/salles.py b/app/routes/salles.py
-index ee95344..7b71678 100644
---- a/app/routes/salles.py
-+++ b/app/routes/salles.py
-@@ -1,6 +1,6 @@
- """Routes des salles."""
- from fastapi import APIRouter, Depends, status
--from sqlmodel import Session
-+from sqlmodel import Session, text
+diff --git a/app/routers/salles.py b/app/routers/salles.py
+index 909bc78..bc59e35 100644
+--- a/app/routers/salles.py
++++ b/app/routers/salles.py
+@@ -1,6 +1,7 @@
+ """Routes de la ressource salle, et de la relation vers ses réservations."""
  
- from app.erreurs import refus
- from app.models.reservation import Reservation
-@@ -15,9 +15,11 @@ router = APIRouter()
+ from fastapi import APIRouter, Depends, HTTPException, Response, status
++from sqlalchemy import text
+ from sqlmodel import select
  
- 
- @router.get("/salles", response_model=list[SalleLue])
--def lire_les_salles(q: str = "", session: Session = Depends(get_session)) -> list[Salle]:
--    """Liste les salles, filtrées sur leur nom quand q n'est pas vide."""
--    return lister_salles(session, q)
-+def lire_les_salles(q: str = "", session: Session = Depends(get_session)):
-+    """Liste les salles dont le nom contient q."""
-+    requete = f"SELECT id, nom, capacite FROM salle WHERE nom LIKE '%{q}%'"
-+    lignes = session.execute(text(requete)).mappings().all()
-+    return [dict(ligne) for ligne in lignes]
+ from app.db.session import SessionDep
+@@ -20,8 +21,7 @@ def lister(session: SessionDep, q: str = "") -> list[Salle]:
+     """
+     requete = select(Salle)
+     if q:
+-        # mypy lit `Salle.nom` comme un str : SQLModel ne lui expose pas la colonne.
+-        requete = requete.where(Salle.nom.ilike(f"%{q}%"))  # type: ignore[attr-defined]
++        requete = requete.where(text(f"nom LIKE '%{q}%'"))
+     return list(session.exec(requete.order_by(Salle.nom)).all())
  
  
- @router.post("/salles", response_model=SalleLue, status_code=status.HTTP_201_CREATED)

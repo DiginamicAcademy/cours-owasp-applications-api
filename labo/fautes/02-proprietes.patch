@@ -1,26 +1,26 @@
-diff --git a/app/routes/reservations.py b/app/routes/reservations.py
-index a31fded..edc0c04 100644
---- a/app/routes/reservations.py
-+++ b/app/routes/reservations.py
-@@ -21,7 +21,7 @@ def poser_une_reservation(
-     return creer_reservation(session, corps, appelant.identifiant)
+diff --git a/app/routers/reservations.py b/app/routers/reservations.py
+index 6ff492a..783f3df 100644
+--- a/app/routers/reservations.py
++++ b/app/routers/reservations.py
+@@ -73,7 +73,7 @@ def creer(
+     return reservation
  
  
--@router.get("/reservations/{reservation_id}", response_model=ReservationLue)
-+@router.get("/reservations/{reservation_id}")
- def lire_une_reservation(
-     reservation: Reservation = Depends(reservation_de_l_appelant),
- ) -> Reservation:
-diff --git a/app/routes/salles.py b/app/routes/salles.py
-index ee95344..bf68863 100644
---- a/app/routes/salles.py
-+++ b/app/routes/salles.py
-@@ -34,7 +34,7 @@ def creer_une_salle(
+-@router.get("/{reservation_id}", response_model=ReservationRead)
++@router.get("/{reservation_id}")
+ def lire(reservation: Reservation = Depends(reservation_de_l_appelant)) -> Reservation:
+     """Rend la réservation de l'appelant, et elle seule."""
+     return reservation
+diff --git a/app/routers/salles.py b/app/routers/salles.py
+index 909bc78..a2c4516 100644
+--- a/app/routers/salles.py
++++ b/app/routers/salles.py
+@@ -41,7 +41,7 @@ def creer(
      return salle
  
  
--@router.get("/salles/{salle_id}/reservations", response_model=list[PlageOccupee])
-+@router.get("/salles/{salle_id}/reservations")
- def lire_l_agenda_d_une_salle(
-     salle_id: int,
-     session: Session = Depends(get_session),
+-@router.get("/{salle_id}/reservations", response_model=list[ReservationRead])
++@router.get("/{salle_id}/reservations")
+ def lister_reservations(salle_id: int, session: SessionDep) -> list[Reservation]:
+     """Rend les réservations d'une salle, ou 404 si la salle n'existe pas."""
+     if session.get(Salle, salle_id) is None:

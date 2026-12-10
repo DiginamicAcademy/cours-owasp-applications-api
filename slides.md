@@ -138,7 +138,7 @@ Exercices 1 et 2.
 - OWASP publie des exigences et des méthodes, elle ne juge aucun système.
 - L'ASVS 5.0.0 écrit qu'aucune certification se réclamant d'elle n'est approuvée.
 - Un prestataire qui annonce une certification OWASP se trompe, ou vous trompe.
-<div class="glossaire"><strong>OWASP</strong> : organisation qui publie le classement des risques applicatifs les plus courants.</div>
+<div class="glossaire"><strong>OWASP</strong> : Open Worldwide Application Security Project, l'organisation qui publie le classement des risques applicatifs.</div>
 
 ---
 
@@ -163,7 +163,7 @@ Seul le second se prête à une conformité, et il faut dire contre quel niveau,
 | API Security Top 10 | API | 2023 | contrats d'échange |
 
 Citer l'une pour parler de l'autre est l'erreur de lecture la plus coûteuse.
-<div class="glossaire"><strong>API</strong> : interface de programmation : ce qu'un programme expose à un autre, sous contrat.</div>
+<div class="glossaire"><strong>API</strong> : Application Programming Interface, l'interface de programmation qu'un programme expose à un autre sous contrat.</div>
 
 ---
 
@@ -442,7 +442,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 | API8 | même famille que A02, côté API | les mêmes réglages, et le même test |
 | API9 | une version ou un environnement exposé hors inventaire | inventaire daté : hôtes, versions, routes retirées |
 | API10 | la réponse d'un tiers crue comme une entrée sûre | validation de la réponse, délais bornés, dégradation honnête |
-<div class="glossaire"><strong>URL</strong> : adresse d'une ressource : schéma, hôte, chemin, paramètres.</div>
+<div class="glossaire"><strong>URL</strong> : Uniform Resource Locator, adresse d'une ressource : schéma, hôte, chemin, paramètres.</div>
 
 ---
 
@@ -483,7 +483,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 - La liste API de 2019 avait un code pour l'injection : API8, retiré en 2023.
 - Une injection reste possible sur une API ; elle n'est plus nommée dans la liste.
 - SSRF, autonome en 2021, rejoint A01 en 2025 : API7 répond donc à A01.
-<div class="glossaire"><strong>SSRF</strong> : requête forgée qui fait appeler par le serveur une adresse interne.</div>
+<div class="glossaire"><strong>SSRF</strong> : Server-Side Request Forgery, requête forgée qui fait appeler par le serveur une adresse interne.</div>
 
 ---
 
@@ -2373,7 +2373,7 @@ Exercice 12.
 | compte de démonstration | un accès oublié, avec ses droits |
 
 A02:2025 note que toutes les applications examinées présentaient au moins une faute de cette famille.
-<div class="glossaire"><strong>JSON</strong> : format texte à six types de valeur, celui que l'API échange.</div>
+<div class="glossaire"><strong>JSON</strong> : JavaScript Object Notation, format texte à six types de valeur que l'API échange.</div>
 
 ---
 
@@ -2585,7 +2585,7 @@ python -m pip_audit -r requirements.txt -s osv -f json -o audit.json
 
 - `0` quand aucun avis connu ne touche l'arbre, `1` dès qu'un avis existe.
 - `--cache-dir` est un cache HTTP : il n'obtient rien sans réseau.
-<div class="glossaire"><strong>HTTP</strong> : protocole requête et réponse sans état, où une méthode dit l'intention.</div>
+<div class="glossaire"><strong>HTTP</strong> : HyperText Transfer Protocol, protocole de requête et de réponse sans état où une méthode dit l'intention.</div>
 
 ---
 
@@ -2897,7 +2897,7 @@ b'bW90LWRlLXBhc3Nl'
 - Base64 range trois octets dans quatre caractères, sans clé, sans secret.
 - Un jeton JWT est signé, pas chiffré : le lire n'est pas le falsifier.
 - Une chaîne illisible ressemble à une chaîne protégée, et personne ne la vérifie.
-<div class="glossaire"><strong>JWT</strong> : jeton signé qui porte des revendications, vérifiable sans consulter de base.</div>
+<div class="glossaire"><strong>JWT</strong> : JSON Web Token, jeton signé qui porte des revendications, vérifiable sans consulter de base.</div>
 
 ---
 

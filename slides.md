@@ -54,7 +54,7 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 <!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
 # OWASP pour les applications web et les API
 
-## I. Diagnostiquer puis corriger une application vulnérable
+## Diagnostiquer puis corriger une application vulnérable
 
 ---
 
@@ -68,7 +68,7 @@ Un Top 10 nomme des familles. Il ne dit pas laquelle des six routes du socle est
 ---
 
 <!-- _footer: "**API** : interface de programmation : ce qu'un programme expose a un autre, sous contrat." -->
-## I. Ce que couvre ce module
+## Ce que couvre ce module
 
 - Situer OWASP : ce qu'il publie, sous quelle licence, et ce qu'il ne délivre jamais.
 - Lire les deux Top 10, puis traduire une catégorie en propriété qu'un test peut contredire.
@@ -80,7 +80,7 @@ Vingt catégories lues, six familles travaillées en atelier, cinq repères situ
 ---
 
 <!-- _footer: "**OWASP** : organisation qui publie le classement des risques applicatifs les plus courants." -->
-## II. Le programme du module
+## Le programme du module
 
 | # | Chapitre | Ce qu'il traite |
 | --- | --- | --- |

@@ -256,7 +256,8 @@ inexistant rendent la même réponse vide, une réservation qu'on n'a pas le dro
 n'existant pas pour qui la demande. La distinction ne survit donc que dans le journal, à
 condition de l'y écrire quand le code la connaît encore : le motif `proprietaire_different` dit
 que l'objet existe et que son propriétaire n'est pas l'appelant, là où le code rendu au client
-reste `introuvable`. Le gestionnaire échappe à la comparaison, mais non au journal.
+reste `introuvable`. Le gestionnaire échappe à la comparaison : sa lecture ne produit aucune
+ligne de journal, faute d'écart à signaler.
 
 > ⚠️ Un identifiant opaque ne corrige rien. Remplacer l'entier par une chaîne longue rend
 > l'énumération plus lente, pas l'accès impossible : l'adresse circule dans les journaux, dans

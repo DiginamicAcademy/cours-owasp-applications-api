@@ -1,0 +1,13 @@
+diff --git a/app/services/journal.py b/app/services/journal.py
+index e9a485d..d601b1b 100644
+--- a/app/services/journal.py
++++ b/app/services/journal.py
+@@ -9,7 +9,7 @@ import logging
+ logger = logging.getLogger("app.securite")
+ logger.addHandler(logging.NullHandler())
+ 
+-CHAMPS_AUTORISES = frozenset({"code", "route", "cible", "acteur"})
++CHAMPS_AUTORISES = frozenset({"code", "route", "cible", "acteur", "corps"})
+ 
+ 
+ class FormateurJSON(logging.Formatter):

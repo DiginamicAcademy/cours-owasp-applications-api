@@ -1,0 +1,29 @@
+diff --git a/app/services/comptes.py b/app/services/comptes.py
+index dba2a6c..8e6d5dd 100644
+--- a/app/services/comptes.py
++++ b/app/services/comptes.py
+@@ -1,5 +1,4 @@
+-"""Comptes : l'empreinte d'un mot de passe ne se relit pas."""
+-import bcrypt
++"""Comptes : le mot de passe se range dans la colonne empreinte."""
+ from sqlmodel import Session, select
+ 
+ from app.models.compte import Compte
+@@ -8,13 +7,13 @@ COUT_BCRYPT = 12
+ 
+ 
+ def empreindre(mot_de_passe: str) -> str:
+-    """Rend l'empreinte bcrypt du mot de passe, sel tiré au hasard."""
+-    return bcrypt.hashpw(mot_de_passe.encode(), bcrypt.gensalt(rounds=COUT_BCRYPT)).decode()
++    """Rend la valeur à ranger dans la colonne empreinte."""
++    return mot_de_passe
+ 
+ 
+ def verifier_mot_de_passe(mot_de_passe: str, empreinte: str) -> bool:
+-    """Compare un mot de passe à son empreinte, en temps constant."""
+-    return bcrypt.checkpw(mot_de_passe.encode(), empreinte.encode())
++    """Compare le mot de passe présenté à la valeur enregistrée."""
++    return mot_de_passe == empreinte
+ 
+ 
+ def creer_compte(

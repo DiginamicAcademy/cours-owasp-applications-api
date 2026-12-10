@@ -1,0 +1,32 @@
+diff --git a/app/erreurs.py b/app/erreurs.py
+index 97f470b..0c01aa0 100644
+--- a/app/erreurs.py
++++ b/app/erreurs.py
+@@ -1,5 +1,6 @@
+ """Enveloppe d'erreur unique du socle : code et message, rien de plus."""
+ import logging
++import traceback
+ 
+ from fastapi import FastAPI, HTTPException, Request
+ from fastapi.exceptions import RequestValidationError
+@@ -38,10 +39,10 @@ def installer_gestionnaires(app: FastAPI) -> None:
+ 
+     @app.exception_handler(Exception)
+     async def erreur_interne(request: Request, exc: Exception) -> JSONResponse:
+-        """Répond sans contenu utile, et garde la cause dans le journal.
++        """Répond en joignant la trace, pour rendre le défaut reproductible.
+ 
+-        La réponse au client est stable ; la ligne de journal, elle, porte la
+-        cause. Rien de la pile ne franchit la frontière du réseau.
++        La cause complète part dans le corps de la réponse : le message arrive
++        tel quel dans la console du client, sans avoir à ouvrir le journal.
+         """
+         logger.error(
+             "erreur_interne",
+@@ -49,5 +50,5 @@ def installer_gestionnaires(app: FastAPI) -> None:
+         )
+         return JSONResponse(
+             status_code=500,
+-            content={"code": "erreur_interne", "message": "Erreur interne."},
++            content={"code": "erreur_interne", "message": traceback.format_exc()},
+         )

@@ -1,0 +1,27 @@
+diff --git a/app/routes/salles.py b/app/routes/salles.py
+index ee95344..7b71678 100644
+--- a/app/routes/salles.py
++++ b/app/routes/salles.py
+@@ -1,6 +1,6 @@
+ """Routes des salles."""
+ from fastapi import APIRouter, Depends, status
+-from sqlmodel import Session
++from sqlmodel import Session, text
+ 
+ from app.erreurs import refus
+ from app.models.reservation import Reservation
+@@ -15,9 +15,11 @@ router = APIRouter()
+ 
+ 
+ @router.get("/salles", response_model=list[SalleLue])
+-def lire_les_salles(q: str = "", session: Session = Depends(get_session)) -> list[Salle]:
+-    """Liste les salles, filtrées sur leur nom quand q n'est pas vide."""
+-    return lister_salles(session, q)
++def lire_les_salles(q: str = "", session: Session = Depends(get_session)):
++    """Liste les salles dont le nom contient q."""
++    requete = f"SELECT id, nom, capacite FROM salle WHERE nom LIKE '%{q}%'"
++    lignes = session.execute(text(requete)).mappings().all()
++    return [dict(ligne) for ligne in lignes]
+ 
+ 
+ @router.post("/salles", response_model=SalleLue, status_code=status.HTTP_201_CREATED)

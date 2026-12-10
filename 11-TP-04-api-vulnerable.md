@@ -231,10 +231,11 @@ Il reprend le bandeau : application volontairement vulnérable, aucune expositio
 
 Avant de rendre, cochez, et nommez la preuve de chaque ligne. Une case cochée sans pièce ne trompe que vous, et un relecteur la voit en une minute.
 
-- [ ] Les six tests de `labo/verifier.sh` passent. Preuve attendue : la sortie complète de la commande, six lignes vertes, recopiée sous la sortie initiale du rapport.
+- [ ] Les six tests de `labo/verifier.sh` passent. Preuve attendue : la sortie complète de la commande, ses six verdicts au vert, recopiée sous la sortie initiale du rapport.
 - [ ] Chaque famille a sa ligne remplie, sans case vide. Preuve attendue : le tableau des six lignes, colonnes reproduction, correctif, preuve avant, preuve après et limite.
 - [ ] La preuve avant est antérieure au correctif et montre l'échec. Preuve attendue : la requête et la réponse obtenues sur le labo non corrigé, avec le code de statut et le corps.
 - [ ] Chaque correctif est côté serveur. Preuve attendue : le fichier et la fonction cités dans la colonne Correctif, et aucun correctif qui tienne à un en-tête ou à une page.
+- [ ] La famille de la journalisation a sa trace. Preuve attendue : un extrait de journal obtenu en provoquant un refus, avec ses trois champs, et l'absence de mot de passe et de jeton dans la ligne.
 - [ ] Au moins quatre familles ont leur test de non-régression dans `tests/securite/`. Preuve attendue : la sortie de la campagne sur ce dossier, et le rouge obtenu quand vous retirez un correctif.
 - [ ] Le rapport nomme une limite par famille. Preuve attendue : six phrases, une par ligne, qui nomment chacune un cas non couvert.
 - [ ] Aucune preuve ne contient de secret, de jeton, de mot de passe ni de donnée personnelle. Preuve attendue : la recherche lancée sur `preuves/`, et son résultat vide.

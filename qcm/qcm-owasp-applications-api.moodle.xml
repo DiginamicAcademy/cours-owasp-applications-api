@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <!-- QCM formatif OWASP pour les applications web et les API (M6) - 19 questions : 17 à choix unique, 2 à réponses multiples, 1 point par question, réponses mélangées -->
+  <!-- Matière : chapitres 01 à 10 et énoncé du TP-04, dossier cours/cours-owasp-applications-api du parcours API Python. Le découpage des deux journées n'est pas écrit au cadrage (01-plan.md, phase 2) : les items sont donc nommés par chapitre, pas par journée. -->
+  <!-- Config Moodle attendue (formatif) : une seule tentative, temps non limité, aucune note minimale, pas de note au bulletin, correction commentée affichée. Le statut de l'évaluation du module reste à arbitrer (01-plan.md, phase 4). -->
+  <!-- Aucun item ne porte sur un seuil chiffré, sur une commande du labo ni sur le contenu d'un correctif du TP : les nombres du référentiel se lisent dans le chapitre, et le TP est vérifié par ses preuves, pas par un QCM. -->
+
+  <question type="category">
+    <category><text>$course$/QCM formatif OWASP pour les applications web et les API (M6)/Référentiels et lecture des listes de risques</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q01 (ch. 01)</text></name>
+    <questiontext format="markdown">
+      <text>Un prestataire annonce une certification OWASP pour son service. Que peut-on légitimement en conclure ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>OWASP publie des exigences, des méthodes et des outils, et ne produit aucun verdict sur un système. L'ASVS, son standard de vérification, écrit que l'organisation ne certifie ni les fournisseurs, ni les vérificateurs, ni les logiciels. Ce qui peut exister est un audit mené par un tiers contre un niveau d'exigences, et dont le rapport se lit. Chapitre à revoir : 01, section I.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Que la fondation a audité ce service elle-même</text></answer>
+    <answer fraction="0" format="markdown"><text>Qu'un label de conformité a été délivré au service</text></answer>
+    <answer fraction="100" format="markdown"><text>Rien de vérifiable : la fondation ne certifie personne</text></answer>
+    <answer fraction="0" format="markdown"><text>Qu'un examen officiel a validé l'équipe du prestataire</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q02 (ch. 01)</text></name>
+    <questiontext format="markdown">
+      <text>Un incident expose des données personnelles, puis le service redémarre et l'amende est payée. Lequel de ces coûts ne se répare pas ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Quatre coûts se distinguent : ceux du service, des données, de la confiance et des obligations. Trois se réparent, lentement pour la confiance, qui revient par la preuve et la durée. Le coût de données est le seul qui ne se répare pas : une information exposée le reste après le correctif et la notification. Chapitre à revoir : 01, section IV.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le service resté indisponible pendant la remise en état</text></answer>
+    <answer fraction="100" format="markdown"><text>Les données exposées, qui ne redeviennent pas privées</text></answer>
+    <answer fraction="0" format="markdown"><text>La confiance des clients, qui se reconstruit lentement</text></answer>
+    <answer fraction="0" format="markdown"><text>Les obligations, payées puis notifiées aux personnes</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q03 (ch. 02)</text></name>
+    <questiontext format="markdown">
+      <text>Une note interne de 2022 cite le code "A03" sans préciser l'édition. Pourquoi ce code ne suffit-il plus à nommer le défaut ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un code du Top 10 ne vaut que pour son édition : A03:2021 désignait l'injection, A03:2025 désigne les défaillances de la chaîne d'approvisionnement logicielle, et l'injection est passée en A05. Recopier un code sans son millésime, c'est risquer de corriger la mauvaise famille de défauts. Chapitre à revoir : 02, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Il désigne une catégorie propre aux interfaces</text></answer>
+    <answer fraction="0" format="markdown"><text>Il a été retiré de la liste en 2025</text></answer>
+    <answer fraction="0" format="markdown"><text>Il n'existe que dans l'édition de 2019</text></answer>
+    <answer fraction="100" format="markdown"><text>Il a changé de sens selon l'édition citée</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q04 (ch. 02)</text></name>
+    <questiontext format="markdown">
+      <text>Un scan automatique ne signale rien sur les accès. Que ne peut-il pas constater, faute de deux comptes et d'un modèle des droits ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un outil voit ce qui se lit dans une réponse ou dans un en-tête. Il ne voit pas l'absence d'un contrôle sur un objet : distinguer un refus correct d'une réponse fautive suppose deux comptes, une ressource qui appartient à l'un, et un modèle de qui peut voir quoi. Chapitre à revoir : 02, section IV.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>L'absence de contrôle sur l'objet d'autrui</text></answer>
+    <answer fraction="0" format="markdown"><text>Une politique d'origine ouverte à tous les sites</text></answer>
+    <answer fraction="0" format="markdown"><text>Une documentation interactive restée accessible</text></answer>
+    <answer fraction="0" format="markdown"><text>Une dépendance connue comme vulnérable</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif OWASP pour les applications web et les API (M6)/Contrôle d'accès, injections et conception</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q05 (ch. 03)</text></name>
+    <questiontext format="markdown">
+      <text>Un appelant présente un jeton valide et lit la réservation d'un autre compte. Quelle question la route a-t-elle omis de poser ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un jeton valide répond à une seule question, qui parle ; il ne dit rien de ce que l'appelant a le droit de faire, ni sur quel objet. Ici l'authentification fonctionne et la route rend l'objet d'un autre : c'est l'autorisation objet qui manque, pas l'identité. Un argument de dépendance déclaré et jamais lu en est le symptôme le plus lisible. Chapitre à revoir : 03, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Cet appelant est-il correctement authentifié</text></answer>
+    <answer fraction="100" format="markdown"><text>Cet appelant a-t-il le droit sur cet objet</text></answer>
+    <answer fraction="0" format="markdown"><text>Le jeton présenté est-il toujours valide</text></answer>
+    <answer fraction="0" format="markdown"><text>Cette réservation existe-t-elle bien dans la base</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q06 (ch. 03)</text></name>
+    <questiontext format="markdown">
+      <text>Sur le labo, l'objet d'un autre compte ne rend pas 403 mais 404. Qu'est-ce que ce choix protège ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un 403 confirmerait que l'identifiant essayé correspond à une vraie réservation. La convention du labo est la plus stricte : 403 pour une fonction interdite, 404 pour l'objet d'autrui. Ce qui est faux n'est pas le choix mais l'incohérence, qui rétablit l'information par sa seule variété. Chapitre à revoir : 03, section III.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le rôle du compte qui interroge la route</text></answer>
+    <answer fraction="0" format="markdown"><text>La fonction réservée aux gestionnaires</text></answer>
+    <answer fraction="0" format="markdown"><text>Le journal des refus d'autorisation</text></answer>
+    <answer fraction="100" format="markdown"><text>L'existence de la réservation demandée</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q07 (ch. 04)</text></name>
+    <questiontext format="markdown">
+      <text>Une valeur rejoint la requête par un marqueur lié, et non par une chaîne assemblée. Pourquoi ne peut-elle plus devenir de la syntaxe ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le texte de la requête part d'un côté, les valeurs de l'autre : le moteur analyse la syntaxe et construit son plan avant de recevoir la moindre valeur. Une valeur ne peut donc pas devenir de la syntaxe. Ni FastAPI ni Pydantic n'échappent quoi que ce soit : ils décrivent la forme d'une valeur, ils ne protègent pas la couche qui la recevra. Chapitre à revoir : 04, section III.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Le texte est analysé avant l'arrivée des valeurs</text></answer>
+    <answer fraction="0" format="markdown"><text>Le pilote échappe les guillemets de la valeur</text></answer>
+    <answer fraction="0" format="markdown"><text>Le cadre applicatif valide la forme de la valeur</text></answer>
+    <answer fraction="0" format="markdown"><text>La valeur est convertie en texte avant l'envoi</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q08 (ch. 04)</text></name>
+    <questiontext format="markdown">
+      <text>Un projet passe par un ORM partout, sauf pour un tri dont la colonne vient de l'appelant. Quelle correction est attendue ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Une colonne ou un ordre de tri est un fragment de syntaxe, et aucun marqueur lié ne peut le porter. La réponse est une liste fermée de colonnes autorisées, comparée avant construction de la requête. La même règle vaut pour la fonction text() nourrie d'une chaîne de format, qui est aussi du SQLModel. Chapitre à revoir : 04, section III.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Échapper les caractères spéciaux de la colonne</text></answer>
+    <answer fraction="0" format="markdown"><text>Lier la colonne comme un paramètre de requête</text></answer>
+    <answer fraction="100" format="markdown"><text>Comparer la colonne demandée à une liste fermée</text></answer>
+    <answer fraction="0" format="markdown"><text>Refuser tout tri venu de l'appelant, sans exception</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q09 (ch. 05)</text></name>
+    <questiontext format="markdown">
+      <text>Les routes tiennent leur contrat, les tests passent, et rien ne borne les réservations d'un compte. De quel défaut s'agit-il ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le code est juste, la campagne est verte, et la fonctionnalité fait ce que le cahier des charges demandait : le défaut est dans ce que le code autorise. Un plafond de réservations actives, une durée maximale, le droit de réserver pour un tiers sont des exigences que personne n'a écrites, et une exigence absente ne se corrige pas dans une route. C'est la catégorie A06, Insecure Design. Chapitre à revoir : 05, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Un contrôle d'accès appliqué au mauvais endroit</text></answer>
+    <answer fraction="100" format="markdown"><text>Une conception non sécurisée, décidée avant le code</text></answer>
+    <answer fraction="0" format="markdown"><text>Une injection dans une requête de base de données</text></answer>
+    <answer fraction="0" format="markdown"><text>Une journalisation des refus trop discrète pour alerter</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif OWASP pour les applications web et les API (M6)/Authentification, configuration et cryptographie</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q10 (ch. 06)</text></name>
+    <questiontext format="markdown">
+      <text>Une route de connexion rend un code différent pour un compte inconnu et pour un mot de passe faux. Quel est le défaut ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>La réponse à une connexion est un verdict binaire. Distinguer les cas offre la liste des comptes à qui essaie des adresses, sans lire une ligne de code. La version corrigée rend partout le même statut, le même code et un corps de même longueur, et journalise la raison côté serveur. Chapitre à revoir : 06, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Les mots de passe se retrouvent par essais répétés</text></answer>
+    <answer fraction="0" format="markdown"><text>Le jeton rendu devient falsifiable à volonté</text></answer>
+    <answer fraction="0" format="markdown"><text>Les tentatives ne sont plus comptées par compte</text></answer>
+    <answer fraction="100" format="markdown"><text>La liste des comptes existants se reconstitue</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q11 (ch. 06)</text></name>
+    <questiontext format="markdown">
+      <text>La route rend le même message pour tous les cas, mais un compte absent répond plus vite. Que fait le correctif ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un compte absent rend sa réponse sans vérifier d'empreinte, et l'écart se mesure depuis l'extérieur. Le correctif ne consiste pas à accélérer le cas lent, ce qui annulerait le hachage, mais à ralentir le cas rapide : la vérification s'exécute contre une empreinte fixe de même coût. La réponse uniforme doit aussi couvrir le compte bloqué. Chapitre à revoir : 06, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Il hache quand même, contre une empreinte factice</text></answer>
+    <answer fraction="0" format="markdown"><text>Il raccourcit le hachage pour égaliser les durées</text></answer>
+    <answer fraction="0" format="markdown"><text>Il ajoute un délai aléatoire avant chaque réponse</text></answer>
+    <answer fraction="0" format="markdown"><text>Il journalise la durée de chaque vérification</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q12 (ch. 07)</text></name>
+    <questiontext format="markdown">
+      <text>Une interface livrée en production publie sa documentation interactive et le schéma de toutes ses routes. Comment le corrige-t-on ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Les trois adresses de documentation sont publiées d'office par le cadre applicatif. Le réglage les ferme : les paramètres passent à None et l'adresse rend 404, ce qui fait disparaître la route au lieu de la refuser poliment. Hors démonstration, ces trois réglages sont fermés. Chapitre à revoir : 07, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Par un en-tête qui interdit à tout client de les lire</text></answer>
+    <answer fraction="0" format="markdown"><text>Par un middleware qui les refuse poliment en 403</text></answer>
+    <answer fraction="100" format="markdown"><text>Par un réglage : ces adresses rendent alors 404</text></answer>
+    <answer fraction="0" format="markdown"><text>Par un commentaire qui les retire du code source</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q13 (ch. 07)</text></name>
+    <questiontext format="markdown">
+      <text>Un inventaire des composants a été produit et publié tel quel. Pourquoi ne vaut-il pas un audit de sécurité ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un inventaire dit ce que le logiciel contient ; c'est le rapprochement avec une base d'avis qui dit si ce contenu est dangereux. Publié sans ce rapprochement, il rassure sans rien garantir, ce qui est plus dangereux que pas d'inventaire : il donne la contenance de la preuve. Et un composant que plus personne ne corrige n'apparaît dans aucun avis. Chapitre à revoir : 07, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Il est périmé dès la première mise à jour du logiciel</text></answer>
+    <answer fraction="100" format="markdown"><text>Il énumère le contenu, sans dire ce qui est dangereux</text></answer>
+    <answer fraction="0" format="markdown"><text>Il ne couvre que les dépendances directes du projet</text></answer>
+    <answer fraction="0" format="markdown"><text>Il ne concerne que les composants non maintenus</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q14 (ch. 08)</text></name>
+    <questiontext format="markdown">
+      <text>Un jeton JWT (JSON Web Token) signé circule entre le client et le service. Quelles affirmations sont exactes ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Un jeton est signé, pas chiffré : sa partie utile est du JSON encodé en Base64, lisible par qui le tient. La signature empêche la falsification et ne cache rien, ce qui interdit d'y placer ce qu'on ne mettrait pas à l'écrit. L'encodage, lui, ne garantit rien : il n'a pas de clé, donc aucun secret à garder. Chapitre à revoir : 08, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>false</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="50" format="markdown"><text>Sa signature interdit de le falsifier</text></answer>
+    <answer fraction="0" format="markdown"><text>Son contenu est illisible sans la clé privée</text></answer>
+    <answer fraction="50" format="markdown"><text>Sa partie utile se lit sans la clé</text></answer>
+    <answer fraction="0" format="markdown"><text>Un encodage Base64 suffit à le protéger</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif OWASP pour les applications web et les API (M6)/Ressources, SSRF et journalisation</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q15 (ch. 09)</text></name>
+    <questiontext format="markdown">
+      <text>La route de liste fixe une taille par défaut mais aucun maximum. Pourquoi cela ne borne-t-il rien ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Deux nombres portent le nom de limite : la valeur par défaut ne protège de rien, puisque l'appelant qui veut davantage écrit le paramètre ; le maximum seul est un contrôle, vérifié avant l'entrée dans la fonction. Et une demande au-dessus du maximum se refuse, plutôt que de rendre le maximum en silence, sinon le client traite une réponse partielle comme complète. Chapitre à revoir : 09, section II.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le défaut s'applique à toutes les routes du service</text></answer>
+    <answer fraction="0" format="markdown"><text>La pagination par décalage glisse entre deux pages</text></answer>
+    <answer fraction="100" format="markdown"><text>Le client qui veut davantage écrit le paramètre</text></answer>
+    <answer fraction="0" format="markdown"><text>Le curseur impose un ordre stable sur l'identifiant</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q16 (ch. 09)</text></name>
+    <questiontext format="markdown">
+      <text>Un service récupère l'image d'une adresse que le client fournit. Pourquoi le pare-feu ne voit-il rien d'anormal passer ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>C'est le principe de la SSRF (Server Side Request Forgery) : l'application récupère une ressource à l'adresse qu'un client fournit, et c'est le serveur qui émet la requête, depuis l'intérieur, où il a le droit de parler. Le pare-feu ne voit donc rien sortir d'anormal. La forme aveugle ne se trahit que par un temps de réponse ou une erreur différente. Chapitre à revoir : 09, section III.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>L'adresse fournie est toujours publique et joignable</text></answer>
+    <answer fraction="0" format="markdown"><text>Le pare-feu ne contrôle pas le protocole employé</text></answer>
+    <answer fraction="0" format="markdown"><text>La réponse revient au client par un canal chiffré</text></answer>
+    <answer fraction="100" format="markdown"><text>Le serveur parle depuis l'intérieur du réseau</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q17 (ch. 10)</text></name>
+    <questiontext format="markdown">
+      <text>Un refus d'objet rend 404, exactement comme une réservation inexistante. Où la distinction survit-elle ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le 404 masqué est bon côté client et rend l'incident invisible côté serveur : dans la réponse, une réservation absente et celle d'un autre sont désormais identiques. Le journal est le seul endroit où la distinction survit, avec un événement de sécurité et un motif pris dans une liste fermée. Chapitre à revoir : 10, section I.A.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Dans le journal, avec un motif propre au refus</text></answer>
+    <answer fraction="0" format="markdown"><text>Dans la réponse, avec un code d'erreur distinct</text></answer>
+    <answer fraction="0" format="markdown"><text>Dans l'interface, par un message différent</text></answer>
+    <answer fraction="0" format="markdown"><text>Dans les tests, par une assertion sur le statut</text></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q18 (ch. 10)</text></name>
+    <questiontext format="markdown">
+      <text>Un événement de sécurité est écrit dans le journal. Qu'est-ce qui ne doit jamais y entrer ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Le champ le plus informatif est la valeur refusée, et c'est précisément celle qu'il ne faut pas écrire : le motif, pris dans une liste fermée, dit pourquoi le refus a eu lieu sans dire ce qui a été tenté. Nommer le propriétaire d'une réservation y ajoute une donnée personnelle, dans un fichier exporté et conservé. Le motif et l'identifiant de corrélation, eux, entrent dans la ligne. Chapitre à revoir : 10, section II.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>false</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="markdown"><text>Le motif du refus, pris dans une liste fermée</text></answer>
+    <answer fraction="50" format="markdown"><text>La valeur qui a été refusée par le contrôle</text></answer>
+    <answer fraction="0" format="markdown"><text>L'identifiant de corrélation de la requête</text></answer>
+    <answer fraction="50" format="markdown"><text>Le mot de passe saisi à la connexion</text></answer>
+  </question>
+
+  <question type="category">
+    <category><text>$course$/QCM formatif OWASP pour les applications web et les API (M6)/Le TP-04 et ses preuves</text></category>
+  </question>
+
+  <question type="multichoice">
+    <name><text>Formatif OWASP - Q19 (ch. 11, TP-04)</text></name>
+    <questiontext format="markdown">
+      <text>Dans le rapport de preuves du TP, une sortie attendue a été écrite à la main. Que vaut-elle ?</text>
+    </questiontext>
+    <generalfeedback format="markdown"><text>Une preuve est une sortie réelle, recopiée telle qu'elle est sortie : une requête et sa réponse, un extrait de journal, un code de sortie. Une sortie attendue écrite à la main n'en est pas une, et un rapport qui en contient une se lit comme un rapport faux, même quand le code est juste. Chapitre à revoir : 11 (TP-04), section III.B.</text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="markdown"><text>Rien : le rapport se lit comme un rapport faux</text></answer>
+    <answer fraction="0" format="markdown"><text>Elle vaut preuve si le code est juste par ailleurs</text></answer>
+    <answer fraction="0" format="markdown"><text>Elle vaut preuve si elle annonce le bon statut</text></answer>
+    <answer fraction="0" format="markdown"><text>Elle vaut preuve dès qu'elle est datée et signée</text></answer>
+  </question>
+
+</quiz>

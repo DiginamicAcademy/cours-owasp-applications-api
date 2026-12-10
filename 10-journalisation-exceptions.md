@@ -44,6 +44,12 @@ Une ligne d'accès dit ce que l'API a répondu. Un événement de sécurité dit
 | Entrée rejetée | 400, 422 | une valeur ne respecte pas le contrat de la route | `INFO` | 50 sur une même route en 5 minutes |
 | Erreur interne | 500 | le code a rencontré ce qu'il n'avait pas prévu | `ERROR` | 1, avec un destinataire nommé |
 
+Le destinataire se nomme par ligne, et pas une fois pour toutes : les deux refus vont à
+l'astreinte de sécurité, qui sait relire une série d'appels ; l'erreur interne va à l'équipe qui
+exploite le service, puisque la cause est chez nous ; et le volume d'entrées rejetées va à celle
+qui maintient les clients, puisque la cause est chez eux. Sans ce partage, le seuil de cinquante
+entrées rejetées reste une intention : personne ne reçoit le message, donc personne ne le clôt.
+
 La deuxième ligne paie une décision prise pour le contrôle d'accès. Le refus de servir l'objet d'un autre rend un 404 plutôt qu'un 403, pour ne pas confirmer l'existence de la réservation. Ce choix est bon côté client, et il rend l'incident invisible côté serveur : dans la réponse, une réservation absente et une réservation qui appartient à quelqu'un d'autre sont désormais identiques. Le journal est le seul endroit où la distinction survit, donc c'est à lui de la porter.
 
 Le niveau n'est pas décoratif : il décide de ce qu'un filtre laisse passer en production. Une entrée rejetée écrite en `WARNING` noierait les refus d'autorisation sous les fautes de frappe d'un client, et l'alerte de la sous-section suivante ne verrait plus rien. Le niveau se choisit donc avec la même question que le seuil : qu'est-ce qui doit encore être visible quand on ne lit que les avertissements.
@@ -104,6 +110,7 @@ def evenement_securite(
     acteur: str,
     route: str,
     motif: str | None = None,
+    niveau: int = logging.WARNING,
 ) -> None:
     """Écrit un événement de sécurité, avec un motif pris dans une liste fermée."""
     if motif is not None and motif not in MOTIFS:
@@ -111,8 +118,13 @@ def evenement_securite(
     champs = {"request_id": request_id, "acteur": acteur, "route": route}
     if motif is not None:
         champs["motif"] = motif
-    logger.warning(nom, extra=champs)
+    logger.log(niveau, nom, extra=champs)
 ```
+
+Le niveau est un paramètre, et son défaut suit la ligne la plus fréquente du tableau de la
+section I : `WARNING` pour les deux refus. L'entrée rejetée s'écrit avec `logging.INFO`,
+l'erreur interne avec `logging.ERROR` ; le défaut évite de répéter le niveau sur les deux cas
+majoritaires, et les deux autres se nomment à l'appel, là où le tableau les décrit.
 
 Deux appels, le premier sur une connexion refusée, le second sur l'objet d'un autre, produisent ces deux lignes.
 
@@ -268,10 +280,13 @@ Le gestionnaire global traduit ce partage en code. Il écrit la ligne, puis rend
 
 ```python
 # app/main.py
+from uuid import uuid4
+
+
 @app.exception_handler(Exception)
 async def erreur_interne_handler(request: Request, exc: Exception) -> JSONResponse:
     """Rend une enveloppe stable et garde la cause côté serveur."""
-    request_id = getattr(request.state, "request_id", "inconnu")
+    request_id = getattr(request.state, "request_id", None) or uuid4().hex[:6]
     logger.error(
         "erreur_interne",
         exc_info=exc,

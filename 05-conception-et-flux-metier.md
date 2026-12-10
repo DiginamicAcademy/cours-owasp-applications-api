@@ -81,8 +81,8 @@ Dressons pourtant ce que chaque route garantit, et ce qu'aucune ne dit.
 | --- | --- | --- |
 | l'effectif tient dans la salle | `capacite_depassee` | combien de réservations un même demandeur peut détenir |
 | deux réservations ne se chevauchent pas | `salle_indisponible` | quelle durée une réservation peut atteindre |
-| l'annulation n'est pas trop tardive | `annulation_tardive` | qui a le droit de réserver au nom de qui |
-| le corps est bien formé | le modèle Pydantic | ce qu'est une réservation active, et pendant combien de temps |
+| le corps est bien formé | le modèle Pydantic | qui a le droit de réserver au nom de qui |
+| l'annulation n'est pas trop tardive | `annulation_tardive` | ce qu'est une réservation active, et pendant combien de temps |
 
 Regardons de près la deuxième ligne, parce qu'elle est le modèle du contrôle bien posé. La fonction `chevauchement` compare deux plages et ne les déclare incompatibles que si elles se recouvrent réellement : deux réservations qui se touchent, l'une finissant à dix heures et l'autre commençant à dix heures, ne se chevauchent pas.
 
@@ -318,9 +318,6 @@ Une exigence atterrit dans la suite de tests du projet, sous la forme de cas au 
 
 ```python
 # tests/test_quota_reservations.py
-SEUIL_ACTIVES = 5
-
-
 def test_cinquieme_reservation_active_acceptee(client, quatre_actives):
     reponse = client.post("/reservations", json=corps_libre)
     assert reponse.status_code == 201
@@ -340,13 +337,22 @@ def test_annulation_rend_une_place_dans_le_quota(client, cinq_actives):
     assert client.post("/reservations", json=corps_libre).status_code == 201
 ```
 
-Quatre remarques sur ces dix-huit lignes. Le seuil est écrit une fois, dans une constante, et les tests s'y réfèrent : un cinq recopié à trois endroits devient trois seuils le jour d'une révision. Les préparations, quatre et cinq réservations actives, sont des fixtures, parce que le comptage préparatoire n'est pas ce que le test vérifie. Le second test n'affirme pas seulement le refus, il affirme le code et la présence du message : un 409 sans code métier respecterait le statut et trahirait le contrat. Le troisième test, enfin, vérifie la propriété implicite de l'exigence, celle qui dit qu'une réservation annulée ne compte plus : sans lui, une implémentation qui compterait toutes les lignes passerait les deux premiers et fermerait le service à ses utilisateurs au bout d'un mois.
+Quatre remarques sur ces dix-huit lignes. Le seuil est écrit une fois, dans la constante du
+service, et c'est elle que la règle compare : un cinq recopié à trois endroits devient trois
+seuils le jour d'une révision. Les tests, eux, ne recopient pas le chiffre : ils portent le cas
+de la limite dans leur nom, et préparent quatre ou cinq réservations actives par des fixtures. Les préparations, quatre et cinq réservations actives, sont des fixtures, parce que le comptage préparatoire n'est pas ce que le test vérifie. Le second test n'affirme pas seulement le refus, il affirme le code et la présence du message : un 409 sans code métier respecterait le statut et trahirait le contrat. Le troisième test, enfin, vérifie la propriété implicite de l'exigence, celle qui dit qu'une réservation annulée ne compte plus : sans lui, une implémentation qui compterait toutes les lignes passerait les deux premiers et fermerait le service à ses utilisateurs au bout d'un mois.
 
 Ces tests s'écrivent avant la règle, et deux sur trois échouent d'abord. Le deuxième parce que la sixième réservation est acceptée comme les autres ; le troisième pour la même raison, puisque la place n'a jamais été refusée. Le premier, lui, passe déjà, et c'est exactement ce qu'on attend d'un test de non-fermeture : il ne prouve pas le quota, il prouve que le quota ne cassera pas ce qui fonctionnait.
 
 Un test de quota vu vert le jour de son écriture est un test qui n'a pas mesuré le quota. La règle vient après, et elle se relit contre les trois tests, pas contre l'intention qui les a fait écrire.
 
 ```python
+# app/services/reservations.py
+def horloge() -> datetime:
+    """L'heure courante, remplacée par une valeur fixe dans les tests."""
+    return datetime.now(timezone.utc)
+
+
 def compter_actives(session: Session, demandeur: str, maintenant: datetime) -> int:
     """Compte les réservations du demandeur dont la fin n'est pas encore atteinte."""
     requete = select(func.count()).select_from(Reservation).where(
@@ -424,9 +430,6 @@ Le contenu du message mérite un dernier mot, parce que c'est la partie qu'on r�
 
 ```python
 # tests/test_quota_reservations.py
-SEUIL_ACTIVES = 5
-
-
 def test_cinquieme_reservation_active_acceptee(client, quatre_actives):
     reponse = client.post("/reservations", json=corps_libre)
     assert reponse.status_code == 201
@@ -435,7 +438,9 @@ def test_cinquieme_reservation_active_acceptee(client, quatre_actives):
 def test_sixieme_reservation_active_refusee(client, cinq_actives):
     reponse = client.post("/reservations", json=corps_libre)
     assert reponse.status_code == 409
-    assert reponse.json()["code"] == "quota_atteint"
+    corps = reponse.json()
+    assert corps["code"] == "quota_atteint"
+    assert corps["message"]
 ```
 
 C'est le second qui échoue aujourd'hui, et pour une raison qui n'a rien d'accidentel : la route de création du socle ne compte rien avant d'insérer, donc la sixième réservation passe un 201 comme les cinq premières. Le premier test, lui, passe déjà, ce qui est exactement ce qu'on attend d'un test de non-fermeture.

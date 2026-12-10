@@ -73,6 +73,26 @@ Un code n'est donc pas un identifiant stable. A03 ne désigne pas la même chose
 parce qu'il est la première cause d'erreur quand on relit un rapport de 2022 avec la liste de
 2025 sous les yeux.
 
+Les dix intitulés disent la famille, pas le défaut. Ce que chacune recouvre tient pourtant en
+deux lignes, le mécanisme et la contre-mesure qui le ferme, et ces deux lignes suffisent à
+décider si un constat de rapport concerne votre code ou son environnement.
+
+| Code | Le mécanisme | La contre-mesure |
+| --- | --- | --- |
+| A01 | un objet ou une fonction atteint sans contrôle | condition dans la requête, refus par défaut, 403 ou 404 |
+| A02 | un réglage par défaut resté ouvert | adresses fermées hors démonstration, test d'absence |
+| A03 | une dépendance directe, transitive ou non figée | fichier de verrouillage, empreintes, inventaire rejoué |
+| A04 | une donnée sensible en clair, ou mal protégée | TLS, hachage lent et salé, mode authentifié, clé hors du dépôt |
+| A05 | une valeur de l'appelant devenue de la syntaxe | requête paramétrée, liste fermée, chemin résolu |
+| A06 | une règle métier qui n'a jamais été écrite | modèle de menace, scénario d'abus, seuil assumé |
+| A07 | une réponse qui distingue les cas, aucune limite | 401 unique, hachage lent, compteur par compte |
+| A08 | un artefact reçu, tenu pour valide sans vérification | empreinte, signature, schéma d'entrée borné |
+| A09 | l'incident ne laisse pas de ligne, ou rien ne se déclenche | quatre événements, seuil avec fenêtre, destinataire nommé |
+| A10 | une capture trop large, ou une trace rendue au client | enveloppe stable, X-Request-ID, cause gardée côté serveur |
+
+Ce tableau donne le geste, pas la démonstration. Les chapitres 03 à 10 reprennent chaque famille
+une à une, avec le code, le test qui échoue avant et le journal qui laisse une trace.
+
 ### B. Ce que le classement mesure
 
 Le rang n'est pas une note de gravité. L'édition 2025 se décrit comme guidée par les données
@@ -171,9 +191,10 @@ quand un rapport mélange les codes de trois millésimes.
 
 Trois appariements tiennent, et le quatrième constat est une absence, tout aussi instructive.
 
-- A01 Broken Access Control et API1, API3, API5 : une seule case côté web, trois côté API. La
-  lecture web nomme la famille sans dire où le contrôle manque ; la lecture API distingue
-  l'objet, la propriété et la fonction, donc trois correctifs différents.
+- A01 Broken Access Control et API1, API3, API5, puis API7 depuis 2025 : une seule case côté
+  web, quatre côté API. La lecture web nomme la famille sans dire où le contrôle manque ; la
+  lecture API distingue l'objet, la propriété, la fonction, et le cas du serveur qui va
+  chercher une adresse, donc quatre correctifs différents.
 - A02 Security Misconfiguration et API8 : même mot, même contenu, la configuration exposée.
   C'est l'appariement le plus directement traduisible des trois.
 - A07 Authentication Failures et API2 : même sujet, la vérification de l'identité. La version

@@ -290,8 +290,21 @@ identiques en clair donnent alors deux blocs identiques en chiffré, et sur une 
 répète, la forme du contenu survit au chiffrement.
 
 ```python
-# Compilable, exécutable, et faux : deux blocs identiques restent identiques.
-chiffre = AES.new(cle, AES.MODE_ECB).encrypt(bloc)
+# cryptography, mode ECB : les deux blocs identiques ressortent identiques
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+cle = bytes.fromhex("00112233445566778899aabbccddeeff")
+bloc = b"ALICE           "  # un bloc de seize octets, un nom de fichier par exemple
+
+
+def chiffrer_ecb(donnee: bytes) -> bytes:
+    """Chiffre en ECB : chaque bloc de seize octets est traité isolément."""
+    moteur = Cipher(algorithms.AES(cle), modes.ECB()).encryptor()
+    return moteur.update(donnee) + moteur.finalize()
+
+
+chiffre = chiffrer_ecb(bloc + bloc)
+assert chiffre[:16] == chiffre[16:]
 ```
 
 Rien dans cette ligne n'est une faute de syntaxe, et c'est ce qui rend le motif durable : il ne

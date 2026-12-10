@@ -451,8 +451,12 @@ comment les éprouver.
 rapproche chaque dépendance d'une référence CPE, puis des entrées CVE connues. À noter que ce
 n'est pas un document : il produit un rapport daté, et c'est le rapport qui se relit.
 
-**La demande sans réponse OWASP est la première.** C'est la plus fréquente en avant-vente, et
-c'est celle où un fournisseur cède le plus facilement à la tentation d'un logo.
+**Les deux demandes sans réponse OWASP complète sont la première et la troisième.** La première
+est la plus fréquente en avant-vente, et c'est celle où un fournisseur cède le plus facilement à
+la tentation d'un logo : le verdict de sûreté ne s'obtient que par un audit, et OWASP n'en
+délivre aucun. La troisième reçoit une liste ordonnée de familles pour l'attention d'un public
+large, pas un classement des risques de cette application : ce classement se construit sur son
+inventaire, et aucun document OWASP ne le fera à votre place.
 
 </details>
 

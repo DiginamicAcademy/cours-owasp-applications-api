@@ -227,24 +227,36 @@ alors sur la ligne précise que la requête va lire ou modifier.
 ### A. API1 : vérifier le propriétaire, pas l'existence
 
 API1:2023 - Broken Object Level Authorization désigne exactement ce défaut : la route vérifie
-que l'objet existe, et non que l'appelant y a droit. Le correctif tient en une condition, et
-il faut la placer dans la requête plutôt qu'après elle.
+que l'objet existe, et non que l'appelant y a droit. Le correctif tient en une condition, et il
+doit laisser une trace au moment où il refuse.
 
 ```python
 # app/securite.py
 def charger_reservation(
-    session: Session, reservation_id: int, appelant: Appelant
+    session: Session, reservation_id: int, appelant: Appelant, route: str
 ) -> Reservation | None:
-    """Rend la réservation si l'appelant peut la voir, sinon None."""
-    requete = select(Reservation).where(Reservation.id == reservation_id)
-    if appelant.role != "gestionnaire":
-        requete = requete.where(Reservation.demandeur == appelant.identifiant)
-    return session.exec(requete).first()
+    """Rend la réservation si l'appelant peut la voir, sinon None et une ligne de journal."""
+    reservation = session.get(Reservation, reservation_id)
+    if reservation is None:
+        return None
+    if reservation.demandeur != appelant.identifiant and appelant.role != "gestionnaire":
+        journaliser_refus(
+            "acces_refuse",
+            code="proprietaire_different",
+            route=route,
+            cible=f"reservation:{reservation_id}",
+            acteur=appelant.identifiant,
+        )
+        return None
+    return reservation
 ```
 
-La condition est écrite dans la requête, donc elle ne peut pas être oubliée entre le
-chargement et l'usage. Elle a un second effet : l'objet d'autrui et l'objet inexistant
-produisent le même résultat vide, ce qui interdit de distinguer les deux cas.
+Le refus est unique, et il ne dit rien à l'appelant : côté client, l'objet d'autrui et l'objet
+inexistant rendent la même réponse vide, une réservation qu'on n'a pas le droit de voir
+n'existant pas pour qui la demande. La distinction ne survit donc que dans le journal, à
+condition de l'y écrire quand le code la connaît encore : le motif `proprietaire_different` dit
+que l'objet existe et que son propriétaire n'est pas l'appelant, là où le code rendu au client
+reste `introuvable`. Le gestionnaire échappe à la comparaison, mais non au journal.
 
 > ⚠️ Un identifiant opaque ne corrige rien. Remplacer l'entier par une chaîne longue rend
 > l'énumération plus lente, pas l'accès impossible : l'adresse circule dans les journaux, dans
@@ -361,12 +373,14 @@ routes qui touchent une réservation la déclarent, et n'ont plus à y penser.
 ```python
 # app/securite.py
 def reservation_de_l_appelant(
+    request: Request,
     reservation_id: int,
     session: Session = Depends(get_session),
     appelant: Appelant = Depends(utilisateur_courant),
 ) -> Reservation:
     """Rend la réservation, ou refuse selon la convention du projet."""
-    reservation = charger_reservation(session, reservation_id, appelant)
+    route = f"{request.method} {request.url.path}"
+    reservation = charger_reservation(session, reservation_id, appelant, route)
     if reservation is None:
         raise refus(404, "introuvable", "Réservation inconnue.")
     return reservation

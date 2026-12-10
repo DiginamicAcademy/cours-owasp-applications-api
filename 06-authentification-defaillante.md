@@ -132,7 +132,13 @@ def connexion(identifiants: Identifiants, session: SessionDep) -> dict[str, str]
     return {"jeton": creer_jeton(compte)}
 ```
 
-Trois précautions accompagnent ce code, et deux d'entre elles seules ne suffisent pas. Le statut et le corps doivent être identiques, ce qui est le cas ici ; la longueur du corps doit l'être aussi, donc le texte ne doit pas varier avec le cas ; et le refus d'un compte désactivé doit être journalisé côté serveur, parce que la trace est destinée à l'exploitant et non à l'appelant.
+Le champ s'appelle déjà `empreinte` dans le socle, alors qu'il contient encore le mot de passe
+en clair : la section III rendra ce nom vrai, et c'est elle qui dit ce que l'écart coûte.
+
+Trois précautions accompagnent ce code, et aucune ne suffit seule. Le statut et le corps
+doivent être identiques, ce qui est le cas ici ; la longueur du corps doit l'être aussi, donc le
+texte ne doit pas varier avec le cas ; et le refus d'un compte désactivé doit être journalisé
+côté serveur, parce que la trace est destinée à l'exploitant et non à l'appelant.
 
 La même fuite existe sur la route d'inscription, sous une forme qu'on oublie. Une réponse qui annonce que le courriel est déjà pris transforme le formulaire en annuaire ; la réponse durable est un message de confirmation envoyé à l'adresse, dont le contenu ne dépend pas de l'existence du compte.
 
@@ -344,8 +350,13 @@ La révocation, elle, demande un état, puisque la signature reste valable par c
 charge = jwt.decode(jeton, CLE, algorithms=["HS256"], options={"require": ["exp", "sub", "ver"]})
 compte = session.get(Compte, int(charge["sub"]))
 if compte is None or charge["ver"] != compte.version:
-    raise Refus(401, "jeton_revoque", "Jeton invalide.")
+    raise Refus(401, "jeton_invalide", "Jeton invalide.")
 ```
+
+La branche traite deux situations dans la même condition : un compte absent et une version
+révoquée. Le code rendu doit donc rester muet sur la cause, comme celui de la connexion : un
+code qui annoncerait la révocation signalerait au passage que le jeton était valide, et se
+tromperait sur le compte absent. Le journal, lui, sait laquelle des deux branches a servi.
 
 Ce contrôle coûte une lecture par appel, et c'est précisément le compromis que le jeton sans état promettait d'éviter. Il n'y a pas de correction gratuite : soit on relit l'état à chaque appel, soit on accepte que la révocation prenne effet à l'expiration.
 
@@ -357,9 +368,13 @@ Le renouvellement complète l'ensemble : un jeton de rafraîchissement, longue d
 
 ### Exercice 10 - Du clair au hachage
 
-La table `compte` du labo range le mot de passe dans une colonne `mot_de_passe` de type texte, et la vérification compare deux chaînes. Le jeu de test sème trois comptes, dont les mots de passe sont écrits en clair dans le fichier de départ.
+La table `compte` du labo range le mot de passe en clair dans une colonne déjà nommée
+`empreinte`, de type texte, et la vérification compare deux chaînes. Le nom promet une empreinte,
+le contenu est la valeur elle-même. Le jeu de test sème trois comptes, dont les mots de passe
+sont écrits en clair dans le fichier de départ.
 
-1. réécrivez le modèle et les deux fonctions d'enregistrement et de vérification, en renommant la colonne pour que son contenu ne puisse plus être confondu avec un mot de passe ;
+1. réécrivez les deux fonctions d'enregistrement et de vérification pour que le contenu de la
+   colonne `empreinte` tienne la promesse de son nom ;
 2. écrivez la migration du jeu de trois comptes, qui n'a que des valeurs en clair à sa disposition ;
 3. ajoutez un quatrième compte dont le mot de passe en clair n'a jamais été conservé, et dites ce que la migration peut faire pour lui ;
 4. écrivez le test qui prouve que la vérification accepte le bon mot de passe et refuse le mauvais, sur le compte migré.
@@ -367,7 +382,11 @@ La table `compte` du labo range le mot de passe dans une colonne `mot_de_passe` 
 <details>
 <summary>Corrigé - Exercice 10</summary>
 
-**1. Le modèle et les deux fonctions.** Le renommage n'est pas cosmétique : `empreinte` annonce ce que la colonne contient, et un champ qui s'appelle `mot_de_passe` finit par recevoir un mot de passe, parce que le nom invite à le faire.
+**1. Le modèle et les deux fonctions.** Un nom ne protège rien. `empreinte` annonce une valeur
+dont on ne revient pas, et la colonne a longtemps contenu le mot de passe lui-même : le nom
+donnait la garantie que le code n'assurait pas, ce qui est plus trompeur qu'une colonne
+honnêtement nommée. Le correctif porte donc sur les deux fonctions, et le modèle ne change que
+par ce qu'elles y rangent.
 
 ```python
 import bcrypt

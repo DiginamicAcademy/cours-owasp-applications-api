@@ -121,7 +121,7 @@ Vingt catégories lues, six familles travaillées en atelier, cinq repères situ
 - Le Top 10 2025 : Creative Commons Attribution, partage à l'identique, 4.0.
 - Reprendre un extrait : dire d'où il vient, garder la même licence.
 - Citer, c'est nommer le document, son millésime et son adresse.
-- Un document sans mention de licence n'est pas libre.
+- Un document sans mention de licence **n'est pas libre**.
 
 ---
 
@@ -156,7 +156,7 @@ Seul le second se prête à une conformité, et il faut dire contre quel niveau,
 | OWASP Top 10 | applications web | 2025 | interfaces et services |
 | API Security Top 10 | API | 2023 | contrats d'échange |
 
-Citer l'une pour parler de l'autre est l'erreur de lecture la plus coûteuse.
+Citer l'une pour parler de l'autre est **l'erreur de lecture la plus coûteuse**.
 <div class="glossaire"><strong>API</strong> : Application Programming Interface, l'interface de programmation qu'un programme expose à un autre sous contrat.</div>
 
 ---
@@ -232,7 +232,7 @@ Comparer deux catégories compare deux contenants. Ce qui n'est pas testé ne re
 
 - A03:2021 désignait Injection ; A03:2025 désigne Software Supply Chain Failures.
 - Injection est descendue du troisième au cinquième rang, et porte A05.
-- Un code cité sans son année ne veut rien dire.
+- Un code cité sans son année **ne veut rien dire**.
 
 ---
 
@@ -242,7 +242,7 @@ Comparer deux catégories compare deux contenants. Ce qui n'est pas testé ne re
 
 - Le coût, c'est la donnée exposée, le service arrêté, le client parti, l'amende.
 - Le coût de données est le seul qui ne se répare pas.
-- Corriger la faille solde le risque, pas la facture.
+- Corriger la faille solde le risque, **pas la facture**.
 <div class="glossaire"><strong>injection</strong> : défaut où une valeur fournie par l'appelant devient du code exécuté.</div>
 
 ---
@@ -266,13 +266,13 @@ Comparer deux catégories compare deux contenants. Ce qui n'est pas testé ne re
 | MOVEit Transfer | 2023 | une injection SQL, CVE-2023-34362, exploitée dès le 27 mai | les données des clients, le produit étant installé chez eux |
 | Uber | 2016 | une clé d'accès publiée sur un site de partage de code | plus de 25 millions de noms et de courriels ; le silence a alourdi le règlement |
 
-Le coût de service n'apparaît dans aucun des trois : il se paie à la correction.
+Le coût de service **n'apparaît dans aucun des trois** : il se paie à la correction.
 
 ---
 
 ## XVI. Ce qu'un Top 10 ne remplace pas
 
-- Un audit : une liste énumère des familles, un audit constate des défauts.
+- Un audit : une liste énumère des familles, un audit **constate** des défauts.
 - Une couverture : logique métier, règles internes, chaîne humaine, état réel.
 - Un point de départ : votre application a son inventaire, ses données, ses tests.
 
@@ -280,7 +280,7 @@ Le coût de service n'apparaît dans aucun des trois : il se paie à la correcti
 
 ## XVII. Ce qu'une liste fait bien
 
-> Elle donne un nom à ce qu'on ne savait pas nommer, elle rend une conversation possible, elle évite de réinventer une taxonomie. Aucun de ces trois apports n'est une preuve de sécurité.
+> Elle donne un nom à ce qu'on ne savait pas nommer, elle rend une conversation possible, elle évite de réinventer une taxonomie. Aucun de ces trois apports **n'est une preuve de sécurité**.
 
 ---
 
@@ -308,7 +308,7 @@ Le coût de service n'apparaît dans aucun des trois : il se paie à la correcti
 
 ## I. Vingt intitulés, deux questions différentes
 
-- Deux listes de dix, publiées par le même projet, aucune ne remplace l'autre.
+- Deux listes de dix, publiées par le même projet, **aucune ne remplace l'autre**.
 - La web classe des familles de faiblesses, l'API des niveaux d'autorisation.
 - Six chapitres portent un atelier, cinq catégories restent des repères.
 
@@ -329,7 +329,7 @@ Le coût de service n'apparaît dans aucun des trois : il se paie à la correcti
 | A09 | Security Logging and Alerting Failures |
 | A10 | Mishandling of Exceptional Conditions |
 
-Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui-là.
+Huitième édition. L'intitulé anglais **fait foi** : un rapport d'outil cite celui-là.
 
 ---
 
@@ -363,13 +363,13 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 - L'indice mêle prévalence observée, exploitabilité, impact des CVE et enquête.
 - A04 apparaît dans 3,80 % des applications testées et n'arrive que quatrième.
 - A03 a le moins d'occurrences des données et prend la troisième place.
-- Un rang ouvre une discussion, il ne la clôt pas.
+- Un rang **ouvre une discussion**, il ne la clôt pas.
 
 ---
 
 ## VI. Ce que les données ne mesurent pas
 
-- La prévalence, pas la fréquence : quatre occurrences ou quatre mille comptent pareil.
+- La prévalence, **pas la fréquence** : quatre occurrences ou quatre mille comptent pareil.
 - 589 faiblesses élémentaires, plafonnées à quarante par catégorie.
 - A09 est absente des données de test, faute d'outil qui la mesure.
 
@@ -379,7 +379,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 - L'API Security Top 10 est un projet distinct, deuxième édition après 2019.
 - Qui sert une application par une API lit les deux listes.
-- L'ordre publié n'est pas une priorité de traitement.
+- L'ordre publié **n'est pas une priorité de traitement**.
 
 ---
 
@@ -388,7 +388,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 ![Sur une page, l'écran décide des trois à la fois ; sur une API, l'objet, la propriété et la fonction deviennent trois contrôles distincts](assets/deck/m6c02-trois-niveaux.svg)
 
 - Sur une page, l'écran choisit l'objet, les champs et l'opération à la fois.
-- Rien n'empêche d'appeler une route qu'aucun écran n'expose : les trois se séparent.
+- Rien n'empêche d'appeler une route qu'aucun écran n'expose : **les trois se séparent**.
 
 ---
 
@@ -499,7 +499,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 
 ## XVIII. Un intitulé ne se teste pas
 
-- Une catégorie nomme une famille : aucune requête ne peut la contredire.
+- Une catégorie nomme une famille : **aucune requête ne peut la contredire**.
 - Ce qui se teste est une phrase sur une route, un état de l'entrée, une sortie.
 
 > Une propriété qu'aucune requête ne peut contredire n'est pas une propriété, c'est un commentaire.
@@ -511,7 +511,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 ![De la route à l'état de l'entrée puis à la sortie observée, et la question qui décide si l'énoncé est une propriété ou un commentaire](assets/deck/m6c02-propriete.svg)
 
 - GET /reservations/{id} rend 404 à qui n'est pas le demandeur de la ligne.
-- Une seule requête doit suffire à contredire l'énoncé, sinon il ne dit rien.
+- Une seule requête doit suffire à contredire l'énoncé, **sinon il ne dit rien**.
 
 ---
 
@@ -579,7 +579,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 | API4, API7 | 09 Ressources, SSRF, inventaire |
 | A09, A10 | 10 Journalisation et conditions exceptionnelles |
 
-- En atelier, le défaut est reproduit, corrigé, puis prouvé par un test qui échouait avant.
+- En atelier, le défaut est reproduit, corrigé, puis **prouvé par un test qui échouait avant**.
 
 ---
 
@@ -591,7 +591,7 @@ Huitième édition. L'intitulé anglais fait foi : un rapport d'outil cite celui
 | A04 | 08 cryptographie | le choix d'un algorithme se décide avec un spécialiste |
 | API9, API10 | 09 inventaire et API tierces | un état des versions, une validation de ce qui vient d'ailleurs |
 
-- La moitié des vingt catégories ne porte pas sur une route.
+- La moitié des vingt catégories **ne porte pas sur une route**.
 
 ---
 
@@ -650,7 +650,7 @@ def utilisateur_courant(jeton: str = Depends(lire_jeton)) -> Appelant:
 ```
 
 - La dépendance lit le jeton, rend une identité, et s'arrête là.
-- Elle ne dit rien du droit : la route doit poser les deux questions suivantes.
+- Elle **ne dit rien du droit** : la route doit poser les deux questions suivantes.
 
 ---
 
@@ -694,7 +694,7 @@ def lire_reservation(
 | Une route absente de la documentation | rien : elle répond quand même |
 | Une dépendance de la route, côté serveur | le seul endroit qui vaut pour tous |
 
-Un contrôle que le serveur n'exécute pas au moment de l'appel n'existe pas.
+Un contrôle que le serveur n'exécute pas au moment de l'appel **n'existe pas**.
 
 ---
 
@@ -728,7 +728,7 @@ Authorization: Bearer <jeton d'anna>
 | A01:2025 - Broken Access Control | le contrôle d'accès cassé | la famille entière |
 | API5:2023 - Broken Function Level Authorization | la seule fonction appelée | le Top 10 de la sécurité des API |
 
-C'est la famille la plus fréquente, et la plus discrète : elle ne casse rien, elle laisse passer.
+C'est la famille la plus fréquente, et la plus discrète : elle ne casse rien, **elle laisse passer**.
 
 ---
 
@@ -783,7 +783,7 @@ def creer_salle(corps: SalleCreation, session: Session = Depends(get_session)) -
     ...
 ```
 
-- `dependencies=[...]` s'applique à la route, sans paramètre dans la fonction.
+- `dependencies=[...]` s'applique à la route, **sans paramètre dans la fonction**.
 - Une route déclarée avec cette dépendance est fermée, même sans y penser.
 
 ---
@@ -805,7 +805,7 @@ def refus(statut: int, code: str, message: str) -> HTTPException:
 
 ![Une route d'écriture ajoutée, ce que le routeur lui transmet, et le test qui refuse un ajout non déclaré](assets/deck/m6c03-refus-par-defaut.svg)
 
-- Une liste d'interdictions laisse passer tout ce qu'elle n'a pas prévu.
+- Une liste d'interdictions **laisse passer tout ce qu'elle n'a pas prévu**.
 - Une route est fermée tant que personne n'a écrit qu'elle est ouverte.
 - Deux dispositifs : l'exigence portée par le routeur, et un test qui refuse l'ajout silencieux.
 
@@ -850,7 +850,7 @@ def charger_reservation(
 ```
 
 - L'identifiant change dans le chemin, et la ressource suit.
-- Vérifier que l'objet existe ne dit pas que l'appelant y a droit.
+- Vérifier que l'objet existe **ne dit pas** que l'appelant y a droit.
 
 ---
 
@@ -868,7 +868,7 @@ def charger_reservation(
     return session.exec(requete).first()
 ```
 
-- Écrite dans la requête, la condition ne peut plus être oubliée entre chargement et usage.
+- Écrite dans la requête, la condition **ne peut plus être oubliée** entre chargement et usage.
 - L'objet d'autrui et l'objet inexistant rendent le même résultat vide.
 - L'agenda d'une salle n'a pas de propriétaire à vérifier : l'occupation y est publique.
 
@@ -883,7 +883,7 @@ def charger_reservation(
 | un contrôle côté client tient la route | le client est remplaçable |
 
 - API1:2023 - Broken Object Level Authorization nomme ce défaut.
-- Le défaut est l'absence de condition, pas la forme de l'identifiant.
+- Le défaut est l'**absence de condition**, pas la forme de l'identifiant.
 
 ---
 
@@ -970,7 +970,7 @@ class ReservationCreation(BaseModel):
 ```
 
 - `demandeur` n'est pas dans le schéma, la route l'écrit : `demandeur=appelant.identifiant`.
-- `extra="forbid"` refuse un champ inconnu ; il ne le retire pas du contrat.
+- `extra="forbid"` refuse un champ inconnu ; **il ne le retire pas du contrat**.
 
 ---
 
@@ -1106,7 +1106,7 @@ def test_creer_une_salle_rend_403_pour_un_apprenant(client, jeton_anna):
 | Chemin de fichier | résolution, puis comparaison à la racine |
 | Gabarit | l'échappement automatique laissé actif |
 
-Le mécanisme change avec la couche, le principe non : on sort la valeur du texte.
+Le mécanisme change avec la couche, **le principe non** : on sort la valeur du texte.
 
 ---
 
@@ -1124,7 +1124,7 @@ Le mécanisme change avec la couche, le principe non : on sort la valeur du text
 - L'OWASP Top 10 2025 range ces familles en A05, Injection.
 - L'édition 2021 portait le même intitulé en A03, les notes le répètent.
 - En 2025, A03 désigne les défaillances de la chaîne d'approvisionnement.
-- L'API Security Top 10 n'a plus de catégorie injection depuis 2023.
+- L'API Security Top 10 **n'a plus de catégorie injection** depuis 2023.
 
 ---
 
@@ -1200,7 +1200,7 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 
 - Le moteur fixe son plan avant d'avoir lu la valeur : elle ne peut pas en être.
 - `:motif` est un marqueur ; le pour cent appartient à la valeur liée.
-- Un marqueur règle la syntaxe, pas le sens : un pour cent élargit la recherche.
+- Un marqueur règle la syntaxe, **pas le sens** : un pour cent élargit la recherche.
 - Le pilote transmet, il ne juge pas : une valeur absurde liée proprement reste absurde.
 
 ---
@@ -1223,7 +1223,7 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 | Marqueur lié | le texte, puis les valeurs, séparément | une valeur comparée |
 | Modèle et `select` | une requête construite par la couche objet | une valeur comparée |
 
-Un modèle ne protège que la requête qu'il produit, rien de ce qui est écrit à la main à côté.
+Un modèle **ne protège que la requête** qu'il produit, rien de ce qui est écrit à la main à côté.
 
 ---
 
@@ -1241,7 +1241,7 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 ```
 
 - `contains` produit un `LIKE` avec un paramètre lié, pas une chaîne assemblée.
-- `text()` est aussi du SQLModel : une f-string dedans ramène le défaut.
+- `text()` est aussi du SQLModel : **une f-string dedans ramène le défaut**.
 - Deux gestes encore : un `ORDER BY` venu de l'appelant, un `in_()` mis en texte.
 - Un nom de colonne n'a pas de marqueur possible : il se choisit dans une liste fermée.
 <div class="glossaire"><strong>SQLModel</strong> : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy.</div>
@@ -1287,7 +1287,7 @@ def compter_lignes(nom_fichier: str) -> str:
 ```
 
 - Chaque élément reste un argument : un point-virgule devient un nom invalide.
-- Filtrer le point-virgule ne corrige rien : c'est le shell qu'on retire.
+- Filtrer le point-virgule **ne corrige rien** : c'est le shell qu'on retire.
 - Un argument qui commence par un tiret est lu comme une option, sauf après `--`.
 - La liste ne dit rien de ce que l'argument désigne : c'est l'affaire du chemin.
 
@@ -1338,7 +1338,7 @@ def lire_note(nom: str) -> str:
     return chemin.read_text(encoding="utf-8")
 ```
 
-- `resolve()` suit aussi le lien symbolique, qu'une comparaison de chaînes ne voit pas.
+- `resolve()` suit aussi le lien symbolique, **qu'une comparaison de chaînes ne voit pas**.
 - Un segment de chemin arrive déjà décodé : on ne compare pas ce que l'appelant a écrit.
 
 ---
@@ -1367,7 +1367,7 @@ class FiltreSalle(BaseModel):
 
 ![Le contrat refuse la forme, la couche métier refuse le sens, la requête lie ce qui reste](assets/deck/m6c04-trois-controles.svg)
 
-- Seule la troisième sépare la donnée de la syntaxe, donc seule elle protège.
+- **Seule la troisième** sépare la donnée de la syntaxe, donc seule elle protège.
 - Inverser les deux premiers fait parler de types là où il faut parler de réservation.
 - Posé sur le corps, la chaîne et le chemin, le contrat apparaît dans la documentation.
 
@@ -1406,7 +1406,7 @@ def test_filtre_piege_ne_rend_aucune_salle(client, trois_salles):
 
 ## XXII. Attaquer, puis corriger côté serveur
 
-- La décision d'accès se prend dans la requête, pas dans le client.
+- La décision d'accès se prend **dans la requête, pas dans le client**.
 - Injection : la valeur sort du texte au lieu d'être échappée.
 - Les deux se prouvent : requête refusée, réponse qui le dit.
 - Restent quatre familles : authentification, configuration, ressources, journaux.
@@ -1428,7 +1428,7 @@ def test_filtre_piege_ne_rend_aucune_salle(client, trois_salles):
 
 - Le code est juste, les tests sont verts, la fonctionnalité est livrée.
 - Une relecture ligne à ligne ne trouve rien, et c'est le résultat attendu.
-- La faille de conception ne laisse aucune trace dans le code.
+- La faille de conception **ne laisse aucune trace dans le code**.
 
 ---
 
@@ -1453,7 +1453,7 @@ def creer_reservation(corps: ReservationCreate, session: SessionDep) -> Reservat
 ```
 
 - Les modèles, la session et les contrôles viennent du socle du parcours.
-- Chaque refus porte le code du contrat : rien n'est levé sans enveloppe.
+- Chaque refus porte le code du contrat : **rien n'est levé sans enveloppe**.
 
 ---
 
@@ -1495,7 +1495,7 @@ def annuler_reservation(reservation_id: int, session: SessionDep) -> None:
 
 - Combien un demandeur a annulé, donc qui use du service sans l'occuper.
 - Combien de fois une salle a été réservée puis libérée, donc ce qu'elle a servi.
-- Le défaut est aussi dans ce qu'un choix antérieur rend impossible.
+- Le défaut est aussi dans **ce qu'un choix antérieur rend impossible**.
 
 ---
 
@@ -1503,7 +1503,7 @@ def annuler_reservation(reservation_id: int, session: SessionDep) -> None:
 
 - `demandeur` est une chaîne libre : ni compte lié, ni contrainte d'unicité.
 - Deux graphies voisines désignent la même personne, deux homonymes se confondent.
-- Un plafond comptera des chaînes, trop strict pour l'un, trop permissif pour l'autre.
+- Un plafond **comptera des chaînes**, trop strict pour l'un, trop permissif pour l'autre.
 
 ---
 
@@ -1511,7 +1511,7 @@ def annuler_reservation(reservation_id: int, session: SessionDep) -> None:
 
 - La lecture rend l'historique d'une salle, avec le nom des demandeurs.
 - Public, réservé aux demandeurs, ou vu de l'exploitant : nul ne l'a écrit.
-- La question jamais posée, c'est le premier client écrit qui y répond.
+- La question jamais posée, c'est **le premier client écrit qui y répond**.
 
 ---
 
@@ -1541,7 +1541,7 @@ Ce qui n'appartient à personne ne se fait pas.
 
 > Devant une fonctionnalité, demander ce qu'elle permet quand on l'utilise trop ou trop vite.
 
-- Aucune des trois exigences ne se corrige par un correctif : on écrit la règle.
+- Aucune des trois exigences **ne se corrige par un correctif** : on écrit la règle.
 - Une liste de défauts techniques ne couvrait pas les applications qui n'ont rien décidé.
 - Posée à la description, la question coûte une phrase ; après, une migration.
 
@@ -1559,7 +1559,7 @@ Ce qui n'appartient à personne ne se fait pas.
 
 ## XII. Un actif se nomme en service rendu
 
-- « Le serveur » ou « la base » ne décident de rien, donc ne protègent rien.
+- « Le serveur » ou « la base » ne décident de rien, **donc ne protègent rien**.
 - Trois actifs : la disponibilité, l'équité, l'exactitude du planning.
 - La confiance entamée ne revient pas : elle passe devant ce qui se répare.
 
@@ -1622,7 +1622,7 @@ Trois acteurs suffisent : un compte ordinaire, un compte d'administration, un vi
 | coût élevé pour la cible | à traiter en premier | à surveiller dans les journaux |
 | coût faible pour la cible | à consigner, sans priorité | à ignorer |
 
-Un ordre de travail, pas un jugement de gravité.
+Un ordre de travail, **pas un jugement de gravité**.
 
 ---
 
@@ -1673,7 +1673,7 @@ Seul le premier existe dans le socle du parcours.
 | la salle | la salle la plus demandée | une réservation dans chacune |
 | la période | les heures de pointe | la nuit et les fins de semaine |
 
-Une fenêtre mensuelle n'empêche pas d'occuper la semaine prochaine. Et la bonne clé est celle de l'actif nommé en section II.
+Une fenêtre mensuelle **n'empêche pas d'occuper la semaine prochaine**. Et la bonne clé est celle de l'actif nommé en section II.
 
 ---
 
@@ -1714,7 +1714,7 @@ Les trois premières se combinent : le plafond ferme l'occupation massive, le d�
 - Le demandeur le plus chargé du mois en détenait douze.
 - Un plafond à cinq ferme alors un usage que personne ne jugeait abusif.
 - L'exception se prévoit : une équipe qui réserve dix salles en une matinée.
-- Griser un bouton n'est pas un quota : la route reste ouverte à qui l'appelle.
+- Griser un bouton **n'est pas un quota** : la route reste ouverte à qui l'appelle.
 
 ---
 
@@ -1723,7 +1723,7 @@ Les trois premières se combinent : le plafond ferme l'occupation massive, le d�
 - Une phrase qui nomme la règle, dans les termes du métier.
 - Un seuil chiffré, et ce qu'il compte : les réservations actives.
 - Le comportement au-delà : le statut 409 et le code `quota_atteint`.
-- Sans seuil, elle n'est pas vérifiable ; sans refus, pas exploitable.
+- Sans seuil, elle n'est pas vérifiable ; **sans refus, pas exploitable**.
 
 ---
 
@@ -1758,7 +1758,7 @@ Un demandeur ne peut détenir plus de cinq réservations actives. Une création 
 
 - Le seuil est une politique d'accès aux salles, elle appartient au commanditaire.
 - Le développeur apporte la contrainte technique qui rend le chiffre tenable.
-- Un seuil que personne ne justifie change au premier mécontentement.
+- Un seuil que personne ne justifie **change au premier mécontentement**.
 
 ---
 
@@ -1783,7 +1783,7 @@ Un demandeur ne peut détenir plus de cinq réservations actives. Une création 
 ## XXXV. Une exigence survit là où elle est contredite
 
 - Dans un document que personne n'ouvre au moment de coder, elle n'existe pas.
-- Le seul endroit où elle survit est le test qui la vérifie à chaque exécution.
+- Le seul endroit où elle survit est **le test qui la vérifie à chaque exécution**.
 - D'où la suite : ce n'est pas un appendice technique, c'est la même décision.
 
 ---
@@ -1809,7 +1809,7 @@ def test_sixieme_reservation_active_refusee(client, cinq_actives):
 ```
 
 - Le premier vérifie que la règle n'a pas fermé ce qu'elle devait laisser ouvert.
-- Le second affirme statut, code et message : un 409 nu trahirait le contrat.
+- Le second affirme statut, code et message : **un 409 nu trahirait le contrat**.
 - Les préparations, quatre et cinq réservations actives, sont des fixtures.
 
 ---
@@ -1847,7 +1847,7 @@ if compter_actives(session, corps.demandeur, horloge()) >= SEUIL_ACTIVES:
 ```
 
 - La seule subtilité est `fin > maintenant` : le mot « actives » traduit une fois.
-- Ces lignes ne sont pas la partie difficile : c'était d'écrire l'exigence.
+- Ces lignes ne sont pas la partie difficile : **c'était d'écrire l'exigence**.
 
 ---
 
@@ -1857,13 +1857,13 @@ if compter_actives(session, corps.demandeur, horloge()) >= SEUIL_ACTIVES:
 
 - Le second et le troisième échouent : la sixième réservation passe comme les autres.
 - Le premier passe déjà : il prouve que le quota ne casse rien.
-- Un test de quota vu vert le jour de son écriture n'a pas mesuré le quota.
+- Un test de quota vu vert le jour de son écriture **n'a pas mesuré le quota**.
 
 ---
 
 ## XL. Ce que ces tests ne prouvent pas
 
-- Que cinq soit le bon seuil : aucun test ne juge une politique.
+- Que cinq soit le bon seuil : **aucun test ne juge une politique**.
 - Le comptage simultané : deux demandeurs peuvent lire quatre et créer un cinquième.
 - Ni l'acteur qui change de graphie : le plafond compte des chaînes.
 
@@ -1905,7 +1905,7 @@ if compter_actives(session, corps.demandeur, horloge()) >= SEUIL_ACTIVES:
 
 - Authentifier répond une fois, au moment de la connexion.
 - Une session garde la réponse côté serveur, un jeton la porte côté client.
-- Corriger la connexion en laissant le jeton ouvert, c’est confondre les trois.
+- Corriger la connexion en laissant le jeton ouvert, c’est **confondre les trois**.
 
 ---
 
@@ -1923,7 +1923,7 @@ if compter_actives(session, corps.demandeur, horloge()) >= SEUIL_ACTIVES:
 ![Avant l’atelier, demandeur est un nom fourni ; après, il est déduit du jeton rendu par la connexion](assets/deck/m6c06-demandeur.svg)
 
 - `demandeur` est une chaîne libre : `POST /reservations` accepte n’importe quel nom.
-- Ce n’est pas un défaut de code, c’est l’absence du mécanisme.
+- Ce n’est pas un défaut de code, c’est **l’absence du mécanisme**.
 - L’atelier ajoute une table `compte` et une route `POST /connexion`.
 - Les six routes du socle et leurs contrats ne changent pas.
 
@@ -1938,13 +1938,13 @@ if compter_actives(session, corps.demandeur, horloge()) >= SEUIL_ACTIVES:
 | Rien ne borne les tentatives | un essai illimité par seconde | section IV |
 | Le jeton est accepté sans être vérifié | l’identité de n’importe qui | section V |
 
-Chacun se prouve par une requête ou par un test, jamais par une relecture de code.
+Chacun se prouve par une requête ou par un test, **jamais par une relecture de code**.
 
 ---
 
 ## V. Une route de connexion rend un verdict binaire
 
-- Tout ce qu’elle ajoute au verdict est une information offerte à qui essaie des comptes.
+- Tout ce qu’elle ajoute au verdict est **une information offerte** à qui essaie des comptes.
 - Statut, texte, en-tête et durée : quatre canaux pour la même réponse.
 - Rien de tout cela n’est utile à qui se connecte légitimement.
 
@@ -2011,7 +2011,7 @@ Une seule fabrique de refus, employée trois fois : les trois textes ne peuvent 
 ## IX. Ce que la réponse uniforme ne règle pas
 
 - Le refus d’un compte désactivé se journalise côté serveur, pas dans la réponse.
-- Le corps doit garder la même longueur : un texte qui varie trahit le cas.
+- Le corps doit garder la même longueur : **un texte qui varie trahit le cas**.
 - La durée, elle, reste différente : c’est le canal suivant.
 
 ---
@@ -2022,7 +2022,7 @@ Une seule fabrique de refus, employée trois fois : les trois textes ne peuvent 
 
 - Un compte absent rend une réponse immédiate, un compte présent paie une empreinte lente.
 - L’écart se mesure requête après requête, sans lire une ligne de code.
-- Ralentir le cas rapide, jamais accélérer le cas lent : l’inverse annule le hachage.
+- Ralentir le cas rapide, **jamais accélérer le cas lent** : l’inverse annule le hachage.
 
 ---
 
@@ -2043,7 +2043,7 @@ def verifier_compte(compte: Compte | None, mot_de_passe: str) -> bool:
 ```
 
 - La mesure reste bruitée par le réseau : elle demande des séries et une moyenne.
-- Le compteur ajoute un écart : un compte bloqué répond sans hachage.
+- Le compteur ajoute un écart : **un compte bloqué répond sans hachage**.
 
 ---
 
@@ -2071,7 +2071,7 @@ class Compte(SQLModel, table=True):
 
 - On n’en garde qu’une empreinte dont on ne revient pas.
 - Le modèle de départ la range dans une colonne de texte et la compare à l’identique.
-- La fuite n’est pas une faille d’accès : elle est instantanée le jour où la base sort.
+- La fuite n’est pas une faille d’accès : **elle est instantanée** le jour où la base sort.
 
 ---
 
@@ -2079,7 +2079,7 @@ class Compte(SQLModel, table=True):
 
 ![Inscription : sel tiré et fonction lente ; connexion : recalcul et comparaison de l’empreinte rangée](assets/deck/m6c06-empreinte.svg)
 
-- Une empreinte ne se relit pas : elle se recalcule et se compare.
+- Une empreinte **ne se relit pas** : elle se recalcule et se compare.
 - Le sel n’est pas un secret : il voyage avec l’empreinte, et son unicité suffit.
 - Le coût décide du nombre d’essais par seconde d’un attaquant muni de la base.
 - Ni le sel ni le coût ne réparent une fuite déjà survenue.
@@ -2154,7 +2154,7 @@ def verifier_et_migrer(compte: Compte, mot_de_passe: str, session: SessionDep) -
     return True
 ```
 
-- On ne calcule pas l’empreinte d’une valeur qu’on n’a jamais reçue.
+- On **ne calcule pas** l’empreinte d’une valeur qu’on n’a jamais reçue.
 - Pour un compte sans mot de passe connu, la réinitialisation est la seule sortie.
 
 ---
@@ -2213,7 +2213,7 @@ Un cache partagé ou une table dédiée est la suite logique : cela se dit au co
 
 ## XXII. Ce qu’une borne ne protège pas
 
-- Le mot de passe réutilisé ailleurs : la campagne ne se répète jamais sur un compte.
+- Le mot de passe réutilisé ailleurs : **la campagne ne se répète jamais sur un compte**.
 - Elle se ralentit par un mot de passe unique et une liste de valeurs compromises.
 - La fuite par une autre route : réinitialisation bavarde, journal qui garde la valeur.
 
@@ -2221,7 +2221,7 @@ Un cache partagé ou une table dédiée est la suite logique : cela se dit au co
 
 ## XXIII. Le verrouillage d’autrui et le compteur
 
-- Verrouiller le compte d’un tiers n’a pas besoin d’y entrer, il suffit de l’en empêcher.
+- Verrouiller le compte d’un tiers **n’a pas besoin d’y entrer**, il suffit de l’en empêcher.
 - C’est l’argument de la fenêtre glissante contre le verrouillage définitif.
 - Le compteur est un état écrit par un appelant non authentifié, sans borne de taille.
 
@@ -2271,7 +2271,7 @@ charge = jwt.decode(
 )
 ```
 
-> Un jeton est une donnée de l’appelant : il dit qui parle, jamais ce que l’appelant a le droit de faire.
+> Un jeton est une donnée de l’appelant : il dit qui parle, **jamais ce que l’appelant a le droit de faire**.
 
 La clé se lit dans l’environnement, jamais dans le dépôt : ici HMAC, sans fournisseur d’identité.
 
@@ -2396,7 +2396,7 @@ app.add_middleware(
 ```
 
 - CORS : le navigateur demande au serveur quels sites peuvent lire ses réponses.
-- L'étoile dit que tout site les lit : la surface n'est plus le contrat.
+- L'étoile dit que tout site les lit : **la surface n'est plus le contrat**.
 
 ---
 
@@ -2415,14 +2415,14 @@ async def entetes_de_securite(requete: Request, suite) -> Response:
     return reponse
 ```
 
-- Sans `Cache-Control`, une réservation annulée survit dans le cache du navigateur.
+- Sans `Cache-Control`, une réservation annulée **survit dans le cache** du navigateur.
 
 ---
 
 ## VI. Le compte de démonstration survit au déploiement
 
 - Le jeu de démonstration sème un compte dont le mot de passe est dans le dépôt.
-- Déployé tel quel, il garde les droits qu'on lui a donnés.
+- Déployé tel quel, **il garde les droits qu'on lui a donnés**.
 - A02:2025 : comptes par défaut restés actifs et inchangés.
 
 > Une valeur de configuration ne se cite pas, fût-elle fictive.
@@ -2441,7 +2441,7 @@ async def entetes_de_securite(requete: Request, suite) -> Response:
 
 ![Trois dépendances déclarées tirent une quarantaine de paquets, et le verrou nomme celui qui tire chacun](assets/deck/m6c07-arbre-dependances.svg)
 
-- Une transitive n'a été choisie par personne : c'est ce qui la rend facile à oublier.
+- Une transitive **n'a été choisie par personne** : c'est ce qui la rend facile à oublier.
 - Le commentaire `# via` sépare une dépendance choisie d'une dépendance subie.
 
 ---
@@ -2477,7 +2477,7 @@ starlette==0.41.3
 ## X. Un verrou dit ce qu'on installe, pas si c'est sûr
 
 - Il fixe l'arbre : mêmes versions partout, même build en intégration.
-- Un verrou parfaitement lisible peut figer un paquet vulnérable.
+- Un verrou parfaitement lisible **peut figer un paquet vulnérable**.
 - Une dépendance figée depuis deux ans est stable et abandonnée à la fois.
 
 ---
@@ -2489,7 +2489,7 @@ starlette==0.41.3
 | 2019 | SolarWinds, environ dix-huit mille organisations | une mise à jour signée, légitime |
 | 2025 | plus de cinq cents versions de paquets npm | un script à l'installation, des jetons volés |
 
-L'application n'avait aucun défaut : ce qu'elle installe en avait un.
+L'application n'avait aucun défaut : **ce qu'elle installe en avait un**.
 
 ---
 
@@ -2499,7 +2499,7 @@ L'application n'avait aucun défaut : ce qu'elle installe en avait un.
 python -m pip_audit -r requirements.txt -f cyclonedx-json -o sbom.json
 ```
 
-- Le SBOM dit ce que le logiciel contient, pas si ce contenu est dangereux.
+- Le SBOM dit ce que le logiciel contient, **pas si ce contenu est dangereux**.
 - Produit à la construction et publié avec l'artefact, il décrit le livrable.
 - Une liste datée de six mois décrit une application qui n'existe plus.
 
@@ -2579,7 +2579,7 @@ sha256sum api-reservation-1.4.0.tar.gz
 
 - On compare la valeur à celle que l'éditeur publie à côté du fichier.
 - Deux empreintes différentes désignent deux contenus différents.
-- C'est le fichier téléchargé qu'on compare, pas la ligne de version du projet.
+- **C'est le fichier téléchargé** qu'on compare, pas la ligne de version du projet.
 
 ---
 
@@ -2597,7 +2597,7 @@ sha256sum api-reservation-1.4.0.tar.gz
 ![Verrou, empreinte, signature : chacune répond à une question et laisse la suivante ouverte](assets/deck/m6c07-trois-verifications.svg)
 
 - Elle est produite avec une clé privée, vérifiée avec la clé publique.
-- Une signature valide prouve l'origine et l'intégrité, jamais l'innocuité.
+- Une signature valide prouve l'origine et l'intégrité, **jamais l'innocuité**.
 
 ---
 
@@ -2614,7 +2614,7 @@ sha256sum api-reservation-1.4.0.tar.gz
 
 - Une charge désérialisée sans schéma : `pickle`, `eval`, YAML permissif.
 - Un schéma Pydantic borne ce qui entre.
-- L'artefact se promeut d'un environnement à l'autre, il ne se reconstruit pas.
+- L'artefact se promeut d'un environnement à l'autre, **il ne se reconstruit pas**.
 - Reconstruit à chaque étape, la recette ne dit plus rien.
 
 ---
@@ -2637,7 +2637,7 @@ def test_documentation_absente_hors_demonstration():
     assert client.get("/openapi.json").status_code == 404
 ```
 
-- Il ne vérifie pas qu'une adresse répond : il vérifie qu'elle ne répond plus.
+- Il ne vérifie pas qu'une adresse répond : **il vérifie qu'elle ne répond plus**.
 
 ---
 
@@ -2651,7 +2651,7 @@ def test_erreur_suit_lenveloppe_du_contrat():
     assert set(reponse.json()) == {"code", "message"}
 ```
 
-- Elle compare l'ensemble des clés : un champ de debug ajouté fait tomber le test.
+- Elle compare l'ensemble des clés : **un champ de debug ajouté fait tomber le test**.
 
 ---
 
@@ -2701,7 +2701,7 @@ def test_valeur_interne_absente_des_reponses():
 
 ## XXIX. Ce que ce contrôle ne fait pas
 
-- Il ne corrige rien : il constate.
+- Il ne corrige rien : **il constate**.
 - Il ne remplace pas un audit de sécurité.
 - Il empêche une régression connue de revenir.
 - Il ne protège que ce qu'il regarde : un réglage d'un autre fichier lui échappe.
@@ -2712,7 +2712,7 @@ def test_valeur_interne_absente_des_reponses():
 
 - Sans réseau, l'étape garde la configuration et laisse l'audit à un relevé daté.
 - `--ignore-vuln` accepte un identifiant ; l'usage utile porte une date et une raison.
-- Un contrôle qui échoue pour l'infrastructure finit par être désactivé.
+- Un contrôle qui échoue pour l'infrastructure **finit par être désactivé**.
 
 ---
 
@@ -2751,7 +2751,7 @@ def test_valeur_interne_absente_des_reponses():
 ![Une même donnée en transit, au repos et en mémoire, la menace propre à chaque état et la réponse qui lui correspond](assets/deck/m6c08-trois-etats.svg)
 
 - Une même donnée est dans les trois états, pas dans un seul.
-- Aucune des trois réponses ne remplace les deux autres.
+- Aucune des trois réponses **ne remplace les deux autres**.
 
 ---
 
@@ -2759,13 +2759,13 @@ def test_valeur_interne_absente_des_reponses():
 
 - Une ligne de journal qui recopie le corps déplace la donnée vers un fichier non protégé.
 - Un vidage mémoire sur incident la déplace vers un fichier de même nature.
-- Ce qui n'a pas besoin d'être écrit ne s'écrit pas.
+- Ce qui n'a pas besoin d'être écrit **ne s'écrit pas**.
 
 ---
 
 ## III. Un mot de passe ne se stocke pas, il se vérifie
 
-- Il n'appartient à aucun des trois états : il ne se range pas, il se compare.
+- Il n'appartient à aucun des trois états : **il ne se range pas, il se compare**.
 - La base garde une empreinte, jamais la valeur.
 - Même en connaissant la fonction employée, l'empreinte ne rend pas le mot de passe.
 
@@ -2775,7 +2775,7 @@ def test_valeur_interne_absente_des_reponses():
 
 - Chiffrer suppose une clé, et une clé rangée avec la donnée n'achète rien.
 - A04 demande de nommer la donnée, un mécanisme éprouvé, l'endroit de la clé.
-- Elle ne demande pas d'écrire un algorithme.
+- Elle **ne demande pas d'écrire un algorithme**.
 - MD5, SHA-1, DES, Triple DES : raisonnables avant d'être cassés.
 
 ---
@@ -2806,7 +2806,7 @@ def test_valeur_interne_absente_des_reponses():
 | A04 | Cryptographic Failures |
 
 - Un commentaire de 2021 disant `# A02 : chiffrement` ne désigne plus la même famille.
-- Une décision qui n'est pas datée ne se révise jamais.
+- Une décision qui n'est pas datée **ne se révise jamais**.
 - Une bibliothèque qui expose encore DES ne le recommande pas.
 
 ---
@@ -2822,7 +2822,7 @@ def test_valeur_interne_absente_des_reponses():
 
 - Symétrique : une seule clé, rapide, employée pour les volumes.
 - Asymétrique : une paire, l'une publique, pour échanger une clé et signer.
-- Un fichier intact veut un hachage rapide, un mot de passe veut un hachage lent.
+- Un fichier intact veut un hachage rapide, **un mot de passe veut un hachage lent**.
 
 ---
 
@@ -2845,7 +2845,7 @@ b'bW90LWRlLXBhc3Nl'
 ```
 
 - Base64 range trois octets dans quatre caractères, sans clé, sans secret.
-- Un jeton JWT est signé, pas chiffré : le lire n'est pas le falsifier.
+- Un jeton JWT est signé, **pas chiffré** : le lire n'est pas le falsifier.
 - Une chaîne illisible ressemble à une chaîne protégée, et personne ne la vérifie.
 <div class="glossaire"><strong>JWT</strong> : JSON Web Token, jeton signé qui porte des revendications, vérifiable sans consulter de base.</div>
 
@@ -2864,7 +2864,7 @@ b'bW90LWRlLXBhc3Nl'
 ## XII. Le certificat n'est pas un supplément
 
 - Dès que le service quitte la machine, le https devient obligatoire.
-- Sans certificat, rien ne dit que le serveur en face est le bon.
+- Sans certificat, **rien ne dit que le serveur en face est le bon**.
 - Trois vérifications échouent séparément : la chaîne, le nom, la date.
 - Un certificat expiré produit l'erreur d'un certificat imité.
 
@@ -2880,7 +2880,7 @@ async def lire_partenaire(url: str) -> dict:
         return (await client.get(url)).json()
 ```
 
-- La correction n'est pas de couper le contrôle, mais d'installer le certificat.
+- La correction **n'est pas de couper le contrôle**, mais d'installer le certificat.
 - Derrière un mandataire, l'en-tête qui annonce le protocole vient du client.
 - Une redirection, un lien absolu ou une comparaison de schéma deviennent faux, sans bruit.
 
@@ -2891,7 +2891,7 @@ async def lire_partenaire(url: str) -> dict:
 - L'environnement du processus.
 - Un coffre de secrets interrogé au démarrage.
 - Un fichier hors du dépôt, droits restreints au compte qui lance le service.
-- `.env` reste hors du dépôt ; `.env.example` y reste, avec les noms et aucune valeur.
+- `.env` reste hors du dépôt ; `.env.example` y reste, avec les noms et **aucune valeur**.
 
 ---
 
@@ -2908,7 +2908,7 @@ async def lire_partenaire(url: str) -> dict:
 
 - Deux clés acceptées en même temps, une date de retrait écrite.
 - Un chemin de lecture qui sait laquelle a servi.
-- Une clé publiée est compromise : la supprimer ne la révoque pas.
+- Une clé publiée est compromise : **la supprimer ne la révoque pas**.
 - Ce qu'elle protégeait est lisible jusqu'à la rotation.
 
 ---
@@ -2959,7 +2959,7 @@ for bloc in (bloc_a, bloc_b, bloc_a):
 | Vecteur réutilisé | un mode CBC, un IV fixé une fois | l'indépendance : deux messages commencent pareil |
 
 - Le sel n'a pas besoin d'être secret : son rôle est d'être neuf à chaque entrée.
-- Sans sel, une table précalculée couvre tous les comptes d'un coup.
+- Sans sel, une table précalculée **couvre tous les comptes d'un coup**.
 <div class="glossaire"><strong>fixture</strong> : préparation réutilisable qu'un test reçoit en paramètre ; pytest l'ouvre avant et la libère après.</div>
 
 ---
@@ -3029,7 +3029,7 @@ chiffre = AESGCM(cle).encrypt(nonce, b'{"salle": "A101"}', None)
 | nombre | requêtes d'un client, opérations d'une requête | la file sature, puis le refus tombe pour tous |
 | coût externe | appels à un service facturé à l'unité | une facture, sans aucune panne visible |
 
-La fiche API4:2023 énumère huit limites : ces quatre axes les recouvrent. Le coût externe ne se voit dans aucune mesure du serveur.
+La fiche API4:2023 énumère huit limites : ces quatre axes les recouvrent. Le coût externe **ne se voit dans aucune mesure du serveur**.
 
 ---
 
@@ -3044,7 +3044,7 @@ def lister_par_salle(salle_id: int, session: Session = Depends(get_session)):
 ```
 
 - Deux cents réservations pour la salle la plus remplie : la route tient sans effort.
-- Elle tient parce que la base est petite, pas parce qu'elle serait bornée.
+- Elle tient **parce que la base est petite**, pas parce qu'elle serait bornée.
 - Une salle à trois mille réservations ne prévient pas avant de rendre la main.
 
 ---
@@ -3054,7 +3054,7 @@ def lister_par_salle(salle_id: int, session: Session = Depends(get_session)):
 ![Une requête cliente comptée une fois à l'entrée, et jusqu'à dix appels sortants qu'aucun compteur ne mesure](assets/deck/m6c09-multiplicateur.svg)
 
 - Une requête déclenche plusieurs appels : vérifier, compter, interroger, journaliser.
-- Le compteur de débit compte à l'entrée, donc il compte des intentions.
+- Le compteur de débit compte à l'entrée, **donc il compte des intentions**.
 - Six requêtes par minute sous une limite de soixante font soixante appels sortants.
 
 > Un compteur posé à l'entrée compte des intentions ; la ressource se consomme à la sortie.
@@ -3069,7 +3069,7 @@ def lister_par_salle(salle_id: int, session: Session = Depends(get_session)):
 | compte authentifié | un utilisateur identifié | plusieurs comptes, ou une route qui n'exige pas de compte |
 | route appelée | une opération coûteuse en particulier | l'éparpillement sur les autres routes du service |
 
-- Aucune des trois ne suffit seule, et les combiner ne les additionne pas.
+- Aucune des trois **ne suffit seule**, et les combiner ne les additionne pas.
 - Derrière un répartiteur de charge, `request.client.host` rend l'adresse du répartiteur.
 
 ---
@@ -3097,7 +3097,7 @@ def lister_par_salle(
     return session.exec(requete).all()
 ```
 
-- La valeur par défaut ne refuse rien : seul le maximum est un contrôle.
+- La valeur par défaut ne refuse rien : **seul le maximum est un contrôle**.
 - La borne `le=LIMITE_MAX` est vérifiée avant l'entrée dans la fonction.
 - `limit=500` n'atteint donc jamais la requête SQL.
 
@@ -3193,7 +3193,7 @@ def verifier_debit(client: str) -> None:
 ![Le client fournit l'adresse, l'API appelle à sa place, et l'adresse écrite en chiffres atteint les métadonnées de l'instance](assets/deck/m6c09-ssrf.svg)
 
 - Une API qui récupère une adresse fournie par le client sans la valider fait SSRF.
-- La requête ne franchit aucune frontière : le serveur parle depuis l'intérieur.
+- La requête **ne franchit aucune frontière** : le serveur parle depuis l'intérieur.
 - La SSRF visible ramène la réponse ; l'aveugle ne se lit qu'au temps de réponse.
 - Le pare-feu ne répond pas : il voit une requête sortante légitime.
 
@@ -3209,7 +3209,7 @@ def importer_salles(source: str, session: Session = Depends(get_session)):
     return charger_csv(contenu, session)
 ```
 
-- `follow_redirects=True` laisse la réponse choisir la destination finale.
+- `follow_redirects=True` **laisse la réponse choisir la destination finale**.
 - Sans contrôle sur `source`, la route atteint toute adresse que le serveur joint.
 - La liste web de 2025 ne porte pas de SSRF : ce risque se lit en API7.
 
@@ -3233,7 +3233,7 @@ def importer_salles(source: str, session: Session = Depends(get_session)):
 ![Les quatre contrôles en cascade sur une URL fournie par le client, et les deux sorties : l'appel part, ou rien ne sort](assets/deck/m6c09-liste-blanche.svg)
 
 - Le premier appel est correct : c'est la réponse qui désigne une autre destination.
-- Suivre les redirections tout seul revient à ne vérifier que l'adresse de départ.
+- Suivre les redirections tout seul revient à **ne vérifier que l'adresse de départ**.
 - Chaque saut repasse par la même fonction, et le nombre de sauts est plafonné.
 
 ---
@@ -3249,7 +3249,7 @@ parties.port
 ```
 
 - `parties.port` lève une erreur sur un port qui n'est pas un nombre.
-- Une erreur non traitée rend un 500 là où le client attend un refus.
+- Une erreur non traitée rend **un 500 là où le client attend un refus**.
 
 ---
 
@@ -3277,7 +3277,7 @@ for texte in ("169.254.169.254", "127.0.0.1", "192.0.2.10"):
 
 - Entre la résolution et la connexion, le nom peut changer d'adresse.
 - Se connecter à l'adresse validée, ou revérifier au moment de la connexion.
-- Une liste qui ne vérifie que des noms se contourne avec un nom.
+- Une liste qui ne vérifie que des noms **se contourne avec un nom**.
 - La résolution est un paramètre : le test pose la réponse, sans réseau.
 
 ---
@@ -3314,7 +3314,7 @@ for texte in ("169.254.169.254", "127.0.0.1", "192.0.2.10"):
 | son format documenté | un contenu d'un autre format |
 
 - API10 nomme le déséquilibre : la donnée du tiers est moins validée que celle du client.
-- L'attaquant attaque le service qui intègre, pas le tiers.
+- L'attaquant attaque **le service qui intègre, pas le tiers**.
 - La réponse brute du tiers ne se relaie jamais : elle nomme des adresses et des versions.
 
 ---
@@ -3359,7 +3359,7 @@ for texte in ("169.254.169.254", "127.0.0.1", "192.0.2.10"):
 | Entrée rejetée | 400, 422 | `INFO` | 50 sur une route en 5 minutes |
 | Erreur interne | 500 | `ERROR` | 1, avec un destinataire nommé |
 
-- Une ligne d'accès se compte par milliers, un événement de sécurité doit rester rare.
+- Une ligne d'accès se compte par milliers, **un événement de sécurité doit rester rare**.
 - Le niveau décide de ce qu'un filtre laisse passer en production.
 
 ---
@@ -3368,7 +3368,7 @@ for texte in ("169.254.169.254", "127.0.0.1", "192.0.2.10"):
 
 ![Un échec isolé reste sous le seuil, vingt échecs sur le même compte en dix minutes le franchissent et partent au destinataire nommé](assets/deck/m6c10-seuil.svg)
 
-- Un échec isolé est un doigt qui glisse, vingt sur un compte est une tentative.
+- Un échec isolé est un doigt qui glisse, **vingt sur un compte est une tentative**.
 - Une alerte trop bavarde ne rate pas un signal, elle abîme la crédibilité des suivants.
 
 ---
@@ -3378,7 +3378,7 @@ for texte in ("169.254.169.254", "127.0.0.1", "192.0.2.10"):
 ![La réservation absente et celle d'un autre rendent le même 404 au client, et ne se séparent que dans le journal](assets/deck/m6c10-refus-masque.svg)
 
 - Rendre 404 plutôt que 403 évite de confirmer l'existence de la réservation.
-- La réponse ne distingue plus rien : seul le journal garde la nuance.
+- La réponse ne distingue plus rien : **seul le journal garde la nuance**.
 
 ---
 
@@ -3387,7 +3387,7 @@ for texte in ("169.254.169.254", "127.0.0.1", "192.0.2.10"):
 - Un motif qui se reconnaît sans réflexion
 - Un seuil toujours posé avec sa fenêtre
 - Un destinataire nommé, qui sait quoi faire ensuite
-- Une ligne que personne ne lit n'est qu'un stockage
+- **Une ligne que personne ne lit** n'est qu'un stockage
 
 > Une alerte sort du périmètre : un compte, un nombre, une route. Jamais la valeur refusée.
 
@@ -3426,7 +3426,7 @@ async def erreur_interne_handler(request: Request, exc: Exception) -> JSONRespon
     return JSONResponse(500, contenu, headers={"X-Request-ID": request_id})
 ```
 
-- La réponse au client ne change plus, la ligne de journal porte tout.
+- La réponse au client ne change plus, **la ligne de journal porte tout**.
 
 ---
 
@@ -3449,7 +3449,7 @@ async def erreur_interne_handler(request: Request, exc: Exception) -> JSONRespon
 ```
 
 - La pile tient dans un champ de la ligne, pas à sa suite : le formateur la garde.
-- Sans `from`, on journalise l'exception levée et on perd celle qui l'a provoquée.
+- Sans `from`, on journalise l'exception levée et **on perd celle qui l'a provoquée**.
 - Une décision, un écrit : deux entrées pour un incident, deux causes différentes.
 
 ---
@@ -3470,7 +3470,7 @@ MOTIFS = (
 ```
 
 - Jeu fermé : horodatage, niveau, evenement, request_id, acteur, route, motif.
-- Un motif inventé le jour de l'incident ne se compte pas, donc ne déclenche rien.
+- Un motif inventé le jour de l'incident **ne se compte pas, donc ne déclenche rien**.
 
 ---
 
@@ -3495,7 +3495,7 @@ def evenement_securite(
     logger.warning(nom, extra=champs)
 ```
 
-Le motif hors liste lève avant d'écrire : une entrée refusée ne laisse pas de trace trompeuse.
+Le motif hors liste lève avant d'écrire : **une entrée refusée ne laisse pas de trace trompeuse**.
 
 ---
 
@@ -3513,7 +3513,7 @@ Le motif hors liste lève avant d'écrire : une entrée refusée ne laisse pas d
 }
 ```
 
-- L'acteur est `anonyme` : la ligne dit qu'un compte a été visé, pas lequel.
+- L'acteur est `anonyme` : la ligne **dit qu'un compte a été visé, pas lequel**.
 
 ---
 
@@ -3545,7 +3545,7 @@ Le motif hors liste lève avant d'écrire : une entrée refusée ne laisse pas d
 | `proprietaire_different` | l'objet existe, son propriétaire n'est pas l'appelant |
 | `format_invalide` | la valeur ne respecte pas le contrat de la route |
 
-- Le champ le plus informatif est la valeur refusée : c'est celle qu'on n'écrit pas.
+- Le champ le plus informatif est la valeur refusée : **c'est celle qu'on n'écrit pas**.
 
 ---
 
@@ -3557,7 +3557,7 @@ refus_autorisation acteur=u_7 route=GET /reservations/42 motif=proprietaire_diff
 ```
 
 - La première nomme le propriétaire légitime, donc une donnée personnelle.
-- La question posée n'est pas quelle valeur, mais combien de fois, sur quel compte.
+- La question posée n'est pas quelle valeur, mais **combien de fois, sur quel compte**.
 
 ---
 
@@ -3565,7 +3565,7 @@ refus_autorisation acteur=u_7 route=GET /reservations/42 motif=proprietaire_diff
 
 - Une durée de conservation par défaut n'est pas une décision, c'est un oubli.
 - Un journal est souvent moins protégé que la base qu'il décrit.
-- La règle de non-fuite tient même quand le fichier fuit.
+- La règle de non-fuite tient **même quand le fichier fuit**.
 
 ---
 
@@ -3585,7 +3585,7 @@ def reservations_de_la_salle(salle_id: int, session: SessionDep):
         return {"code": "erreur_interne", "message": "Une erreur est survenue."}
 ```
 
-- L'intention est défendable : ne jamais rendre une erreur brute au client.
+- L'intention est défendable : **ne jamais rendre une erreur brute au client**.
 
 ---
 
@@ -3615,7 +3615,7 @@ def reservations_de_la_salle(salle_id: int, session: SessionDep):
         )
 ```
 
-- `str(exc)` fuit un jour sur dix : requête SQL, nom d'objet interne.
+- `str(exc)` **fuit un jour sur dix** : requête SQL, nom d'objet interne.
 
 ---
 
@@ -3712,7 +3712,7 @@ curl -i -X POST http://127.0.0.1:8000/auth/login \
 ![Une requête refusée laisse une ligne d'accès et une ligne de sécurité ; la même ligne écrite deux fois double le compteur et fait partir un seuil de cinq à trois requêtes](assets/deck/m6c10-deux-lignes.svg)
 
 - Une ligne d'accès, une ligne de sécurité : le compteur des seuils reste juste.
-- Une ligne écrite deux fois rend faux tous les seuils du chapitre.
+- Une ligne écrite deux fois **rend faux tous les seuils** du chapitre.
 - Relire dix lignes au hasard : si le récit manque, la ligne est incomplète.
 
 ---

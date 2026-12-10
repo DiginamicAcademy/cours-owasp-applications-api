@@ -70,6 +70,30 @@ app = creer_app(reglages_du_processus)
 
 Les trois paramètres valent `None` hors démonstration, et l'adresse rend alors 404 : la route n'existe plus, elle ne renvoie pas un refus poli. En démonstration, le réglage reste ouvert, parce que la documentation sert aussi à travailler. La fonction `creer_app` n'est pas un détail de style : elle rend l'application paramétrable, donc testable, ce dont la section V a besoin.
 
+La classe de réglages, elle, n'est montrée nulle part ailleurs, et c'est pourtant elle qui décide de ce que l'application peut lire.
+
+```python
+# app/config.py
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Reglages(BaseSettings):
+    """Les seuls réglages que l'application lit de son environnement."""
+
+    model_config = SettingsConfigDict(env_prefix="APP_")
+
+    expose_docs: bool = False
+    origines_admises: list[str] = Field(default_factory=list)
+    adresse_interne: str | None = None
+    jeu_de_demonstration: bool = False
+
+
+reglages_du_processus = Reglages()
+```
+
+Le préfixe `APP_` n'est pas décoratif : il sépare les variables du service de celles du système, et une variable sans préfixe ne peut pas entrer par accident. Le défaut de chaque champ est la valeur sûre, celle qui vaut en production : la documentation est fermée, aucune origine extérieure n'est admise, aucune adresse interne n'est publiée, et le jeu de démonstration n'est pas chargé. Une démonstration ouvre ce qu'elle a besoin d'ouvrir, en construisant l'objet avec les valeurs qui la concernent.
+
 Reste la trace. Une exception non gérée doit sortir dans l'enveloppe unique du parcours, `{"code": ..., "message": ...}`, et la pile d'appels doit rester du côté serveur, dans le journal. Le client reçoit un code et une phrase, l'exploitant reçoit de quoi corriger.
 
 ### B. En-têtes, CORS, comptes par défaut

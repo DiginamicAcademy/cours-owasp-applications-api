@@ -247,7 +247,7 @@ def verifier_cible(url: str, resoudre=resoudre_hote) -> str:
 
 Deux détails de cette fonction décident de sa solidité. La lecture de `parties.port` lève une erreur sur un port qui n'est pas un nombre, et une erreur non traitée rend un 500 au lieu d'un refus : le refus se pose donc là aussi. Et la résolution vient après les contrôles textuels, jamais avant, parce que le nom peut désigner une adresse interne alors qu'il ressemble à un nom public. La redirection, quatrième contrôle du tableau, ne tient pas dans cette fonction : elle appartient à la boucle qui appelle, puisque c'est la réponse qui la déclare et que la fonction n'a pas encore de réponse sous la main.
 
-La résolution est passée en paramètre pour une raison de test : elle se remplace, et la fonction s'éprouve alors sans réseau, en posant elle-même la réponse attendue du système. Aucune requête ne sort de la machine, et le cas passant se pose avec une adresse publique. Le choix de cette adresse demande une vérification, parce que la bibliothèque standard tient les plages de documentation, 192.0.2.0/24, 198.51.100.0/24 et 203.0.113.0/24, pour privées : elles ne peuvent pas servir d'exemple d'adresse publique, et un test qui les prend échoue sur une règle juste.
+La résolution est passée en paramètre pour une raison de test : elle se remplace, et la fonction s'éprouve alors sans réseau, en posant elle-même la réponse attendue du système. Aucune requête ne sort de la machine, et le cas passant se pose avec une adresse publique. Le choix de cette adresse demande une vérification, parce que la bibliothèque standard tient les plages de documentation, 192.0.2.0/24, 198.51.100.0/24 et 203.0.113.0/24, pour privées : elles ne peuvent pas servir d'exemple d'adresse publique, et un test qui les prend échoue sur une règle juste. Une adresse publique ordinaire fait l'affaire : `8.8.8.8` est acceptée par la fonction ci-dessus, et le test remplace la résolution par une fonction qui la rend, sans aucun accès réseau.
 
 Ce que cette fonction ne règle pas est un intervalle de temps. Entre la résolution, qui valide une adresse, et la connexion, qui en utilise une autre, le nom peut changer d'adresse : c'est le rebinding DNS (Domain Name System). La correction consiste à se connecter à l'adresse validée plutôt qu'au nom, ou à revérifier l'adresse au moment de la connexion. Le contrôle textuel seul ne suffit pas, et le dire vaut mieux que de le taire.
 
@@ -443,10 +443,13 @@ L'ordre n'est pas décoratif : le schéma d'abord écarte `file`, que le reste n
 **2. La redirection.** La réponse se lit sans la suivre, et chaque saut repasse par la même fonction.
 
 ```python
+import httpx
+
+
 def recuperer(url: str) -> bytes:
     cible = verifier_cible(url)
     for _ in range(SAUTS_MAX):
-        reponse = client.get(cible, follow_redirects=False, timeout=5)
+        reponse = httpx.get(cible, follow_redirects=False, timeout=5)
         if not reponse.is_redirect:
             return reponse.content
         cible = verifier_cible(urljoin(cible, reponse.headers["location"]))

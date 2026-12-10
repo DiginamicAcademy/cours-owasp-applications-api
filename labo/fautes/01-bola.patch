@@ -18,10 +18,10 @@ index 90b2f59..1f50d4a 100644
      reservation = session.get(Reservation, reservation_id)
      if reservation is None:
          raise refus(404, "introuvable", "Réservation inconnue.")
--    if reservation.demandeur != appelant.identifiant:
+-    if reservation.demandeur != appelant.identifiant and appelant.role != "gestionnaire":
 -        journaliser_refus(
 -            "acces_refuse",
--            code="introuvable",
+-            code="proprietaire_different",
 -            route=f"{request.method} {request.url.path}",
 -            cible=f"reservation:{reservation_id}",
 -            acteur=appelant.identifiant,

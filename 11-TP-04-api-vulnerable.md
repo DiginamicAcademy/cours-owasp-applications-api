@@ -8,7 +8,7 @@
 
 ## Objectifs
 
-Le socle tagué `tp-03` est votre interface de programmation applicative (API) de réservation, industrialisée : six routes, une enveloppe de refus unique, des tests et un pipeline. Tout cela dit qu'elle répond juste. Rien ne dit ce qui arrive quand l'appelant ne joue pas le jeu : un identifiant qui n'est pas le sien, une valeur qui ferme une chaîne, un mot de passe rangé en clair, une réponse sans maximum. Ce TP remet ce socle dans l'état où six de ces défauts sont ouverts, et vous demande de les refermer un par un, avec une preuve par défaut.
+Le socle tagué `tp-03` est votre interface de programmation applicative (API) de réservation, industrialisée : six routes, une authentification par jeton, une enveloppe de refus unique, des tests et un pipeline. Tout cela dit qu'elle répond juste. Rien ne dit ce qui arrive quand l'appelant ne joue pas le jeu : un identifiant qui n'est pas le sien, un champ interne qui sort, une valeur qui ferme une chaîne, un mot de passe rangé en clair, une pile d'appels rendue au client. Ce TP remet ce socle dans l'état où six de ces défauts sont ouverts, et vous demande de les refermer un par un, avec une preuve par défaut.
 
 À l'issue de ce TP, vous serez capable de :
 
@@ -53,32 +53,37 @@ Table `reservation` :
 | `salle_id` | entier | clé étrangère vers `salle.id`, obligatoire |
 | `debut` | horodatage | obligatoire, avec son décalage horaire |
 | `fin` | horodatage | obligatoire, strictement postérieure à `debut` |
-| `demandeur` | texte | obligatoire, de 1 à 80 caractères |
 | `effectif` | entier | obligatoire, supérieur ou égal à 1 |
-| `salle_id` et `debut` | le couple des deux colonnes | unique : deux réservations ne partagent pas la même salle au même début |
+| `demandeur` | texte | identifiant du compte qui a posé la réservation |
+| `nom_sur_place` | texte | nom porté sur la place, saisi par le demandeur |
+| `jeton_annulation` | texte | jeton interne d'annulation, qui ne sort jamais du serveur |
 
-Une salle porte plusieurs réservations, une réservation appartient à une seule salle. L'unicité du couple ne dit rien du recouvrement : deux réservations de la même salle peuvent se chevaucher sans partager leur début, et c'est le service qui refuse ce cas, avec le code `salle_indisponible`.
+Deux colonnes méritent un arrêt, et chacune décide d'une famille de fautes. `demandeur` porte l'identifiant du compte et non un nom libre : c'est cette colonne que le contrôle d'accès compare à l'appelant, et c'est par elle qu'un objet cesse d'appartenir à tout le monde. `jeton_annulation` est un champ de service, utile au serveur et sans intérêt pour un client : tout ce qui le fait sortir d'une réponse est une fuite, et la famille 2 ne parle que de lui.
 
-### B. Les six routes du socle
+Une salle porte plusieurs réservations, une réservation appartient à une seule salle. L'unicité du couple `salle_id` et `debut` ne dit rien du recouvrement : deux réservations de la même salle peuvent se chevaucher sans partager leur début, et c'est le service qui refuse ce cas.
+
+### B. Les six routes et les refus
 
 | Méthode | Route | Ce qu'elle fait | Succès | Refus |
 | --- | --- | --- | --- | --- |
-| `GET` | `/salles` | liste les salles | 200 | - |
-| `POST` | `/salles` | crée une salle | 201 | 422 |
-| `POST` | `/reservations` | réserve une plage dans une salle | 201 | 404, 409, 422 |
-| `GET` | `/reservations/{reservation_id}` | lit une réservation | 200 | 404 |
-| `DELETE` | `/reservations/{reservation_id}` | annule une réservation | 204 | 404, 409 |
-| `GET` | `/salles/{salle_id}/reservations` | liste les réservations d'une salle | 200 | 404 |
+| `GET` | `/salles` | liste les salles, filtrées sur leur nom | 200 | - |
+| `POST` | `/salles` | crée une salle | 201 | 401, 403, 422 |
+| `POST` | `/reservations` | réserve une plage dans une salle | 201 | 401, 404, 409, 422 |
+| `GET` | `/reservations/{reservation_id}` | lit une réservation | 200 | 401, 404 |
+| `DELETE` | `/reservations/{reservation_id}` | annule une réservation | 204 | 401, 404, 409 |
+| `GET` | `/salles/{salle_id}/reservations` | liste les réservations d'une salle | 200 | 401, 404 |
 
-Aucune route n'est préfixée. Les refus métier partagent une enveloppe à deux clés, `code` et `message`, et l'absence garde la clé `detail` seule, parce qu'une adresse qui ne mène nulle part n'est pas un refus du domaine. Les trois codes du socle sont `salle_indisponible`, `capacite_depassee` et `annulation_tardive` ; ce TP n'en modifie aucun, et les refus que les six familles ajoutent portent leur propre nom.
+Aucune route n'est préfixée. Chaque route demande un jeton, porté dans l'en-tête `Authorization` : sans jeton, la réponse est `401`. Les comptes portent un rôle, `apprenant` ou `gestionnaire`, et une fonction réservée à la gestion se refuse en `403`.
+
+Les refus métier partagent une enveloppe à deux clés, `code` et `message`, et l'absence garde la clé `detail` seule, parce qu'une adresse qui ne mène nulle part n'est pas un refus du domaine. Le socle porte trois codes, `salle_indisponible`, `capacite_depassee` et `annulation_tardive`, et ce TP n'en modifie aucun.
 
 ### C. Le cadre du labo
 
-Le labo n'est pas une seconde application : c'est ce socle, plus six fautes. Certaines fautes demandent une route qui n'existe pas au contrat, une connexion pour la famille 3 et un import pour la famille 5, et c'est normal : une faute d'authentification ne se démontre pas sans route de connexion. `labo/README.md` porte l'inventaire des fichiers et des routes du labo, et c'est lui qui fait foi.
+Le labo n'est pas une seconde application : c'est ce socle, plus six fautes. Il vit dans `labo/`, à côté de `app/`, et il ne s'exécute que sur votre poste. Le serveur se lie à `127.0.0.1`, l'adresse de boucle locale, et refuse de démarrer sur une adresse non locale : un serveur qui écoute sur `0.0.0.0` est joignable depuis le réseau, et c'est exactement ce qu'on ne veut pas d'une application fautive.
 
-Trois dispositions ne se discutent pas, et elles sont déjà posées. Le serveur se lie à `127.0.0.1`, l'adresse de boucle locale, et refuse de démarrer sur une adresse non locale : un serveur qui écoute sur `0.0.0.0` est joignable depuis le réseau, et c'est exactement ce qu'on ne veut pas d'une application fautive. Le jeu semé ne contient aucun compte réel, et ses mots de passe sont fictifs, écrits dans le fichier de départ pour être remplacés. Le bandeau de ce sujet se retrouve dans le README du labo et dans celui de votre rendu.
+Le jeu semé ne contient aucun compte réel, et ses mots de passe sont fictifs, écrits dans le fichier de départ pour être remplacés. Les deux comptes d'apprenant et le compte de gestion qui s'y trouvent ne servent qu'à démontrer des refus, et un mot de passe de démonstration qui ressemble à un vrai est un incident qui attend son heure.
 
-Le jeu du labo porte trois salles, trois comptes et de quoi rendre visible une réponse non bornée. Il ne vient d'aucune base vivante et ne doit jamais en approcher une : la première règle de ce TP n'est pas technique, elle est de ne pas exposer ce que vous fabriquez.
+Le bandeau de ce sujet se retrouve dans `labo/README.md` et dans le README de votre rendu. La première règle de ce TP n'est pas technique : ce que vous fabriquez ici ne sort pas de la machine, et ne s'approche d'aucune base qui porte une donnée vivante.
 
 <a id="tp-04-ii-le-point-de-départ"></a>
 
@@ -88,28 +93,32 @@ Le labo se construit à l'envers, et c'est ce qui garantit que la version fautiv
 
 ### A. Six correctifs appliqués à l'envers
 
-Un correctif inversé est un patch qui remet la faute. Il y en a un par famille, de `labo/fautes/01-bola.patch` à `labo/fautes/06-journal.patch`, et ils s'appliquent dans l'ordre de leur numéro. Le `01` porte le nom anglais de sa faute, BOLA (Broken Object Level Authorization), le contrôle d'accès au niveau de l'objet.
+Un correctif inversé est un patch qui remet la faute. Il y en a un par famille, dans `labo/fautes/`, et ils s'appliquent dans l'ordre de leur numéro. Le premier porte le nom anglais de sa faute, BOLA (Broken Object Level Authorization), le contrôle d'accès au niveau de l'objet.
 
-Deux noms du tableau sont des sigles, et ils se développent une fois pour toutes. Le sigle SSRF (Server-Side Request Forgery) désigne la requête que le serveur émet vers une destination choisie par le client. L'injection SQL (Structured Query Language, le langage d'interrogation des bases de données relationnelles) désigne une entrée qui devient une instruction pour la base.
+Un nom du tableau se développe une fois pour toutes : l'injection SQL (Structured Query Language, le langage d'interrogation des bases de données relationnelles) désigne une entrée qui devient une instruction pour la base.
 
 Les codes `A01` à `A10` sont ceux du Top 10 de l'OWASP (Open Worldwide Application Security Project), millésime 2025, et les codes `API1` à `API10` ceux de son API Security Top 10, millésime 2023. Les deux millésimes comptent : un code ne désigne pas la même chose en 2021 et en 2025.
 
 | Fichier | Famille | Codes | Chapitre |
 | --- | --- | --- | --- |
-| `01-bola.patch` | contrôle d'accès, objet et fonction | A01, API1, API3, API5 | 03 |
-| `02` | injection dans la requête de base de données | A05 | 04 |
-| `03` | authentification et stockage des mots de passe | A07, API2 | 06 |
-| `04` | configuration exposée et comptes par défaut | A02, API8 | 07 |
-| `05` | consommation de ressources et SSRF | API4, API7 | 09 |
-| `06-journal.patch` | journalisation et conditions exceptionnelles | A09, A10 | 10 |
+| `01-bola.patch` | contrôle d'accès au niveau de l'objet | API1 | 03 |
+| `02-proprietes.patch` | propriétés exposées | API3 | 03 |
+| `03-injection.patch` | injection dans la requête de base de données | A05 | 04 |
+| `04-mots-de-passe.patch` | stockage des mots de passe | A07 | 06 |
+| `05-configuration.patch` | erreur interne rendue au client | A10 | 10 |
+| `06-journal.patch` | donnée personnelle au journal | A09 | 10 |
 
-Les deux derniers noms de la colonne Fichier sont donnés en entier parce que ce sont les deux bornes de la série ; les quatre du milieu portent leur numéro et leur famille, et `labo/README.md` donne leur nom exact.
+Le nom d'un fichier dit la famille telle que le labo la range ; la description de la partie III.A dit ce que la faute change dans le code, et c'est elle qui compte quand les deux ne se recouvrent pas exactement.
 
 ### B. Appliquer, vérifier, revenir
 
-`labo/README.md` donne la commande d'application, celle du retour en arrière, et l'état attendu après chaque étape. Lisez-le avant d'appliquer : l'ordre compte, et un patch posé de travers laisse un dépôt à moitié fautif, plus difficile à lire qu'un dépôt intact.
+`labo/README.md` dit ce que contient chaque fichier, la commande qui applique les six patchs et le sens des codes de sortie de la vérification. Lisez-le avant d'appliquer : l'ordre compte, et un patch posé de travers laisse un dépôt à moitié fautif, plus difficile à lire qu'un dépôt intact.
 
-`labo/verifier.sh` rejoue les six tests attendus, un par famille, et c'est lui qui rend le verdict. Votre propre campagne ne le remplace pas : elle peut être verte alors qu'une famille reste ouverte, si vous avez testé ce que vous avez corrigé au lieu de ce qui devait l'être.
+Un patch appliqué se défait avec le même outil et l'option inverse, `git apply -R`. C'est le geste qui remet le dépôt dans son état d'origine, et c'est le seul usage qu'on en fait ici.
+
+`labo/verifier.sh` rejoue les six tests attendus, un par famille, et c'est lui qui rend le verdict. Il se lance depuis la racine du dépôt, et si les dépendances ne sont pas dans l'environnement Python courant, le dossier qui les contient se déclare dans `LABO_DEPS` avant la commande.
+
+Votre propre campagne ne remplace pas ce verdict. Elle peut être verte alors qu'une famille reste ouverte, si vous avez testé ce que vous avez corrigé au lieu de ce qui devait l'être.
 
 > ⚠️ Le retour en arrière n'est pas le rendu. Remettre le dépôt dans son état d'avant les six correctifs inversés est le geste du labo, et il ne remplit pas le rapport de preuves, qui demande la faute nommée, la reproduction, le correctif et sa limite. Un rendu qui ne porte que le second état n'a rien à montrer, et un relecteur le voit en une minute.
 
@@ -117,9 +126,9 @@ Les deux derniers noms de la colonne Fichier sont donnés en entier parce que ce
 
 Sur un labo intact, les six tests échouent. Recopiez la sortie obtenue chez vous dans `preuves/` avant toute modification : c'est la moitié avant de chaque ligne du rapport, et c'est la seule pièce qu'on ne peut pas reconstituer après coup.
 
-Un échec nomme une famille, pas une ligne de code. Le chapitre indiqué dans le tableau de la partie II.A dit où se prend la décision à déplacer, et la trace, elle, ne le dit pas.
+Un échec nomme une famille et une attente, pas une ligne de code. Le chapitre indiqué dans le tableau de la partie II.A dit où se prend la décision à déplacer, et la trace, elle, ne le dit pas.
 
-Une sortie verte obtenue trop tôt se vérifie. Un test qui passait avant votre correctif documente un comportement déjà juste ; il ne prouve rien de votre travail, et le confondre avec une preuve est le piège de tout ce TP.
+Une sortie verte obtenue trop tôt se vérifie. La vérification constate qu'un comportement a changé, pas que le correctif est le bon : une route qui refuse toutes les réservations rend bien le `404` attendu, et n'a rien corrigé. C'est le rapport de preuves qui distingue les deux, et c'est pourquoi il demande une requête et sa réponse, pas seulement un verdict.
 
 <a id="tp-04-iii-les-six-familles-et-le-rapport-de-preuves"></a>
 
@@ -131,12 +140,12 @@ Six familles, six correctifs, six preuves. Le contrat de la partie A dit ce qui 
 
 Six lignes à cocher, une par famille. Ce qui est décrit comme ouvert l'est sur un labo appliqué et non corrigé ; ce qui est décrit comme attendu est ce que le test attendu, puis votre rapport, doivent établir, et l'affirmer ne suffit pas.
 
-- [ ] **Contrôle d'accès** (`01`, A01, API1, API3, API5). Ouvert : un compte connecté lit et annule la réservation d'un autre, la création d'une salle ne regarde pas le rôle de l'appelant, et la réponse d'une réservation recopie tous les champs de la table. Attendu : `401` sans jeton, `404` sur la réservation d'un autre, `403` sur la création d'une salle pour un compte qui n'a pas le rôle de gestion, et un modèle de sortie qui n'énumère que les champs publics.
-- [ ] **Injection dans la requête de base de données** (`02`, A05). Ouvert : le filtre de la route de liste assemble sa condition dans une chaîne, et une valeur qui ferme la chaîne rend des lignes que le filtre n'autorisait pas. Attendu : la condition est liée et jamais assemblée, une valeur qui n'est le nom d'aucune salle rend une liste vide, et la liste entière ne réapparaît pas. Retirer le filtre pour revenir au contrat du socle est admis, à condition de l'écrire dans le rapport.
-- [ ] **Authentification et stockage des mots de passe** (`03`, A07, API2). Ouvert : la table des comptes range le mot de passe en clair, et la connexion rend trois réponses distinctes, `404` `compte_inconnu`, `401` `mot_de_passe_incorrect` et `403` `compte_desactive`, ce qui apprend à qui veut essayer quels comptes existent. Attendu : la colonne ne contient plus qu'une empreinte `$2b$`, obtenue par `bcrypt` avec un sel tiré par compte et un coût réglé, et un compte inconnu comme un mot de passe faux rendent la même réponse, même code et même message.
-- [ ] **Configuration exposée et comptes par défaut** (`04`, A02, API8). Ouvert : la documentation automatique et le document qui la décrit sont servis en toutes circonstances, la politique CORS (Cross-Origin Resource Sharing, l'accès depuis une origine de navigateur) accepte n'importe quelle origine avec toutes les méthodes, et le jeu de démonstration sème un compte dont le mot de passe est écrit dans un fichier du dépôt. Attendu : la documentation ne répond plus hors d'un mode de démonstration, la politique n'admet qu'une liste fermée d'origines, et aucun compte de démonstration ne survit à un démarrage de production.
-- [ ] **Consommation de ressources et SSRF** (`05`, API4, API7). Ouvert : la route qui liste les réservations d'une salle rend tout, quel qu'en soit le nombre, rien ne compte les requêtes d'un même client, et la route d'import récupère le fichier à l'adresse que le client fournit. Attendu : un maximum de taille de page que rien ne peut dépasser, un refus `429` au-delà du débit avec l'en-tête qui dit quand réessayer, et un import qui refuse avant tout appel une adresse hors d'une liste fermée ou classée locale au lien.
-- [ ] **Journalisation et conditions exceptionnelles** (`06`, A09, A10). Ouvert : un refus d'autorisation ne laisse aucune trace, et une exception non prévue rend sa pile d'appels au client. Attendu : chaque refus laisse une ligne de journal qui porte l'horodatage, l'acteur et un identifiant de corrélation, aucune ligne ne contient de mot de passe, de jeton ni de corps de requête, et une exception rend au client un code et l'identifiant de corrélation, rien de plus.
+- [ ] **Contrôle d'accès au niveau de l'objet** (`01-bola.patch`, API1). Ouvert : la dépendance qui charge une réservation rend l'objet dont l'identifiant est demandé, sans comparer `demandeur` à l'appelant, et n'importe quel compte connecté lit et annule donc la réservation d'un autre. Attendu : les deux routes rendent `404`, et non `403`, parce qu'un `403` confirmerait l'existence de la réservation ; la distinction entre les deux refus ne survit que dans le journal, qui garde la trace du refus.
+- [ ] **Propriétés exposées** (`02-proprietes.patch`, API3). Ouvert : les deux routes de lecture ont perdu leur modèle de sortie déclaré, et la réponse suit désormais la table entière, `jeton_annulation` compris. Attendu : aucun champ non déclaré ne sort, ni sur le détail d'une réservation ni sur l'agenda d'une salle, et c'est le schéma de sortie qui le garantit, pas un nettoyage après coup.
+- [ ] **Injection dans la requête de base de données** (`03-injection.patch`, A05). Ouvert : le filtre `q` de la liste des salles est assemblé dans une chaîne de format, et une valeur qui ferme la chaîne change la condition au lieu de rester une valeur. Attendu : la condition est liée ; une valeur qui n'est le nom d'aucune salle rend une liste vide, jamais la liste entière.
+- [ ] **Stockage des mots de passe** (`04-mots-de-passe.patch`, A07). Ouvert : la colonne `empreinte` contient le mot de passe lui-même, et la vérification compare deux chaînes à l'identique. Attendu : la colonne porte une empreinte `bcrypt`, avec son sel et son coût, le bon mot de passe est accepté, un faux est refusé, et la comparaison passe par `bcrypt.checkpw`.
+- [ ] **Erreur interne rendue au client** (`05-configuration.patch`, A10). Ouvert : le gestionnaire d'exception globale joint la pile d'appels au corps de la réponse, ce qui publie les chemins, les modules et la cause d'une panne. Attendu : un `500` porte l'enveloppe du socle, `code` et `message`, et rien de la cause ; la pile reste dans le journal, où elle sert.
+- [ ] **Donnée personnelle au journal** (`06-journal.patch`, A09). Ouvert : la liste des champs autorisés au journal accepte `corps`, et le corps de requête arrive dans la trace, nom porté sur la place compris. Attendu : un refus métier journalise la décision, son code, la route, la cible et l'acteur, et jamais le contenu saisi ; la liste des champs autorisés est fermée et le reste.
 
 ### B. Le rapport de preuves
 
@@ -154,7 +163,7 @@ Les sept colonnes, et ce que chacune porte :
 
 > 💡 Ce qu'est une preuve. Une sortie de commande, une requête et sa réponse, un extrait de journal, recopiés tels qu'ils sont sortis. Une sortie attendue écrite à la main n'en est pas une, et un rapport qui en contient une se lit comme un rapport faux, même quand le code est juste.
 
-Deux règles portent sur le contenu du rapport. Aucune preuve ne contient de secret, de jeton, de mot de passe ni de donnée personnelle : un mot de passe recopié dans un rapport est une fuite, même dans un dépôt privé, et même si le compte est fictif. Et une preuve se suffit à elle-même : sortie, requête ou trace, sans phrase qui l'annonce à sa place.
+Deux règles portent sur le contenu du rapport. Aucune preuve ne contient de secret, de jeton, de mot de passe ni de donnée personnelle. Et la sixième famille rend cette règle délicate : sa preuve avant doit montrer le champ `corps` présent dans la ligne de journal, jamais le nom que ce champ portait, sans quoi la preuve devient la fuite qu'elle dénonce.
 
 ### C. Les cinq repères
 
@@ -168,6 +177,8 @@ Toutes les catégories ne se corrigent pas ici. Cinq d'entre elles sont lues, si
 | API9 | mauvaise gestion de l'inventaire | chapitre 09 | il demande un inventaire d'environnements, qui vit hors du dépôt |
 | API10 | usage non sûr d'API tierces | chapitre 09 | le labo n'appelle aucun service tiers |
 
+Deux chapitres ne posent aucune faute au labo : la configuration exposée et la consommation de ressources. Leurs catégories se situent dans la carte au même titre que les cinq repères, et le labo ne les met pas à l'épreuve : c'est une limite du labo, pas une invitation à les ignorer.
+
 Ces cinq lignes se situent dans la carte que le chapitre 02 fait remplir : la route du labo concernée, la propriété visée, ou la mention sans objet quand il n'y en a pas. Aucun correctif n'est demandé pour elles, et leur absence du rapport de preuves n'est pas un manque.
 
 Facultatif, et sans effet sur la relecture : traiter API6 en proposition d'exigence, sans code, avec son seuil et le comportement attendu au-delà du seuil, et l'ajouter à la carte.
@@ -176,26 +187,22 @@ Facultatif, et sans effet sur la relecture : traiter API6 en proposition d'exige
 
 ## IV. Le livrable
 
-Le rendu est votre dépôt du socle, avec les six correctifs inversés appliqués puis corrigés. Vous ne repartez pas d'un projet neuf, vous ne changez pas de contrat, et vous ne supprimez pas le labo : il porte la preuve que votre correctif répond à la faute posée.
+Le rendu est votre code corrigé, les tests que vous ajoutez et le rapport de preuves. Vous ne repartez pas d'un projet neuf, vous ne changez pas de contrat, et vous ne modifiez pas `labo/` : ce dossier porte les fautes d'origine, il ne fait pas partie de ce que vous corrigez, et le toucher rend la vérification muette.
 
 ### A. Le dépôt corrigé
 
 ```text
-mon-tp-api/
+cours-owasp-applications-api/
 ├── app/
-├── labo/
-│   ├── fautes/
-│   ├── README.md
-│   └── verifier.sh
 ├── preuves/
-│   └── rapport-de-preuves.md
 ├── tests/
 │   └── securite/
-├── README.md
+├── labo/                 à laisser tel quel
+├── Readme.md
 └── requirements.txt
 ```
 
-Trois commandes doivent fonctionner depuis un clone neuf : l'installation des dépendances, la campagne de tests, et `labo/verifier.sh`. Les six tests attendus passent, votre campagne passe, et le serveur démarre sur `127.0.0.1` avec vos six correctifs en place.
+Les chapitres du cours restent à la racine, vous n'y touchez pas. Trois commandes doivent fonctionner sur une copie fraîche de votre dépôt : l'installation des dépendances, la campagne de tests, et `labo/verifier.sh`. Les six tests attendus passent, votre campagne passe, et le serveur démarre sur `127.0.0.1` avec vos six correctifs en place.
 
 Les tests que vous écrivez vous-même vivent dans `tests/securite/`, un fichier par famille corrigée. Ils ne remplacent pas les six tests attendus : ils prouvent que la correction tient, et ils repassent au rouge si quelqu'un la retire.
 
@@ -234,8 +241,12 @@ Avant de rendre, cochez, et nommez la preuve de chaque ligne. Une case cochée s
 - [ ] Les six tests de `labo/verifier.sh` passent. Preuve attendue : la sortie complète de la commande, ses six verdicts au vert, recopiée sous la sortie initiale du rapport.
 - [ ] Chaque famille a sa ligne remplie, sans case vide. Preuve attendue : le tableau des six lignes, colonnes reproduction, correctif, preuve avant, preuve après et limite.
 - [ ] La preuve avant est antérieure au correctif et montre l'échec. Preuve attendue : la requête et la réponse obtenues sur le labo non corrigé, avec le code de statut et le corps.
-- [ ] Chaque correctif est côté serveur. Preuve attendue : le fichier et la fonction cités dans la colonne Correctif, et aucun correctif qui tienne à un en-tête ou à une page.
-- [ ] La famille de la journalisation a sa trace. Preuve attendue : un extrait de journal obtenu en provoquant un refus, avec ses trois champs, et l'absence de mot de passe et de jeton dans la ligne.
+- [ ] La réservation d'un autre compte est inaccessible. Preuve attendue : la lecture et l'annulation du même identifiant avec un autre jeton, et les deux `404` obtenus.
+- [ ] Aucune réponse de lecture ne porte de champ interne. Preuve attendue : le corps d'un détail et d'un agenda, recopiés, sans `jeton_annulation` dans les clés.
+- [ ] Le filtre de la liste des salles ne change pas la condition. Preuve attendue : la requête dont le filtre n'est le nom d'aucune salle, et la liste vide obtenue.
+- [ ] La colonne `empreinte` ne contient plus de mot de passe. Preuve attendue : la valeur enregistrée pour un compte créé, son préfixe d'empreinte, et les deux vérifications, la bonne et la fausse.
+- [ ] Une panne ne publie rien de l'application. Preuve attendue : la réponse d'erreur interne obtenue, ses deux clés, et l'absence de pile et de chemin de fichier.
+- [ ] Le journal d'un refus ne porte pas le contenu saisi. Preuve attendue : l'extrait de journal d'un refus métier, qui montre les champs autorisés et le champ du corps absent, sans recopier le nom.
 - [ ] Au moins quatre familles ont leur test de non-régression dans `tests/securite/`. Preuve attendue : la sortie de la campagne sur ce dossier, et le rouge obtenu quand vous retirez un correctif.
 - [ ] Le rapport nomme une limite par famille. Preuve attendue : six phrases, une par ligne, qui nomment chacune un cas non couvert.
 - [ ] Aucune preuve ne contient de secret, de jeton, de mot de passe ni de donnée personnelle. Preuve attendue : la recherche lancée sur `preuves/`, et son résultat vide.

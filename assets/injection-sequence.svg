@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-injection-sequence">
+  <title id="titre-injection-sequence">Deux traversées d'une même requête : la valeur concaténée devient du texte, la valeur liée reste une donnée</title>
+  <desc>Quatre colonnes verticales : route, requête SQL, pilote, base. En haut, la valeur reçue est assemblée dans le texte SQL, qui parvient entier à la base : la base lit la valeur comme du code. En bas, le texte SQL est écrit une fois, la valeur part à côté, et le pilote la lie à son emplacement : elle ne devient jamais du texte.</desc>
+  <defs>
+    <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .noeud-fort { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 3; }
+      .cadre { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .etiquette { fill: #f2f2f7; stroke: none; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .bande { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .fine { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+    </style>
+  </defs>
+  <rect class="noeud" x="55.0" y="24.0" width="190.0" height="40.0" rx="8"/>
+  <text class="titre" x="150" y="50" text-anchor="middle">Route</text>
+  <path class="frontiere" d="M 150 64 L 150 84"/>
+  <path class="frontiere" d="M 150 108 L 150 348"/>
+  <path class="frontiere" d="M 150 374 L 150 560"/>
+  <rect class="noeud" x="375.0" y="24.0" width="190.0" height="40.0" rx="8"/>
+  <text class="titre" x="470" y="50" text-anchor="middle">Requête SQL</text>
+  <path class="frontiere" d="M 470 64 L 470 84"/>
+  <path class="frontiere" d="M 470 108 L 470 348"/>
+  <path class="frontiere" d="M 470 374 L 470 560"/>
+  <rect class="noeud" x="695.0" y="24.0" width="190.0" height="40.0" rx="8"/>
+  <text class="titre" x="790" y="50" text-anchor="middle">Pilote</text>
+  <path class="frontiere" d="M 790 64 L 790 84"/>
+  <path class="frontiere" d="M 790 108 L 790 348"/>
+  <path class="frontiere" d="M 790 374 L 790 560"/>
+  <rect class="noeud" x="965.0" y="24.0" width="190.0" height="40.0" rx="8"/>
+  <text class="titre" x="1060" y="50" text-anchor="middle">Base</text>
+  <path class="frontiere" d="M 1060 64 L 1060 84"/>
+  <path class="frontiere" d="M 1060 108 L 1060 348"/>
+  <path class="frontiere" d="M 1060 374 L 1060 560"/>
+  <rect class="etiquette" x="18.0" y="84.6" width="169.2" height="23.0" rx="3"/>
+  <text class="bande" x="30" y="100" text-anchor="start">La concaténation</text>
+  <path class="trait" d="M 155 140 L 465 140" marker-end="url(#pointe)"/>
+  <rect class="etiquette" x="230.7" y="116.1" width="158.7" height="21.0" rx="3"/>
+  <text class="legende" x="310" y="130" text-anchor="middle">le nom reçu, tel quel</text>
+  <path class="trait" d="M 475 200 L 785 200" marker-end="url(#pointe)"/>
+  <rect class="etiquette" x="504.5" y="176.1" width="251.0" height="21.0" rx="3"/>
+  <text class="legende" x="630" y="190" text-anchor="middle">une seule chaîne, la valeur dedans</text>
+  <path class="trait" d="M 795 260 L 1055 260" marker-end="url(#pointe)"/>
+  <rect class="etiquette" x="796.7" y="236.1" width="256.5" height="21.0" rx="3"/>
+  <text class="legende" x="925" y="250" text-anchor="middle">la base lit la valeur comme du code</text>
+  <rect class="etiquette" x="840.5" y="282.1" width="219.5" height="21.0" rx="3"/>
+  <text class="legende" x="1048" y="296" text-anchor="end">la condition ajoutée s'exécute</text>
+  <path class="frontiere" d="M 30 336 L 1150 336"/>
+  <rect class="etiquette" x="18.0" y="346.6" width="219.7" height="23.0" rx="3"/>
+  <text class="bande" x="30" y="362" text-anchor="start">La requête paramétrée</text>
+  <path class="trait" d="M 155 400 L 465 400" marker-end="url(#pointe)"/>
+  <rect class="etiquette" x="201.8" y="376.1" width="216.5" height="21.0" rx="3"/>
+  <text class="legende" x="310" y="390" text-anchor="middle">le texte SQL est écrit une fois</text>
+  <path class="trait" d="M 475 460 L 785 460" marker-end="url(#pointe)"/>
+  <rect class="etiquette" x="552.1" y="436.1" width="155.8" height="21.0" rx="3"/>
+  <text class="legende" x="630" y="450" text-anchor="middle">la valeur part à côté</text>
+  <path class="trait" d="M 795 520 L 1055 520" marker-end="url(#pointe)"/>
+  <rect class="etiquette" x="825.3" y="496.1" width="199.3" height="21.0" rx="3"/>
+  <text class="legende" x="925" y="510" text-anchor="middle">la valeur reste une donnée</text>
+  <rect class="etiquette" x="304.1" y="575.4" width="571.7" height="22.0" rx="3"/>
+  <text class="detail" x="590" y="590" text-anchor="middle">En haut, la valeur est devenue du texte ; en bas, elle ne l'est jamais devenue.</text>
+</svg>

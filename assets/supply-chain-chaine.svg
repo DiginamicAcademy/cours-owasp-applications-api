@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-supply-chain-chaine">
+  <title id="titre-supply-chain-chaine">Le trajet d'une dépendance de la source au poste, et les trois points où l'on peut vérifier quelque chose</title>
+  <desc>Quatre cases horizontales : la source, la construction, le registre, le poste. Trois arrêts numérotés ponctuent le trajet : le verrou, l'empreinte de l'artefact, la signature. Deux panneaux disent ce que chaque arrêt vérifie et ce qu'aucun des trois ne vérifie.</desc>
+  <defs>
+    <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .noeud-fort { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 3; }
+      .cadre { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .etiquette { fill: #f2f2f7; stroke: none; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .bande { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .fine { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+    </style>
+  </defs>
+  <rect class="noeud" x="30.0" y="70.0" width="230.0" height="110.0" rx="8"/>
+  <text class="detail" x="145" y="121.18" text-anchor="middle">la source</text>
+  <text class="legende" x="145" y="138.42" text-anchor="middle">le code et le verrou</text>
+  <rect class="noeud" x="320.0" y="70.0" width="230.0" height="110.0" rx="8"/>
+  <text class="detail" x="435" y="121.18" text-anchor="middle">la construction</text>
+  <text class="legende" x="435" y="138.42" text-anchor="middle">l'artefact produit</text>
+  <rect class="noeud" x="610.0" y="70.0" width="230.0" height="110.0" rx="8"/>
+  <text class="detail" x="725" y="121.18" text-anchor="middle">le registre</text>
+  <text class="legende" x="725" y="138.42" text-anchor="middle">l'artefact publié</text>
+  <rect class="noeud" x="900.0" y="70.0" width="230.0" height="110.0" rx="8"/>
+  <text class="detail" x="1015" y="121.18" text-anchor="middle">le poste</text>
+  <text class="legende" x="1015" y="138.42" text-anchor="middle">l'artefact installé</text>
+  <path class="trait" d="M 262 125 L 274 125" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 306 125 L 318 125" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 552 125 L 564 125" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 596 125 L 608 125" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 842 125 L 854 125" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 886 125 L 898 125" marker-end="url(#pointe)"/>
+  <circle class="noeud" cx="290" cy="125" r="14"/>
+  <text class="detail" x="290" y="130" text-anchor="middle">1</text>
+  <circle class="noeud" cx="580" cy="125" r="14"/>
+  <text class="detail" x="580" y="130" text-anchor="middle">2</text>
+  <circle class="noeud" cx="870" cy="125" r="14"/>
+  <text class="detail" x="870" y="130" text-anchor="middle">3</text>
+  <rect class="cadre" x="30.0" y="230.0" width="540.0" height="300.0" rx="8"/>
+  <text class="titre" x="300" y="359.7" text-anchor="middle">Ce que chaque arrêt vérifie</text>
+  <text class="legende" x="300" y="377.42" text-anchor="middle">le verrou : les versions installées, et rien de plus</text>
+  <text class="legende" x="300" y="394.42" text-anchor="middle">l'empreinte : que l'artefact reçu est celui qui a été construit</text>
+  <text class="legende" x="300" y="411.42" text-anchor="middle">la signature : l'origine et l'intégrité, jamais l'innocuité</text>
+  <rect class="cadre" x="610.0" y="230.0" width="540.0" height="300.0" rx="8"/>
+  <text class="titre" x="880" y="351.2" text-anchor="middle">Ce qu'aucun des trois ne vérifie</text>
+  <text class="legende" x="880" y="368.92" text-anchor="middle">que le paquet fait ce qu'il prétend faire</text>
+  <text class="legende" x="880" y="385.92" text-anchor="middle">qu'une dépendance transitive restera maintenue</text>
+  <text class="legende" x="880" y="402.92" text-anchor="middle">qu'un composant non maintenu sera corrigé un jour</text>
+  <text class="legende" x="880" y="419.92" text-anchor="middle">que le compte qui publie est tenu par qui il dit</text>
+  <rect class="etiquette" x="328.9" y="563.4" width="522.1" height="22.0" rx="3"/>
+  <text class="detail" x="590" y="578" text-anchor="middle">Un verrou dit ce qu'on installe ; il ne dit pas si ce qu'on installe est sûr.</text>
+</svg>

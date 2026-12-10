@@ -91,6 +91,8 @@ rend la réservation demandée, quel qu'en soit le demandeur. Le paramètre `app
 déclaré, injecté, et jamais lu. Un argument de dépendance qu'aucune ligne n'utilise est le
 symptôme le plus lisible d'un contrôle manquant ; Ruff le signale comme argument inutilisé.
 
+![Quatre contrôles successifs sur une même requête, le refus que chacun oppose et ce que son absence laisse passer : un jeton valide n'ouvre pas les trois portes suivantes.](assets/controle-acces-quatre-portes.svg)
+
 ### B. Le contrôle déplacé dans l'interface
 
 Une application qui masque un bouton croit souvent avoir fermé une route. Ce qui est masqué,

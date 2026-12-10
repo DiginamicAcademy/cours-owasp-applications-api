@@ -1,0 +1,18 @@
+%% Source de assets/injection-sequence.svg, module 6, chapitre 04.
+%% Deux traversées de la même requête : en haut la valeur est concaténée dans le
+%% texte SQL et devient du code ; en bas le texte est écrit une fois, la valeur
+%% part à côté et le pilote la lie à son emplacement.
+sequenceDiagram
+    participant R as Route
+    participant Q as Requête SQL
+    participant P as Pilote
+    participant B as Base
+    Note over R,B: La concaténation
+    R->>Q: le nom reçu, tel quel
+    Q->>P: une seule chaîne, la valeur dedans
+    P->>B: la base lit la valeur comme du code
+    Note over B: la condition ajoutée s'exécute
+    Note over R,B: La requête paramétrée
+    R->>Q: le texte SQL est écrit une fois
+    Q->>P: la valeur part à côté
+    P->>B: la valeur reste une donnée

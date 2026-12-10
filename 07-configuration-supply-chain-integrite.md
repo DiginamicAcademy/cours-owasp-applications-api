@@ -169,6 +169,8 @@ Un verrou se relit en différence, et c'est là qu'il rend service. Un changemen
 
 L'histoire récente de cette catégorie tient en deux dates. En 2019, la compromission de SolarWinds a touché environ dix-huit mille organisations par une mise à jour signée et légitime au moment où elle a été distribuée. En 2025, un ver de la chaîne npm a publié des versions malveillantes de paquets populaires, y a glissé un script qui s'exécute à l'installation, et s'est servi des jetons trouvés sur les machines des développeurs pour se propager, jusqu'à plus de cinq cents versions de paquets. Dans les deux cas, le défaut n'est pas dans le code de l'application : il entre par ce qu'elle installe.
 
+![Le trajet d'une dépendance de la source au poste, les trois points où l'on peut vérifier quelque chose et ce qu'aucun des trois ne vérifie : un verrou dit ce qu'on installe, pas si c'est sûr.](assets/supply-chain-chaine.svg)
+
 ### B. Inventorier et surveiller
 
 Un inventaire de composants est une liste datée de ce que l'application embarque : nom, version, empreinte, dépendance qui l'a tiré, date du relevé. A03:2025 en fait le premier geste de sa démarche de prévention, sous le nom de SBOM (Software Bill of Materials), et demande de le produire de façon centralisée plutôt que par projet.

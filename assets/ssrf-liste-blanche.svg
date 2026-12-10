@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-ssrf-liste-blanche">
+  <title id="titre-ssrf-liste-blanche">Quatre contrôles en cascade sur une URL fournie par le client, et les deux sorties possibles</title>
+  <desc>Une URL arrive par le haut. Quatre contrôles se succèdent dans l'ordre : le schéma, l'hôte, le port, la redirection. À droite, ce que chacun refuse. En bas, deux sorties : l'appel part vers un hôte de la liste après résolution de l'adresse, ou aucun appel ne sort et le refus est journalisé. La redirection est le contrôle que l'on oublie.</desc>
+  <defs>
+    <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .noeud-fort { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 3; }
+      .cadre { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .etiquette { fill: #f2f2f7; stroke: none; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .bande { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .fine { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+    </style>
+  </defs>
+  <rect class="noeud" x="430.0" y="40.0" width="320.0" height="64.0" rx="8"/>
+  <text class="detail" x="590" y="68.18" text-anchor="middle">une URL fournie par le client</text>
+  <text class="legende" x="590" y="85.42" text-anchor="middle">schéma, hôte, port, chemin</text>
+  <rect class="noeud" x="400.0" y="140.0" width="380.0" height="52.0" rx="8"/>
+  <text class="detail" x="590" y="170.68" text-anchor="middle">1. le schéma</text>
+  <rect class="noeud" x="400.0" y="204.0" width="380.0" height="52.0" rx="8"/>
+  <text class="detail" x="590" y="234.68" text-anchor="middle">2. l'hôte</text>
+  <rect class="noeud" x="400.0" y="268.0" width="380.0" height="52.0" rx="8"/>
+  <text class="detail" x="590" y="298.68" text-anchor="middle">3. le port</text>
+  <rect class="noeud-fort" x="400.0" y="332.0" width="380.0" height="62.0" rx="8"/>
+  <text class="detail" x="590" y="359.18" text-anchor="middle">4. la redirection</text>
+  <text class="legende" x="590" y="376.42" text-anchor="middle">celui qu'on oublie</text>
+  <path class="trait" d="M 590 104 L 590 138" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 590 192 L 590 202" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 590 256 L 590 266" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 590 320 L 590 330" marker-end="url(#pointe)"/>
+  <rect class="cadre" x="810.0" y="140.0" width="340.0" height="240.0" rx="8"/>
+  <text class="titre" x="980" y="222.7" text-anchor="middle">Ce que chaque étage refuse</text>
+  <text class="legende" x="980" y="240.42" text-anchor="middle">le schéma : file, ftp</text>
+  <text class="legende" x="980" y="257.42" text-anchor="middle">l'hôte : absent de la liste</text>
+  <text class="legende" x="980" y="274.42" text-anchor="middle">le port : hors 80 et 443</text>
+  <text class="legende" x="980" y="291.42" text-anchor="middle">la redirection : hôte hors liste</text>
+  <text class="legende" x="980" y="308.42" text-anchor="middle">et une redirection en plusieurs sauts</text>
+  <path class="trait" d="M 590 394 L 590 424 L 435 424 L 435 466" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 590 424 L 755 424 L 755 466" marker-end="url(#pointe)"/>
+  <rect class="noeud" x="300.0" y="468.0" width="270.0" height="100.0" rx="8"/>
+  <text class="detail" x="435" y="505.68" text-anchor="middle">l'appel sort</text>
+  <text class="legende" x="435" y="522.92" text-anchor="middle">vers un hôte de la liste</text>
+  <text class="legende" x="435" y="539.92" text-anchor="middle">après résolution de l'adresse</text>
+  <rect class="noeud" x="620.0" y="468.0" width="270.0" height="100.0" rx="8"/>
+  <text class="detail" x="755" y="505.68" text-anchor="middle">aucun appel ne sort</text>
+  <text class="legende" x="755" y="522.92" text-anchor="middle">refus rendu au client</text>
+  <text class="legende" x="755" y="539.92" text-anchor="middle">ligne de journal</text>
+  <rect class="etiquette" x="177.5" y="592.1" width="825.0" height="21.0" rx="3"/>
+  <text class="legende" x="590" y="606" text-anchor="middle">Le contrôle textuel ne suffit pas seul : l'adresse est résolue après les contrôles, et une redirection se vérifie à chaque saut.</text>
+</svg>

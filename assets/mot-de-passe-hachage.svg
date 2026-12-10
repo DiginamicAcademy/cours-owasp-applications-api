@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-mot-de-passe-hachage">
+  <title id="titre-mot-de-passe-hachage">Ce qu'on range à l'inscription et ce qu'on refait à la vérification</title>
+  <desc>Deux chemins horizontaux. À l'inscription, le mot de passe saisi reçoit un sel tiré au hasard, passe par un hachage lent dont le coût est réglé, et seule la valeur obtenue est rangée. À la vérification, le mot de passe présenté reprend le sel rangé, subit le même hachage, et les deux empreintes sont comparées. Une case marquée d'une croix rappelle que le mot de passe en clair n'est rangé nulle part.</desc>
+  <defs>
+    <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .noeud-fort { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 3; }
+      .cadre { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .etiquette { fill: #f2f2f7; stroke: none; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .bande { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .fine { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+    </style>
+  </defs>
+  <rect class="etiquette" x="18.0" y="32.6" width="149.7" height="23.0" rx="3"/>
+  <text class="bande" x="30" y="48" text-anchor="start">1. L'inscription</text>
+  <rect class="noeud" x="30.0" y="70.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="150" y="126.18" text-anchor="middle">le mot de passe saisi</text>
+  <text class="legende" x="150" y="143.42" text-anchor="middle">une chaîne, une fois</text>
+  <rect class="noeud" x="300.0" y="70.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="420" y="126.18" text-anchor="middle">un sel tiré au hasard</text>
+  <text class="legende" x="420" y="143.42" text-anchor="middle">unique par compte</text>
+  <rect class="noeud" x="570.0" y="70.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="690" y="117.68" text-anchor="middle">un hachage lent</text>
+  <text class="legende" x="690" y="134.92" text-anchor="middle">coût réglé,</text>
+  <text class="legende" x="690" y="151.92" text-anchor="middle">sel compris</text>
+  <rect class="noeud" x="840.0" y="70.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="960" y="117.68" text-anchor="middle">la valeur rangée</text>
+  <text class="legende" x="960" y="134.92" text-anchor="middle">algorithme, coût,</text>
+  <text class="legende" x="960" y="151.92" text-anchor="middle">sel et empreinte</text>
+  <path class="trait" d="M 273 130 L 297 130" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 543 130 L 567 130" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 813 130 L 837 130" marker-end="url(#pointe)"/>
+  <rect class="cadre" x="840.0" y="214.0" width="240.0" height="62.0" rx="8"/>
+  <path class="trait" d="M 858 236 L 884 262"/>
+  <path class="trait" d="M 884 236 L 858 262"/>
+  <text class="detail" x="896" y="244" text-anchor="start">le mot de passe en clair</text>
+  <text class="legende" x="896" y="266" text-anchor="start">n'est rangé nulle part</text>
+  <rect class="etiquette" x="18.0" y="334.6" width="166.7" height="23.0" rx="3"/>
+  <text class="bande" x="30" y="350" text-anchor="start">2. La vérification</text>
+  <rect class="noeud" x="30.0" y="372.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="150" y="428.18" text-anchor="middle">le mot de passe présenté</text>
+  <text class="legende" x="150" y="445.42" text-anchor="middle">la même chaîne, saisie</text>
+  <rect class="noeud" x="300.0" y="372.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="420" y="428.18" text-anchor="middle">le sel relu</text>
+  <text class="legende" x="420" y="445.42" text-anchor="middle">dans la valeur rangée</text>
+  <rect class="noeud" x="570.0" y="372.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="690" y="428.18" text-anchor="middle">le même hachage</text>
+  <text class="legende" x="690" y="445.42" text-anchor="middle">même coût, même sel</text>
+  <rect class="noeud" x="840.0" y="372.0" width="240.0" height="120.0" rx="8"/>
+  <text class="detail" x="960" y="428.18" text-anchor="middle">la comparaison</text>
+  <text class="legende" x="960" y="445.42" text-anchor="middle">empreinte contre empreinte</text>
+  <path class="trait" d="M 273 432 L 297 432" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 543 432 L 567 432" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 813 432 L 837 432" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 960 492 L 960 516 L 690 516"/>
+  <path class="trait" d="M 690 516 L 690 528" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 960 516 L 960 528" marker-end="url(#pointe)"/>
+  <rect class="noeud" x="570.0" y="532.0" width="240.0" height="70.0" rx="8"/>
+  <text class="detail" x="690" y="563.18" text-anchor="middle">identique</text>
+  <text class="legende" x="690" y="580.42" text-anchor="middle">la session s'ouvre</text>
+  <rect class="noeud" x="840.0" y="532.0" width="240.0" height="70.0" rx="8"/>
+  <text class="detail" x="960" y="563.18" text-anchor="middle">différent</text>
+  <text class="legende" x="960" y="580.42" text-anchor="middle">refus, sans dire pourquoi</text>
+</svg>

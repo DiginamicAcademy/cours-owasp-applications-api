@@ -183,6 +183,8 @@ L'ordre des trois questions n'est pas indifférent. Commencer par l'acteur produ
 
 Un modèle de menace se juge enfin à une chose : il tient sur une page et quelqu'un le relit six mois plus tard sans son auteur. Un modèle qui demande un outil, un format et une réunion n'est pas faux, il est mort, et un modèle mort ne protège rien.
 
+![Trois acteurs à gauche, une frontière de confiance au centre, la route et les trois actifs à droite : les trois questions du modèle se répondent sur un seul dessin, et l'endroit où la confiance s'arrête s'y voit.](assets/modele-menace-frontieres.svg)
+
 ### B. Le scénario d'abus
 
 Un scénario d'abus décrit un usage détourné avant de décrire la parade. Sa forme tient en une phrase : en tant que tel acteur, je peux faire ceci, ce qui atteint tel actif. Trois exemples sur le parcours de réservation, dans cette forme et sans autre détail.

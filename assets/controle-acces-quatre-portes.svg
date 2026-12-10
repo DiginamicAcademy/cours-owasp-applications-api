@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-controle-acces-quatre-portes">
+  <title id="titre-controle-acces-quatre-portes">Les quatre contrôles d'accès qu'une requête traverse, et ce que chacun empêche</title>
+  <desc>La requête entre par la gauche et rencontre quatre contrôles dans l'ordre : le jeton, le rôle, le propriétaire de l'objet, puis le schéma de sortie. Chaque contrôle porte le refus qu'il rend. Sous chacun, une case dit ce qui arrive quand il manque.</desc>
+  <defs>
+    <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .noeud-fort { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 3; }
+      .cadre { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .etiquette { fill: #f2f2f7; stroke: none; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .bande { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .fine { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+    </style>
+  </defs>
+  <rect class="etiquette" x="20.6" y="138.4" width="82.8" height="22.0" rx="3"/>
+  <text class="detail" x="62" y="153" text-anchor="middle">Requête</text>
+  <path class="trait" d="M 96 146 L 116 146" marker-end="url(#pointe)"/>
+  <rect class="noeud" x="120.0" y="75.0" width="235.0" height="160.0" rx="8"/>
+  <text class="titre" x="237.5" y="142.7" text-anchor="middle">1. Le jeton</text>
+  <text class="detail" x="237.5" y="161.18" text-anchor="middle">qui parle</text>
+  <text class="legende" x="237.5" y="178.42" text-anchor="middle">refus : 401</text>
+  <rect class="cadre" x="120.0" y="270.0" width="235.0" height="150.0" rx="8"/>
+  <text class="legende" x="237.5" y="331.42" text-anchor="middle">quand il manque</text>
+  <text class="detail" x="237.5" y="349.18" text-anchor="middle">un appelant anonyme</text>
+  <text class="detail" x="237.5" y="367.18" text-anchor="middle">lit ce qu'il veut</text>
+  <rect class="noeud" x="385.0" y="75.0" width="235.0" height="160.0" rx="8"/>
+  <text class="titre" x="502.5" y="142.7" text-anchor="middle">2. Le rôle</text>
+  <text class="detail" x="502.5" y="161.18" text-anchor="middle">l'accès à cette fonction</text>
+  <text class="legende" x="502.5" y="178.42" text-anchor="middle">refus : 403</text>
+  <rect class="cadre" x="385.0" y="270.0" width="235.0" height="150.0" rx="8"/>
+  <text class="legende" x="502.5" y="322.42" text-anchor="middle">quand il manque</text>
+  <text class="detail" x="502.5" y="340.18" text-anchor="middle">un compte ordinaire</text>
+  <text class="detail" x="502.5" y="358.18" text-anchor="middle">atteint la route</text>
+  <text class="detail" x="502.5" y="376.18" text-anchor="middle">d'administration</text>
+  <rect class="noeud" x="650.0" y="75.0" width="235.0" height="160.0" rx="8"/>
+  <text class="titre" x="767.5" y="142.7" text-anchor="middle">3. Le propriétaire</text>
+  <text class="detail" x="767.5" y="161.18" text-anchor="middle">cet objet est-il le sien</text>
+  <text class="legende" x="767.5" y="178.42" text-anchor="middle">refus : 404</text>
+  <rect class="cadre" x="650.0" y="270.0" width="235.0" height="150.0" rx="8"/>
+  <text class="legende" x="767.5" y="322.42" text-anchor="middle">quand il manque</text>
+  <text class="detail" x="767.5" y="340.18" text-anchor="middle">l'identifiant suffit :</text>
+  <text class="detail" x="767.5" y="358.18" text-anchor="middle">l'objet d'un autre</text>
+  <text class="detail" x="767.5" y="376.18" text-anchor="middle">se lit</text>
+  <rect class="noeud" x="915.0" y="75.0" width="235.0" height="160.0" rx="8"/>
+  <text class="titre" x="1032.5" y="142.7" text-anchor="middle">4. Le champ</text>
+  <text class="detail" x="1032.5" y="161.18" text-anchor="middle">ce qui sort du modèle</text>
+  <text class="legende" x="1032.5" y="178.42" text-anchor="middle">champ retiré</text>
+  <rect class="cadre" x="915.0" y="270.0" width="235.0" height="150.0" rx="8"/>
+  <text class="legende" x="1032.5" y="322.42" text-anchor="middle">quand il manque</text>
+  <text class="detail" x="1032.5" y="340.18" text-anchor="middle">l'objet part entier,</text>
+  <text class="detail" x="1032.5" y="358.18" text-anchor="middle">champs internes</text>
+  <text class="detail" x="1032.5" y="376.18" text-anchor="middle">compris</text>
+  <path class="trait" d="M 357 155 L 383 155" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 622 155 L 648 155" marker-end="url(#pointe)"/>
+  <path class="trait" d="M 887 155 L 913 155" marker-end="url(#pointe)"/>
+  <rect class="etiquette" x="333.4" y="455.4" width="513.2" height="22.0" rx="3"/>
+  <text class="detail" x="590" y="470" text-anchor="middle">Chaque porte peut refuser seule ; aucune ne dispense de la suivante.</text>
+</svg>

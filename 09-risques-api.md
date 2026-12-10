@@ -251,6 +251,8 @@ La résolution est passée en paramètre pour une raison de test : elle se rempl
 
 Ce que cette fonction ne règle pas est un intervalle de temps. Entre la résolution, qui valide une adresse, et la connexion, qui en utilise une autre, le nom peut changer d'adresse : c'est le rebinding DNS (Domain Name System). La correction consiste à se connecter à l'adresse validée plutôt qu'au nom, ou à revérifier l'adresse au moment de la connexion. Le contrôle textuel seul ne suffit pas, et le dire vaut mieux que de le taire.
 
+![Quatre contrôles en cascade sur une URL fournie par le client, ce que chacun refuse et les deux sorties possibles : l'appel part vers un hôte de la liste, ou aucun appel ne sort et le refus est journalisé.](assets/ssrf-liste-blanche.svg)
+
 <a id="09-iv-isolation-inventaire-api-tierces"></a>
 
 ## IV. Isolation, inventaire, API tierces

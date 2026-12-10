@@ -233,6 +233,8 @@ collecte.
 > le lecteur qui ne vérifie pas corrige le mauvais défaut. La même prudence vaut pour API7 et
 > API8 entre 2019 et 2023.
 
+![Deux listes de dix cases, six traits entre les familles qui se recouvrent, et les quatre cases API sans répondant web isolées en bas : ce que chaque référentiel couvre, et ce qu'il laisse de côté.](assets/owasp-deux-referentiels.svg)
+
 <a id="02-iv-de-la-catégorie-à-une-propriété-vérifiable"></a>
 
 ## IV. De la catégorie à une propriété vérifiable

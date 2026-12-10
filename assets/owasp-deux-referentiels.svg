@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="680" viewBox="0 0 1180 680" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="titre-owasp-deux-referentiels">
+  <title id="titre-owasp-deux-referentiels">Les deux listes de l'OWASP, leurs appariements et ce que chacune laisse dehors</title>
+  <desc>Deux colonnes de dix cases : a gauche l'OWASP Top 10 2025, a droite l'API Security Top 10 2023. Six traits relient les familles qui se recouvrent : A01 a quatre cases API, A02 une, A07 une. La case A05 n'a aucun repondant API. En bas de la colonne de droite, quatre cases sont isolees : API4, API6, API9 et API10 n'ont aucun repondant dans le Top 10 web.</desc>
+  <defs>
+    <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6aa0"/>
+    </marker>
+    <style>
+      .noeud { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 2; }
+      .noeud-fort { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 3; }
+      .cadre { fill: #f2f2f7; stroke: #7c5ce6; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .etiquette { fill: #f2f2f7; stroke: none; }
+      .titre { fill: #1f2328; font-family: sans-serif; font-size: 16px; font-weight: bold; }
+      .bande { fill: #1f2328; font-family: sans-serif; font-size: 15px; font-weight: bold; }
+      .detail { fill: #1f2328; font-family: sans-serif; font-size: 14px; }
+      .legende { fill: #1f2328; font-family: sans-serif; font-size: 13px; }
+      .trait { stroke: #5f6aa0; stroke-width: 2; fill: none; }
+      .fine { stroke: #5f6aa0; stroke-width: 1.5; fill: none; }
+      .frontiere { stroke: #5f6aa0; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+    </style>
+  </defs>
+  <rect class="etiquette" x="101.9" y="18.6" width="196.3" height="23.0" rx="3"/>
+  <text class="bande" x="200" y="34" text-anchor="middle">OWASP Top 10 2025</text>
+  <rect class="etiquette" x="861.5" y="18.6" width="237.0" height="23.0" rx="3"/>
+  <text class="bande" x="980" y="34" text-anchor="middle">API Security Top 10 2023</text>
+  <rect class="noeud" x="30.0" y="56.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="83" text-anchor="start">A01</text>
+  <text class="detail" x="102" y="83" text-anchor="start">Contrôle d'accès défaillant</text>
+  <rect class="noeud" x="30.0" y="104.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="131" text-anchor="start">A02</text>
+  <text class="detail" x="102" y="131" text-anchor="start">Configuration de sécurité</text>
+  <rect class="noeud" x="30.0" y="152.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="179" text-anchor="start">A03</text>
+  <text class="detail" x="102" y="179" text-anchor="start">Chaîne d'approvisionnement</text>
+  <rect class="noeud" x="30.0" y="200.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="227" text-anchor="start">A04</text>
+  <text class="detail" x="102" y="227" text-anchor="start">Défaillances cryptographiques</text>
+  <rect class="cadre" x="30.0" y="248.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="275" text-anchor="start">A05</text>
+  <text class="detail" x="102" y="275" text-anchor="start">Injection</text>
+  <rect class="noeud" x="30.0" y="296.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="323" text-anchor="start">A06</text>
+  <text class="detail" x="102" y="323" text-anchor="start">Conception non sécurisée</text>
+  <rect class="noeud" x="30.0" y="344.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="371" text-anchor="start">A07</text>
+  <text class="detail" x="102" y="371" text-anchor="start">Authentification défaillante</text>
+  <rect class="noeud" x="30.0" y="392.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="419" text-anchor="start">A08</text>
+  <text class="detail" x="102" y="419" text-anchor="start">Intégrité des données</text>
+  <rect class="noeud" x="30.0" y="440.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="467" text-anchor="start">A09</text>
+  <text class="detail" x="102" y="467" text-anchor="start">Journalisation et alerting</text>
+  <rect class="noeud" x="30.0" y="488.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="46" y="515" text-anchor="start">A10</text>
+  <text class="detail" x="102" y="515" text-anchor="start">Conditions exceptionnelles</text>
+  <rect class="noeud" x="810.0" y="56.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="83" text-anchor="start">API1</text>
+  <text class="detail" x="882" y="83" text-anchor="start">Autorisation par objet</text>
+  <rect class="noeud" x="810.0" y="104.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="131" text-anchor="start">API3</text>
+  <text class="detail" x="882" y="131" text-anchor="start">Propriétés d'objet</text>
+  <rect class="noeud" x="810.0" y="152.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="179" text-anchor="start">API5</text>
+  <text class="detail" x="882" y="179" text-anchor="start">Autorisation par fonction</text>
+  <rect class="noeud" x="810.0" y="200.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="227" text-anchor="start">API7</text>
+  <text class="detail" x="882" y="227" text-anchor="start">SSRF</text>
+  <rect class="noeud" x="810.0" y="248.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="275" text-anchor="start">API8</text>
+  <text class="detail" x="882" y="275" text-anchor="start">Configuration de sécurité</text>
+  <rect class="noeud" x="810.0" y="296.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="323" text-anchor="start">API2</text>
+  <text class="detail" x="882" y="323" text-anchor="start">Authentification</text>
+  <rect class="noeud" x="810.0" y="376.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="403" text-anchor="start">API4</text>
+  <text class="detail" x="882" y="403" text-anchor="start">Ressources non bornées</text>
+  <rect class="noeud" x="810.0" y="424.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="451" text-anchor="start">API6</text>
+  <text class="detail" x="882" y="451" text-anchor="start">Flux métier sensibles</text>
+  <rect class="noeud" x="810.0" y="472.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="499" text-anchor="start">API9</text>
+  <text class="detail" x="882" y="499" text-anchor="start">Gestion de l'inventaire</text>
+  <rect class="noeud" x="810.0" y="520.0" width="340.0" height="42.0" rx="8"/>
+  <text class="detail" x="826" y="547" text-anchor="start">API10</text>
+  <text class="detail" x="882" y="547" text-anchor="start">Consommation d'API tierces</text>
+  <path class="fine" d="M 370 77 C 500 77 680 77 810 77"/>
+  <path class="fine" d="M 370 77 C 500 77 680 125 810 125"/>
+  <path class="fine" d="M 370 77 C 500 77 680 173 810 173"/>
+  <path class="fine" d="M 370 77 C 500 77 680 221 810 221"/>
+  <path class="fine" d="M 370 125 C 500 125 660 269 810 269"/>
+  <path class="fine" d="M 370 365 C 600 365 600 317 810 317"/>
+  <path class="frontiere" d="M 810 352 L 1150 352"/>
+  <rect class="etiquette" x="969.4" y="330.1" width="188.6" height="21.0" rx="3"/>
+  <text class="legende" x="1146" y="344" text-anchor="end">sans répondant côté web</text>
+  <rect class="noeud" x="30.0" y="566.0" width="1120.0" height="62.0" rx="8"/>
+  <text class="legende" x="44" y="592.92" text-anchor="start">Un trait relie une case web aux cases API qui décrivent la même famille ; une case en pointillé n'a aucun répondant API.</text>
+  <text class="legende" x="44" y="609.92" text-anchor="start">Le bas de la colonne de droite isole les quatre catégories que le Top 10 web ne nomme pas.</text>
+</svg>

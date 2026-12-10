@@ -193,6 +193,8 @@ $2b$12$KIXQJ4Y9pWc0nS3j7Zx8QeY1r2Lm5Nv6Bd4Tf0Gh3Jk8Wp1Cq2Rs
 
 Deux conséquences pratiques. Le sel n'est pas un secret : il est dans la valeur rangée, lisible par qui lit la base, et c'est son unicité qui le rend utile et non sa confidentialité. Et le coût n'est pas un réglage esthétique : c'est lui qui décide combien d'essais par seconde un attaquant muni de la base peut se payer.
 
+![Inscription et vérification côte à côte, avec le sel, le coût et la valeur rangée, et la case barrée de ce qui n'est jamais stocké : ce qu'on garde et ce qu'on recalcule à chaque connexion.](assets/mot-de-passe-hachage.svg)
+
 ### B. Une bibliothèque, pas une recette
 
 Composer son propre schéma est le réflexe qui coûte le plus cher, parce qu'il produit du code qui a l'air correct et qui l'est jusqu'au premier dump. L'exemple le plus fréquent tient en une ligne.

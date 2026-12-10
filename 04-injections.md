@@ -48,6 +48,8 @@ La question de revue tient en une phrase, et elle se pose devant chaque ligne qu
 
 Une entrée, au sens de ce chapitre, est tout ce qui vient d'un appelant : un paramètre de la chaîne de requête, un segment de chemin, un en-tête, un champ du corps. Un formulaire n'est qu'une des façons d'en produire, et la plus visible, donc la plus contrôlée. Deux autres sources se laissent oublier. Un segment de chemin déclaré comme un nombre n'est pas une entrée dangereuse, et c'est la seule catégorie où l'on peut s'en remettre au contrat. Et la réponse d'un service tiers est une entrée comme une autre dès qu'elle alimente une requête ou un chemin : elle a été écrite par quelqu'un qui n'a pas de compte chez vous.
 
+![Une même requête menée deux fois : en haut la valeur reçue est assemblée dans le texte SQL et la base la lit comme du code, en bas le texte reste fixe, la valeur part à côté et le pilote la lie à son emplacement.](assets/injection-sequence.svg)
+
 ### B. Quatre familles, un principe
 
 Les quatre familles se corrigent de la même façon : ne jamais construire le texte interprété par assemblage, et lier la valeur au dernier moment. Ce qui change d'une couche à l'autre est le mécanisme de liaison, pas le principe.

@@ -96,10 +96,10 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 La route rend les salles attendues tant que le filtre reste un nom. La valeur est pourtant concaténée dans le texte SQL, et le moteur reçoit une seule chaîne, sans savoir laquelle de ses parties venait d'un appelant. Un filtre qui referme la chaîne et ajoute une condition toujours vraie ramène toutes les lignes de la table, quel que soit le nom cherché. La chaîne construite, pour ce filtre, est celle-ci.
 
 ```sql
-SELECT id, nom, capacite FROM salle WHERE nom LIKE '%x%' OR '1'='1%'
+SELECT id, nom, capacite FROM salle WHERE nom LIKE '%x%' OR '1'='1' -- %'
 ```
 
-La seconde condition est vraie pour chaque ligne, donc le filtre ne filtre plus. Ce qui rend la démonstration possible est le laboratoire local, avec sa table de trois salles : le chapitre s'arrête là et ne fournit aucune charge utile réutilisable ailleurs, parce que le mécanisme suffit à comprendre le défaut et que le reste est de l'outillage.
+La seconde condition est vraie pour chaque ligne, et le commentaire de fin avale le reste du gabarit, guillemet fermant compris : le filtre ne filtre plus. Sans le commentaire, la version concaténée rendrait zéro ligne, parce que le fragment résiduel `1%` rendrait la comparaison fausse. C'est le genre de détail qui fait qu'une démonstration d'injection se vérifie en l'exécutant, jamais en la relisant. Ce qui rend la démonstration possible est le laboratoire local, avec sa table de trois salles : le chapitre s'arrête là et ne fournit aucune charge utile réutilisable ailleurs, parce que le mécanisme suffit à comprendre le défaut et que le reste est de l'outillage.
 
 Ce qui rend le défaut durable est qu'il ne se voit pas. La route fonctionne, les tests écrits sur des noms ordinaires passent, et la relecture voit une ligne courte qui ressemble à un gabarit de message. Le développeur a résolu un problème réel, celui d'insérer une valeur dans un texte, et la solution qu'il a trouvée est exactement celle qu'il emploie partout ailleurs pour composer des chaînes. C'est pourquoi un correctif se choisit à la lecture de la requête envoyée, pas du code qui la prépare.
 
@@ -302,7 +302,7 @@ Un correctif sans test se défait au premier remaniement. Le test utile n'est pa
 
 ```python
 # tests/test_recherche_salles.py
-FILTRE_PIEGE = "x%' OR '1'='1"
+FILTRE_PIEGE = "x%' OR '1'='1' -- "
 
 
 def test_filtre_piege_ne_rend_aucune_salle(client, trois_salles):

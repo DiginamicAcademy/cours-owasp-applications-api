@@ -1174,7 +1174,7 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 ## Ce que le moteur reçoit
 
 ```sql
-SELECT id, nom, capacite FROM salle WHERE nom LIKE '%x%' OR '1'='1%'
+SELECT id, nom, capacite FROM salle WHERE nom LIKE '%x%' OR '1'='1' -- %'
 ```
 
 - La valeur a refermé la chaîne : ce qui suit est devenu syntaxe.
@@ -1391,7 +1391,7 @@ class FiltreSalle(BaseModel):
 
 ```python
 # tests/test_recherche_salles.py
-FILTRE_PIEGE = "x%' OR '1'='1"
+FILTRE_PIEGE = "x%' OR '1'='1' -- "
 
 
 def test_filtre_piege_ne_rend_aucune_salle(client, trois_salles):

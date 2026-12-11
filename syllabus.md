@@ -20,7 +20,7 @@ Personnes qui préparent le titre professionnel TP - Concepteur développeur d'a
 
 - Avoir suivi les modules Python pour les API et Tests logiciels avec Python, ou disposer d'un niveau équivalent.
 - Savoir écrire une API REST avec FastAPI, la brancher sur une base SQLite avec SQLModel et lire un contrat OpenAPI.
-- Pour le TP-04, disposer du socle applicatif tagué tp-03.
+- Pour le TP-04, disposer du socle applicatif API de réservation du parcours et du labo du TP-04, posé au tag indiqué dans son mode d'emploi.
 - Utiliser Python 3.12 ou une version plus récente.
 - Disposer d'un terminal et d'un éditeur de texte ; aucun environnement de développement n'est imposé.
 - Connaître les bibliothèques du socle : fastapi, sqlmodel, pytest, bcrypt et pyjwt.
@@ -46,7 +46,7 @@ Personnes qui préparent le titre professionnel TP - Concepteur développeur d'a
 
 ## 5. Programme
 
-Le module se déroule sur 2 journées de 7 heures, de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les chapitres sont étudiés en lecture guidée et leurs exercices sont traités en séance. Le TP-04 est lancé en séance et peut être poursuivi hors séance ; le QCM formatif se réalise sur l'outil d'évaluation en ligne, sans limitation de temps.
+Le module se déroule sur 2 journées de 7 heures, de 9h00 à 12h30 et de 13h30 à 17h00, avec une pause déjeuner de 12h30 à 13h30. Les chapitres sont étudiés en lecture guidée et leurs exercices sont traités en séance. Le TP-04 est lancé en séance et peut être poursuivi hors séance ; son corrigé sert de référence pour la relecture. Le QCM formatif se réalise sur l'outil d'évaluation en ligne, sans limitation de temps.
 
 ### Journée 1
 
@@ -68,7 +68,7 @@ Le module se déroule sur 2 journées de 7 heures, de 9h00 à 12h30 et de 13h30 
 | 12h30 - 13h30 | Pause déjeuner | | |
 | 13h30 - 15h00 | Chapitres 09 et 10 | Consommation de ressources, SSRF, inventaire et API tierces ; journalisation, alerting et conditions exceptionnelles ; exercices 14, 15 et 16 | O2, O3, O4, O5 |
 | 15h00 - 16h45 | TP-04 | Remettre en sécurité une API vulnérable : six familles, tests de non-régression, rapport de preuves et carte des cinq repères | O2, O3, O4, O5 |
-| 16h45 - 17h00 | Synthèse | Auto-évaluation du TP-04 et présentation du QCM formatif | O1 à O5 |
+| 16h45 - 17h00 | Synthèse | Auto-évaluation du TP-04, présentation du corrigé et du QCM formatif | O1 à O5 |
 
 ## 6. Méthodes pédagogiques
 
@@ -76,6 +76,7 @@ Le module se déroule sur 2 journées de 7 heures, de 9h00 à 12h30 et de 13h30 
 - Travail sur une API de réservation locale, avec des données fictives. Aucun déploiement, aucune cible réelle et aucun compte réel.
 - Démarche "reproduire, corriger, prouver" : chaque défaut est reproduit sur le labo, corrigé côté serveur, puis couvert par un test qui échoue avant le correctif et passe après.
 - Exercices individuels et en petits groupes, suivis d'une correction collective.
+- Le corrigé du TP-04 sert de référence pour la seconde passe : il donne, famille par famille, le code attendu, la preuve et la limite du correctif.
 - Le formateur ou la formatrice anime les séances, guide les exercices et relit les preuves. En présentiel, il ou elle est sur place ; à distance, il ou elle intervient à distance.
 - QCM formatif et auto-évaluation du TP-04 pour situer les acquis.
 
@@ -83,8 +84,8 @@ Le module se déroule sur 2 journées de 7 heures, de 9h00 à 12h30 et de 13h30 
 
 - Le mode de déroulement est mixte : une salle en présentiel ou une connexion à distance selon le choix retenu.
 - Un poste de travail par apprenant avec Python 3.12 ou plus récent, FastAPI, SQLModel, pytest, bcrypt et PyJWT ; Docker est facultatif.
-- Le dépôt du cours, le labo du TP-04 et son jeu de données fictif ; l'API se lie à 127.0.0.1.
-- Les supports de cours : chapitres, glossaire, énoncé du TP-04 et documentation du labo.
+- Le dépôt du cours, le socle applicatif API de réservation, le labo du TP-04 et son jeu de données fictif ; l'API se lie à 127.0.0.1.
+- Les supports de cours : chapitres, glossaire, énoncé et corrigé du TP-04, mode d'emploi du labo.
 - Un outil d'évaluation en ligne (LMS) pour le QCM.
 - Un formateur ou une formatrice.
 
@@ -167,9 +168,15 @@ Résumé : le TP-04 remet une API de réservation dans l'état où six défauts 
 
 Portée : contribue à O2, O3, O4 et O5, et synthétise les chapitres 03, 04, 06 et 10.
 
+### TP-04 - Corrigé
+
+Résumé : le corrigé donne les six correctifs famille par famille, avec le code attendu, la ligne qui change, la requête et la réponse avant et après, puis la limite de chaque correctif. Il situe aussi ce que le TP suivant reprend de l'état corrigé et ce qui reste ouvert.
+
+Portée : contribue à O3 et O4, en fournissant la référence de relecture qui distingue une correction prouvée d'un simple test passé au vert, et à O5, en montrant ce qu'une ligne de journal doit taire.
+
 ### Labo du TP-04
 
-Résumé : le labo contient six patches qui ouvrent les six fautes, un script de vérification et un jeu de données fictif. Il se lance uniquement sur 127.0.0.1 et ne contient aucun compte réel.
+Résumé : le labo contient six patches qui ouvrent les six fautes, six tests attendus et un script de vérification ; il se pose sur le socle applicatif API de réservation du parcours et se lance uniquement en local, sur 127.0.0.1, avec un jeu de données fictif. Il ne contient aucun compte réel.
 
 Portée : contribue à O3 et O4, en fournissant le support reproductible des six familles et le verdict qui accompagne chaque correctif.
 
@@ -187,6 +194,6 @@ Portée : soutient O1 et O2, en fixant le vocabulaire commun, et accompagne O3 �
 
 ## 11. Mise à jour
 
-- Date de dernière mise à jour du syllabus : 10 décembre 2026.
-- Version du cours : v0.0.3.
-- Référentiel RNCP37873 consulté le 10 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/
+- Date de dernière mise à jour du syllabus : 11 décembre 2026.
+- Version du cours : v0.0.5.
+- Référentiel RNCP37873 consulté le 11 décembre 2026 : https://www.francecompetences.fr/recherche/rncp/37873/

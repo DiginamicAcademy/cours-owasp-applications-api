@@ -17,7 +17,7 @@ style: |
   table { font-size: 0.85em; }
   section img { max-height: 360px; }
   section pre { font-size: 0.9em; }
-  section .glossaire { position: absolute; left: 60px; right: 60px; bottom: 52px; font-size: 0.66em; color: #c8c4d0; border-top: 1px solid #3a3542; padding-top: 6px; }
+  section .glossaire { position: absolute; left: 150px; right: 90px; bottom: 31px; font-size: 0.6em; line-height: 1.2; color: #c8c4d0; text-align: center; }
   section tr, section td { background-color: transparent !important; }
   section th { background-color: #272133 !important; font-weight: bolder; }
   th { color: #8393f0; }
@@ -206,13 +206,11 @@ Les deux listes sensibilisent : elles nomment des familles, elles ne prescrivent
 
 ## X. Une catégorie est un contenant de taille variable
 
-| Catégorie | Faiblesses CWE regroupées |
-| --- | --- |
-| A01 | 40 |
-| A02 | 16 |
-| A03 | 5 |
-| A04 | 32 |
-| A05 | 38 |
+| Catégorie | Faiblesses CWE regroupées | Catégorie | Faiblesses CWE regroupées |
+| --- | --- | --- | --- |
+| A01 | 40 | A04 | 32 |
+| A02 | 16 | A05 | 38 |
+| A03 | 5 |  |  |
 
 Comparer deux catégories compare deux contenants. Ce qui n'est pas testé ne remonte pas : A09 manque aux données, faute d'outil.
 
@@ -316,18 +314,13 @@ Le coût de service **n'apparaît dans aucun des trois** : il se paie à la corr
 
 ## II. Les dix catégories web de 2025
 
-| Code | Intitulé publié |
-| --- | --- |
-| A01 | Broken Access Control |
-| A02 | Security Misconfiguration |
-| A03 | Software Supply Chain Failures |
-| A04 | Cryptographic Failures |
-| A05 | Injection |
-| A06 | Insecure Design |
-| A07 | Authentication Failures |
-| A08 | Software or Data Integrity Failures |
-| A09 | Security Logging and Alerting Failures |
-| A10 | Mishandling of Exceptional Conditions |
+| Code | Intitulé publié | Code | Intitulé publié |
+| --- | --- | --- | --- |
+| A01 | Broken Access Control | A06 | Insecure Design |
+| A02 | Security Misconfiguration | A07 | Authentication Failures |
+| A03 | Software Supply Chain Failures | A08 | Software or Data Integrity Failures |
+| A04 | Cryptographic Failures | A09 | Security Logging and Alerting Failures |
+| A05 | Injection | A10 | Mishandling of Exceptional Conditions |
 
 Huitième édition. L'intitulé anglais **fait foi** : un rapport d'outil cite celui-là.
 
@@ -394,18 +387,13 @@ Huitième édition. L'intitulé anglais **fait foi** : un rapport d'outil cite c
 
 ## IX. Les dix catégories API de 2023
 
-| Code | Intitulé publié |
-| --- | --- |
-| API1 | Broken Object Level Authorization |
-| API2 | Broken Authentication |
-| API3 | Broken Object Property Level Authorization |
-| API4 | Unrestricted Resource Consumption |
-| API5 | Broken Function Level Authorization |
-| API6 | Unrestricted Access to Sensitive Business Flows |
-| API7 | Server Side Request Forgery |
-| API8 | Security Misconfiguration |
-| API9 | Improper Inventory Management |
-| API10 | Unsafe Consumption of APIs |
+| Code | Intitulé publié | Code | Intitulé publié |
+| --- | --- | --- | --- |
+| API1 | Broken Object Level Authorization | API6 | Unrestricted Access to Sensitive Business Flows |
+| API2 | Broken Authentication | API7 | Server Side Request Forgery |
+| API3 | Broken Object Property Level Authorization | API8 | Security Misconfiguration |
+| API4 | Unrestricted Resource Consumption | API9 | Improper Inventory Management |
+| API5 | Broken Function Level Authorization | API10 | Unsafe Consumption of APIs |
 
 ---
 
@@ -570,14 +558,11 @@ Huitième édition. L'intitulé anglais **fait foi** : un rapport d'outil cite c
 
 ## XXVI. Les six familles travaillées
 
-| Catégories | Chapitre |
-| --- | --- |
-| A01, API1, API3, API5 | 03 Contrôle d'accès |
-| A05 | 04 Injections |
-| A07, API2 | 06 Authentification défaillante |
-| A02, API8, A03, A08 | 07 Configuration, chaîne et intégrité |
-| API4, API7 | 09 Ressources, SSRF, inventaire |
-| A09, A10 | 10 Journalisation et conditions exceptionnelles |
+| Catégories | Chapitre | Catégories | Chapitre |
+| --- | --- | --- | --- |
+| A01, API1, API3, API5 | 03 Contrôle d'accès | A02, API8, A03, A08 | 07 Configuration, chaîne et intégrité |
+| A05 | 04 Injections | API4, API7 | 09 Ressources, SSRF, inventaire |
+| A07, API2 | 06 Authentification défaillante | A09, A10 | 10 Journalisation et conditions exceptionnelles |
 
 - En atelier, le défaut est reproduit, corrigé, puis **prouvé par un test qui échouait avant**.
 
@@ -652,6 +637,13 @@ def utilisateur_courant(jeton: str = Depends(lire_jeton)) -> Appelant:
 - La dépendance lit le jeton, rend une identité, et s'arrête là.
 - Elle **ne dit rien du droit** : la route doit poser les deux questions suivantes.
 
+<!--
+Montrer la dépendance comme une fonction courte, pas comme un cadre d'autorisation.
+Faire nommer par le groupe ce que `utilisateur_courant` sait et ce qu'elle ignore : la réponse tient en un mot, le droit.
+Demander où le rôle déclaré dans `Appelant` sera confronté, et laisser le silence s'installer avant d'annoncer que ce sera la diapositive suivante.
+Piège : croire qu'un jeton décodé sans erreur vaut preuve d'identité, alors qu'il ne prouve que la signature.
+-->
+
 ---
 
 ## III. Une route qui authentifie et n'autorise pas
@@ -673,6 +665,13 @@ def lire_reservation(
 - Sans jeton, la route rend 401 : l'authentification fonctionne.
 - `appelant` est déclaré, injecté, et jamais lu ; Ruff le signale comme argument inutilisé.
 <div class="glossaire"><strong>Ruff</strong> : linter et formateur Python, qui remplace Flake8 et Black réunis.</div>
+
+<!--
+Faire lire la signature à voix haute et pointer `appelant`, déclaré, injecté, jamais relu.
+Demander ce que Ruff va dire, puis ce que la route rend à un appelant qui demande l'objet d'un autre.
+Le groupe propose souvent d'ajouter un test sur `appelant.role` ; répondre que le rôle ne dit rien de la propriété.
+Piège : croire qu'une route qui rend 401 sans jeton est protégée, alors qu'elle a seulement vérifié qu'un jeton existe.
+-->
 
 ---
 
@@ -719,6 +718,13 @@ Authorization: Bearer <jeton d'anna>
 - Jeton valide, jeton vérifié, et l'objet d'un autre rendu en 200.
 - Rien dans cet échange ne dépend de l'identité de l'appelant.
 
+<!--
+Jouer l'échange devant le groupe : c'est le cas qui rend le défaut visible sans lire une ligne de code.
+Faire chercher ce qui manque dans la réponse, et faire dire que rien n'y trahit l'appelant.
+Demander ce qu'un correctif écrirait en premier, la condition ou le refus, et laisser proposer.
+Piège : conclure que le jeton est en cause, alors qu'il est valide ; c'est le contrôle qui manque, pas l'authentification.
+-->
+
 ---
 
 ## VII. Deux référentiels pour ce défaut
@@ -748,6 +754,13 @@ Content-Type: application/json
 - La création aboutit, et la salle existe pour tout le monde.
 - Un rôle se confronte à une règle serveur, à chaque appel.
 
+<!--
+Rejouer la création de salle avec le jeton d'anna et faire constater le 201.
+Demander qui, dans le code, lit le champ `role` : laisser chercher avant de constater que personne.
+Faire dire à quoi sert un rôle écrit dans un jeton s'il n'est confronté à aucune règle.
+Piège : un jeton qui déclare un rôle donne l'illusion d'une politique d'autorisation déjà en place.
+-->
+
 ---
 
 ## IX. La dépendance qui confronte le rôle
@@ -768,6 +781,13 @@ def exige_role(*roles: str):
 - La dépendance se construit une fois, et sert toutes les routes qui l'emploient.
 - Elle refuse avant que le corps de la fonction ne soit atteint.
 
+<!--
+Faire lire la fonction imbriquée dans l'ordre inverse de l'écriture : ce que rend `exige_role`, puis ce que fait `controle`.
+Demander pourquoi une fabrique plutôt qu'une dépendance figée, et faire nommer ce qu'elle reçoit au moment de la déclaration de la route.
+Insister sur le 403 : l'identité est établie, c'est le droit qui manque, et le confondre avec 401 brouille le diagnostic.
+Piège : une dépendance construite mais jamais posée sur une route ne protège rien, et rien ne le signale.
+-->
+
 ---
 
 ## X. Poser la dépendance sur la route
@@ -785,6 +805,13 @@ def creer_salle(corps: SalleCreation, session: Session = Depends(get_session)) -
 
 - `dependencies=[...]` s'applique à la route, **sans paramètre dans la fonction**.
 - Une route déclarée avec cette dépendance est fermée, même sans y penser.
+
+<!--
+Montrer que la dépendance s'accroche au décorateur et non à la signature, ce qui la rend invisible à la lecture du corps.
+Demander ce qu'il advient d'une route copiée depuis celle-ci sans le bloc `dependencies`.
+Faire constater que la fonction ne reçoit pas l'appelant, donc qu'aucune ligne du corps ne peut la contourner.
+Piège : l'appel de la fabrique se fait à la déclaration du module ; une parenthèse déplacée change la route en silence.
+-->
 
 ---
 
@@ -836,6 +863,13 @@ def test_toute_route_decriture_est_declaree():
 - Le test ne prouve pas qu'une route est protégée.
 - Il prouve qu'aucune n'a été ajoutée en silence, ce que l'oeil humain rate.
 
+<!--
+Faire lire le test comme une liste de courses : ce qui est ouvert est écrit, le reste est refusé.
+Demander ce qui se passe le jour où un collègue ajoute une route d'écriture sans prévenir, et faire décrire l'échec.
+Faire remarquer la faiblesse assumée : le test compare des routes, il ne dit rien du contenu de leur contrôle.
+Piège : prendre un test vert pour une preuve d'autorisation, alors qu'il ne prouve que l'inventaire.
+-->
+
 ---
 
 ## XIV. L'existence vérifiée, le droit oublié
@@ -851,6 +885,13 @@ def charger_reservation(
 
 - L'identifiant change dans le chemin, et la ressource suit.
 - Vérifier que l'objet existe **ne dit pas** que l'appelant y a droit.
+
+<!--
+Poser la fonction comme un piège de lecture : elle porte `appelant` sans jamais s'en servir.
+Demander ce que rend `charger_reservation` quand l'identifiant existe et appartient à un autre, et faire constater que la réponse est un objet.
+Faire nommer la différence entre une existence vérifiée et un droit vérifié.
+Piège : un paramètre présent dans la signature ancre la fausse idée que le contrôle est fait.
+-->
 
 ---
 
@@ -871,6 +912,13 @@ def charger_reservation(
 - Écrite dans la requête, la condition **ne peut plus être oubliée** entre chargement et usage.
 - L'objet d'autrui et l'objet inexistant rendent le même résultat vide.
 - L'agenda d'une salle n'a pas de propriétaire à vérifier : l'occupation y est publique.
+
+<!--
+Comparer cette version à la précédente, ligne par ligne, et faire dire ce qui a changé de place.
+Demander pourquoi le refus se traduit par un résultat vide plutôt que par une exception.
+Faire remarquer la dernière puce : toutes les ressources n'ont pas de propriétaire, et la règle suit la nature de l'objet.
+Piège : ajouter la condition après le chargement, en croyant couvrir les deux cas, alors que le premier usage oublié rouvre la faille.
+-->
 
 ---
 
@@ -934,6 +982,13 @@ class ReservationLue(PlageOccupee):
 - La route d'agenda déclare `list[PlageOccupee]`, celle du détail `ReservationLue`.
 - Un appelant sans droit sur la ligne n'obtient jamais `demandeur`.
 
+<!--
+Faire comparer les deux classes : l'une est une base, l'autre l'hérite et ajoute.
+Demander ce que la route d'agenda gagne à déclarer la base plutôt que la fille, et faire nommer le champ qui disparaît de la réponse.
+Faire remarquer que le contrôle s'écrit dans le schéma, donc avant toute route.
+Piège : croire qu'un champ absent de l'écran est absent de la réponse ; ici c'est le schéma déclaré qui le retire, pas la page.
+-->
+
 ---
 
 ## XX. Sans response_model
@@ -972,6 +1027,13 @@ class ReservationCreation(BaseModel):
 - `demandeur` n'est pas dans le schéma, la route l'écrit : `demandeur=appelant.identifiant`.
 - `extra="forbid"` refuse un champ inconnu ; **il ne le retire pas du contrat**.
 
+<!--
+Montrer un schéma d'entrée qui ne contient que ce que le client a le droit d'envoyer.
+Demander ce qui arrive si un client ajoute `id` ou `demandeur` au corps, et faire lire la ligne du `extra`.
+Faire nommer la raison pour laquelle ce champ n'est pas dans le schéma du tout : la route l'écrit depuis le jeton.
+Piège : `extra="forbid"` refuse l'inconnu, il ne corrige pas un champ connu qui n'aurait pas dû figurer au contrat.
+-->
+
 ---
 
 ## XXIII. Une dépendance, deux contrôles
@@ -992,6 +1054,13 @@ def reservation_de_l_appelant(
 
 - La dépendance porte le rôle, puis la propriété de la ligne.
 - Les routes qui touchent une réservation la déclarent et n'y pensent plus.
+
+<!--
+Faire lire la dépendance comme une seule porte pour deux contrôles : le rôle, puis la ligne.
+Demander ce que les routes gagnent, et faire constater qu'aucune ne peut oublier la condition puisqu'elle ne la voit plus.
+Faire poser la question du refus : la fonction rend 404 quelle que soit la cause, ce qui est un choix de projet.
+Piège : ce n'est pas la dépendance qui protège, c'est la version corrigée de `charger_reservation` ; avec la précédente, elle rend l'objet d'autrui.
+-->
 
 ---
 
@@ -1018,6 +1087,13 @@ def annuler_reservation(
 
 - Le délai d'annulation reste sur la route : c'est une règle de gestion, propre à elle.
 - Un contrôle descendu dans le service serait oublié par la route suivante.
+
+<!--
+Faire mesurer la différence de longueur avec la route du début du chapitre, et demander ce qui a disparu.
+Faire chercher la règle qui reste sur la route, et pourquoi elle y reste : elle n'appartient qu'à l'annulation.
+Demander ce qui se passerait si un nouveau collègue écrivait une troisième route sans la dépendance.
+Piège : la brièveté ne prouve rien par elle-même, c'est la dépendance déclarée qui décide.
+-->
 
 ---
 
@@ -1054,6 +1130,13 @@ def test_creer_une_salle_rend_403_pour_un_apprenant(client, jeton_anna):
 ```
 
 - Trois attentes suffisent : sans jeton, sur l'objet d'un autre, sur une fonction interdite.
+
+<!--
+Faire nommer chaque test par le numéro attendu, et demander ce que chaque code prouve.
+Insister sur le 404 du deuxième : l'objet existe, c'est le droit qui manque, et la convention du projet impose de ne pas le dire.
+Faire remarquer les fixtures dans les signatures : elles nomment qui tient le jeton.
+Piège : écrire le test après le correctif le rend incapable de prouver qu'il échouait avant, et un code attendu erroné fige la mauvaise convention.
+-->
 
 ---
 
@@ -1154,6 +1237,13 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 
 > Qu'est-ce qui, dans cette chaîne, vient de l'appelant ?
 
+<!--
+Ne pas montrer l'injection tout de suite : laisser la route tourner pour un nom ordinaire, puis demander ce qui, dans la chaîne, vient de l'appelant.
+Faire lire à voix haute la ligne qui construit la requête et désigner la valeur insérée.
+Reprendre la question posée en bas de diapositive et faire répondre le groupe avant de passer à la suivante.
+Piège : le code est court et lisible, ce qui invite à le trouver propre ; le défaut ne se voit pas à la longueur.
+-->
+
 ---
 
 ## VI. Ce que le moteur reçoit
@@ -1203,6 +1293,13 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 - Un marqueur règle la syntaxe, **pas le sens** : un pour cent élargit la recherche.
 - Le pilote transmet, il ne juge pas : une valeur absurde liée proprement reste absurde.
 
+<!--
+Poser les deux lignes côte à côte avec la version fautive : même intention, deux requêtes.
+Faire entourer le seul endroit qui change, le marqueur, et faire dire pourquoi le pour cent est passé du côté des valeurs.
+Demander ce qu'un marqueur ne règle pas, et laisser le groupe trouver un exemple de valeur absurde liée proprement.
+Piège : croire qu'un marqueur assainit la valeur, alors qu'il ne sépare que la syntaxe du sens.
+-->
+
 ---
 
 ## X. Deux canaux, un seul sépare
@@ -1246,6 +1343,13 @@ def lister_salles(q: str = "", session: Session = Depends(get_session)):
 - Un nom de colonne n'a pas de marqueur possible : il se choisit dans une liste fermée.
 <div class="glossaire"><strong>SQLModel</strong> : bibliothèque qui réunit modèle Pydantic et table SQLAlchemy.</div>
 
+<!--
+Montrer que la requête se construit sans jamais contenir de valeur écrite.
+Demander où se trouve la valeur de `q` sur cette diapositive, et faire constater qu'elle n'y est pas.
+Faire nommer le geste interdit : une f-string passée à `text()`, qui ramène le défaut par la porte de derrière.
+Piège : `contains` protège la valeur comparée, pas un nom de colonne reçu de l'appelant, qui doit se choisir dans une liste fermée.
+-->
+
 ---
 
 ## XIII. La commande qui reçoit du texte
@@ -1270,6 +1374,13 @@ def compter_lignes(nom_fichier: str) -> str:
 - Le programme appelé n'a jamais vu la chaîne d'origine : il n'y est pour rien.
 - Trois portes d'entrée : `os.system`, `os.popen`, `subprocess` avec `shell=True`.
 
+<!--
+Faire lire l'appel et demander qui interprète la chaîne : le programme appelé ou le shell.
+Montrer qu'un point-virgule suffit à faire exécuter une seconde commande, sans que `wc` y soit pour rien.
+Demander ce qu'un filtre sur le point-virgule laisserait passer, et laisser la question ouverte avant la diapositive suivante.
+Piège : chercher le défaut dans le programme appelé, alors qu'il est dans l'intermédiaire qui découpe la chaîne.
+-->
+
 ---
 
 ## XIV. Séparer le programme de ses arguments
@@ -1291,6 +1402,13 @@ def compter_lignes(nom_fichier: str) -> str:
 - Un argument qui commence par un tiret est lu comme une option, sauf après `--`.
 - La liste ne dit rien de ce que l'argument désigne : c'est l'affaire du chemin.
 
+<!--
+Poser les deux versions côte à côte et faire entourer la seule différence qui compte : la liste et le shell désactivé.
+Demander pourquoi le commentaire est écrit alors qu'il répète la valeur par défaut.
+Faire trouver l'argument qui commence par un tiret, et ce que le double tiret change.
+Piège : filtrer les caractères dangereux au lieu de retirer le shell déplace le problème sans le fermer.
+-->
+
 ---
 
 ## XV. Un chemin, pas un nom
@@ -1310,6 +1428,13 @@ def lire_note(nom: str) -> str:
 - Un nom qui remonte l'arborescence sort du dossier prévu.
 - Un nom absolu remplace la base au lieu de s'y ajouter.
 - Le système de fichiers obéit : il ne connaît pas la notion de dossier prévu.
+
+<!--
+Faire construire trois noms dans le terminal, dont un qui remonte et un absolu, et faire lire le chemin obtenu.
+Demander ce que l'opérateur de jointure vérifie, et faire constater qu'il ne vérifie rien.
+Montrer que le système de fichiers obéit au chemin calculé, sans aucune notion de dossier prévu.
+Piège : comparer les chaînes avant résolution, alors qu'un préfixe textuel se contourne et qu'un lien symbolique ne se voit pas.
+-->
 
 ---
 
@@ -1341,6 +1466,13 @@ def lire_note(nom: str) -> str:
 - `resolve()` suit aussi le lien symbolique, **qu'une comparaison de chaînes ne voit pas**.
 - Un segment de chemin arrive déjà décodé : on ne compare pas ce que l'appelant a écrit.
 
+<!--
+Faire lire les deux résolutions et demander pourquoi la racine est résolue elle aussi.
+Faire constater que la comparaison porte sur des chemins absolus, donc sur ce que le système ouvrira réellement.
+Demander pourquoi le refus est un 404 : répondre qu'un 403 confirmerait l'existence du fichier.
+Piège : résoudre le chemin de l'appelant sans résoudre la racine, ce qui laisse un lien symbolique sortir du dossier.
+-->
+
 ---
 
 ## XVIII. Le contrat borne, la requête sépare
@@ -1360,6 +1492,13 @@ class FiltreSalle(BaseModel):
 - Il ferme deux portes : une longueur démesurée, une colonne de tri inventée.
 - Une valeur de quatre-vingts caractères est dans les bornes et referme une chaîne.
 - Le contrat a borné, il n'a pas séparé : c'est le rôle de la requête.
+
+<!--
+Faire nommer les deux portes que le contrat ferme avant même d'atteindre la requête.
+Demander ce que ce contrat ne protège pas, et laisser le groupe chercher une valeur de quatre-vingts caractères qui referme une chaîne.
+Faire dire à quelle couche appartient la séparation, puisque ici elle n'est pas faite.
+Piège : prendre une validation de forme pour un échappement, alors que le contrat borne et n'assemble rien.
+-->
 
 ---
 
@@ -1390,6 +1529,13 @@ def test_filtre_piege_ne_rend_aucune_salle(client, trois_salles):
 - Un test qu'on n'a jamais vu échouer ne mesure peut-être rien.
 - Il porte sur la valeur qui déborde, pas sur un caractère interdit.
 - Le nom dit la propriété, pas la technique employée.
+
+<!--
+Faire poser la valeur piège dans un terminal avant de la montrer dans le test, et faire constater ce que rend la version fautive.
+Insister sur l'assertion : elle compare la liste rendue, le statut valant 200 des deux côtés.
+Demander si le test a déjà été vu rouge, et faire dire ce qu'il mesure s'il ne l'a jamais été.
+Piège : sans le commentaire final, la charge referme la chaîne sur une comparaison qui est fausse ; les deux versions rendent alors zéro ligne et le test passe aussi sur le code vulnérable.
+-->
 
 ---
 
@@ -1455,6 +1601,13 @@ def creer_reservation(corps: ReservationCreate, session: SessionDep) -> Reservat
 - Les modèles, la session et les contrôles viennent du socle du parcours.
 - Chaque refus porte le code du contrat : **rien n'est levé sans enveloppe**.
 
+<!--
+Faire relire la route avec la consigne de chercher la faille, et laisser le silence s'installer.
+Faire l'inventaire de ce que chaque refus garantit, en écrivant au tableau à côté des codes métier.
+Demander ce qui n'est écrit nulle part dans cette fonction, et ne pas répondre : la diapositive suivante s'en charge.
+Piège : une route lisible et complète met en confiance ; le défaut de conception ne se trouve pas dans les lignes mais dans ce qui manque.
+-->
+
 ---
 
 ## III. Ce que chaque route garantit, ce qu'aucune ne dit
@@ -1496,6 +1649,13 @@ def annuler_reservation(reservation_id: int, session: SessionDep) -> None:
 - Combien un demandeur a annulé, donc qui use du service sans l'occuper.
 - Combien de fois une salle a été réservée puis libérée, donc ce qu'elle a servi.
 - Le défaut est aussi dans **ce qu'un choix antérieur rend impossible**.
+
+<!--
+Faire exécuter l'annulation devant le groupe, puis demander de retrouver la réservation supprimée.
+Faire constater qu'aucune ligne ne subsiste, donc que la question posée par le métier devient sans réponse.
+Demander ce que le code aurait dû garder pour que la trace survive, et faire nommer la différence entre supprimer et annuler.
+Piège : le défaut n'est pas dans cette fonction mais dans un choix de modèle antérieur ; corriger ici seul ne rend pas la trace.
+-->
 
 ---
 
@@ -1812,6 +1972,13 @@ def test_sixieme_reservation_active_refusee(client, cinq_actives):
 - Le second affirme statut, code et message : **un 409 nu trahirait le contrat**.
 - Les préparations, quatre et cinq réservations actives, sont des fixtures.
 
+<!--
+Faire nommer les deux côtés de la règle : celui qui doit encore passer, et celui qui doit tomber.
+Demander pourquoi le premier test compte autant que le second, et faire dire ce qu'un correctif trop large casserait.
+Faire relire les trois assertions du refus et demander ce qu'un statut nu laisserait au client.
+Piège : n'écrire que le cas de refus, puis découvrir en production que le seuil ferme aussi les réservations légitimes.
+-->
+
 ---
 
 ## XXXVII. La propriété que personne n'écrit
@@ -1848,6 +2015,13 @@ if compter_actives(session, corps.demandeur, horloge()) >= SEUIL_ACTIVES:
 
 - La seule subtilité est `fin > maintenant` : le mot « actives » traduit une fois.
 - Ces lignes ne sont pas la partie difficile : **c'était d'écrire l'exigence**.
+
+<!--
+Faire constater que la règle tient en cinq lignes et que la difficulté était ailleurs.
+Demander ce que traduit exactement le mot actives, et faire relire la condition sur la fin plutôt que sur un état stocké.
+Faire nommer le risque de recopier le seuil à trois endroits.
+Piège : compter toutes les lignes de la table fermerait le service aux habitués, et cela se voit un mois plus tard.
+-->
 
 ---
 
@@ -1981,6 +2155,13 @@ def connexion(identifiants: Identifiants, session: SessionDep) -> dict[str, str]
 
 `Refus` porte un statut, un code et un message, et un gestionnaire le rend en `{code, message}`.
 
+<!--
+Poser la route comme celle qu'on écrirait naturellement, et faire défendre chaque refus par le groupe.
+Demander combien de requêtes suffisent pour savoir quels courriels existent.
+Faire remarquer que le mot de passe est comparé à une chaîne, ce qui sera corrigé plus loin dans le chapitre.
+Piège : le code est lisible et suit le contrat du socle ; le défaut n'est pas dans sa forme mais dans ce que chaque réponse distincte apprend.
+-->
+
 ---
 
 ## VIII. La réponse uniforme
@@ -2005,6 +2186,13 @@ def connexion(identifiants: Identifiants, session: SessionDep) -> dict[str, str]
 ```
 
 Une seule fabrique de refus, employée trois fois : les trois textes ne peuvent plus diverger.
+
+<!--
+Faire comparer les deux versions ligne à ligne, et entourer les trois endroits qui ont perdu leur distinction.
+Demander ce que la fabrique garantit en plus d'éviter la recopie : les textes ne peuvent plus diverger.
+Faire poser la question qui vient tout de suite, celle de la durée de réponse, et l'annoncer pour la suite du chapitre.
+Piège : croire qu'un refus unique suffit, alors que le temps de traitement et le journal racontent encore l'histoire.
+-->
 
 ---
 
@@ -2045,6 +2233,13 @@ def verifier_compte(compte: Compte | None, mot_de_passe: str) -> bool:
 - La mesure reste bruitée par le réseau : elle demande des séries et une moyenne.
 - Le compteur ajoute un écart : **un compte bloqué répond sans hachage**.
 
+<!--
+Faire lire la fonction en partant du cas absent, le plus contre-intuitif : on hache pour ne rien vérifier.
+Demander pourquoi l'empreinte factice existe et ce qu'elle coûte à chaque appel.
+Faire constater que la mesure depuis l'extérieur est bruitée, et qu'elle demande des séries et une moyenne.
+Piège : régénérer l'empreinte factice à chaque appel rend le cas absent plus lent que le cas présent, et retourne le signal.
+-->
+
 ---
 
 ## XII. L’inscription pose la même question
@@ -2072,6 +2267,13 @@ class Compte(SQLModel, table=True):
 - On n’en garde qu’une empreinte dont on ne revient pas.
 - Le modèle de départ la range dans une colonne de texte et la compare à l’identique.
 - La fuite n’est pas une faille d’accès : **elle est instantanée** le jour où la base sort.
+
+<!--
+Montrer le modèle de départ sans commentaire, et demander ce qui se passe le jour où la base sort.
+Faire dire ce qu'une colonne de texte garde exactement, et pourquoi la comparaison à l'identique est le signe du défaut.
+Faire nommer la différence entre une faille d'accès et une faille de stockage.
+Piège : la faille est instantanée et sans trace d'usage ; personne ne la voit tant que la base reste dedans.
+-->
 
 ---
 
@@ -2135,6 +2337,13 @@ def verifier(mot_de_passe: str, empreinte: str) -> bool:
 - bcrypt n’emploie que 72 octets : le comportement de la version retenue se teste.
 - `checkpw` compare en temps constant, ce qu’une égalité de chaînes ne garantit pas.
 
+<!--
+Faire lire les deux fonctions et demander ce que la bibliothèque fait à la place de l'auteur.
+Faire chercher où est le sel, puisqu'il n'apparaît nulle part dans le code.
+Insister sur la comparaison en temps constant, puis poser la question des 72 octets.
+Piège : recopier le coût trouvé ailleurs au lieu de le régler sur sa machine, et croire qu'un coût élevé compense un mot de passe faible.
+-->
+
 ---
 
 ## XVIII. Migrer à la connexion
@@ -2156,6 +2365,13 @@ def verifier_et_migrer(compte: Compte, mot_de_passe: str, session: SessionDep) -
 
 - On **ne calcule pas** l’empreinte d’une valeur qu’on n’a jamais reçue.
 - Pour un compte sans mot de passe connu, la réinitialisation est la seule sortie.
+
+<!--
+Poser le problème avant le code : une base qui contient déjà des mots de passe en clair.
+Faire lire les trois branches et demander dans quel cas l'empreinte est écrite.
+Demander ce qu'on fait d'un compte dont le mot de passe n'est pas connu, et faire dire que la réinitialisation est la seule sortie.
+Piège : hacher à la première lecture un mot de passe qu'on n'a jamais reçu verrouille le compte pour de bon.
+-->
 
 ---
 
@@ -2208,6 +2424,13 @@ def compter(cle: tuple[str, str], maintenant: float | None = None) -> int:
 - Il n’expire pas les clés inutilisées : une fuite de mémoire lente.
 
 Un cache partagé ou une table dédiée est la suite logique : cela se dit au commanditaire, cela ne s’improvise pas le dernier jour.
+
+<!--
+Faire lire le dictionnaire global et demander où il vit : dans le processus, nulle part ailleurs.
+Demander ce qui arrive au plafond après un déploiement, puis avec quatre instances derrière un répartiteur.
+Faire nommer les trois défauts écrits sous le code, et demander lequel se corrige sans changer d'architecture.
+Piège : le compteur semble fonctionner en démonstration parce qu'il n'y a qu'un processus ; la production le multiplie en silence.
+-->
 
 ---
 
@@ -2275,6 +2498,13 @@ charge = jwt.decode(
 
 La clé se lit dans l’environnement, jamais dans le dépôt : ici HMAC, sans fournisseur d’identité.
 
+<!--
+Faire comparer l'appel à celui de la diapositive précédente, et entourer les arguments ajoutés.
+Demander ce que le champ obligatoire change pour un jeton qui n'a pas de date d'expiration.
+Faire lire la citation à voix haute et demander ce qu'elle interdit de ranger dans un jeton.
+Piège : exiger la présence de la date ne vérifie pas qu'elle est passée ; c'est le décodage qui refuse un jeton expiré, et il faut le savoir avant de conclure.
+-->
+
 ---
 
 ## XXVII. Expiration, révocation, renouvellement
@@ -2294,6 +2524,13 @@ if compte is None or charge["ver"] != compte.version:
 - Le jeton de rafraîchissement est le vrai secret : longue durée, révocable, rangé.
 
 Ce contrôle coûte une lecture par appel : soit on relit l’état, soit on accepte que la révocation prenne effet à l’expiration.
+
+<!--
+Faire lire les deux lignes de contrôle qui suivent le décodage, et demander ce qu'elles coûtent par appel.
+Poser le compromis : relire l'état à chaque requête, ou accepter que la révocation attende l'expiration.
+Faire nommer ce qui doit être rangé et ce qui doit rester hors du jeton.
+Piège : un jeton signé n'est pas un jeton révocable ; sans entier de version, il reste valide jusqu'à sa date.
+-->
 
 ---
 
@@ -2367,6 +2604,13 @@ app = creer_app(reglages_du_processus)
 
 - `creer_app` rend l'application paramétrable, donc testable : la section V s'en sert.
 
+<!--
+Faire remarquer que l'application est construite par une fonction et non au niveau du module : c'est ce qui la rend testable.
+Demander ce qu'une valeur absente produit concrètement, et faire vérifier l'adresse pour constater le 404.
+Faire nommer le lieu du réglage, hors du code, et pourquoi il doit y être.
+Piège : fermer la documentation sans jamais le tester, alors qu'une variable oubliée rouvre les trois adresses au démarrage suivant.
+-->
+
 ---
 
 ## IV. Désarmer CORS élargit la surface
@@ -2398,6 +2642,13 @@ app.add_middleware(
 - CORS : le navigateur demande au serveur quels sites peuvent lire ses réponses.
 - L'étoile dit que tout site les lit : **la surface n'est plus le contrat**.
 
+<!--
+Poser les deux politiques côte à côte et faire entourer les trois étoiles de la première.
+Demander qui applique la politique, du navigateur ou du serveur, et faire dire ce que CORS protège réellement.
+Faire décrire ce qu'un site tiers peut lire avec l'étoile, puis ce qui reste possible sans elle.
+Piège : croire que CORS protège l'API des appels qui ne viennent pas d'un navigateur, alors qu'il ne règle que la lecture d'une réponse par une page d'un autre site.
+-->
+
 ---
 
 ## V. Deux en-têtes qui ne coûtent rien
@@ -2416,6 +2667,13 @@ async def entetes_de_securite(requete: Request, suite) -> Response:
 ```
 
 - Sans `Cache-Control`, une réservation annulée **survit dans le cache** du navigateur.
+
+<!--
+Faire exécuter deux requêtes, avant et après le middleware, et faire lire les en-têtes dans la réponse.
+Demander ce que le cache interdit empêche exactement, et faire raconter le cas de la réservation annulée qui revient à l'écran.
+Faire dire pourquoi ces deux en-têtes et pas une liste de dix.
+Piège : les croire posés sur les seules réponses de succès, alors que le middleware les pose sur toutes, refus compris.
+-->
 
 ---
 
@@ -2471,6 +2729,13 @@ starlette==0.41.3
 - Deux postes installés à trois semaines d'intervalle ne posent pas les mêmes versions.
 - Un changement de version au verrou est une ligne, relue en demande de fusion.
 <div class="glossaire"><strong>pytest</strong> : outil de test Python : il découvre les fichiers test_*.py et exécute leurs fonctions.</div>
+
+<!--
+Faire lire les deux fichiers sans les comparer tout de suite, puis demander ce qui manque au premier.
+Faire nommer ce que produit une borne ouverte sur un poste installé trois semaines plus tard, et ce que le second fichier garantit.
+Faire remarquer le commentaire qui distingue la dépendance choisie de la dépendance subie.
+Piège : prendre le verrou pour une garantie de sûreté ; il fige l'arbre, il ne dit rien de la vulnérabilité des versions figées.
+-->
 
 ---
 
@@ -2638,6 +2903,13 @@ def test_documentation_absente_hors_demonstration():
 ```
 
 - Il ne vérifie pas qu'une adresse répond : **il vérifie qu'elle ne répond plus**.
+
+<!--
+Faire lire le nom du test avant son contenu, et demander ce qu'il affirme.
+Montrer que l'application est construite pour un jeu de réglages de production, ce qui rend l'absence vérifiable.
+Demander ce que ce test protégerait le jour où quelqu'un remet l'adresse de documentation en dur.
+Piège : écrire un test qui vérifie que l'adresse répond, ce qui est l'inverse de la propriété voulue et passera dans les deux configurations.
+-->
 
 ---
 
@@ -2939,6 +3211,13 @@ for bloc in (bloc_a, bloc_b, bloc_a):
 
 - Le premier et le troisième bloc donnent la même sortie : le motif se lit.
 
+<!--
+Faire exécuter l'extrait devant le groupe et faire lire les trois sorties à voix haute.
+Faire constater que la première et la troisième sont identiques, et demander ce que cela apprend à un observateur qui ne connaît pas la clé.
+Insister : le chiffrement est correct, c'est la façon de l'enchaîner qui ne l'est pas.
+Piège : conclure qu'AES est en cause, alors que c'est le mode d'opération qui laisse le motif apparaître.
+-->
+
 ---
 
 ## XIX. Chiffrer sans authentifier laisse l'écriture ouverte
@@ -2979,6 +3258,13 @@ cle = AESGCM.generate_key(bit_length=256)
 nonce = os.urandom(12)
 chiffre = AESGCM(cle).encrypt(nonce, b'{"salle": "A101"}', None)
 ```
+
+<!--
+Faire lire le code en dernier, après les puces : la leçon est dans la ligne qui tire la valeur unique à chaque message.
+Demander ce qui se passe si cette valeur devient une constante du module, et faire décrire l'attaque en deux messages.
+Faire nommer où l'unicité doit vivre : dans le tirage, pas dans le rangement.
+Piège : croire que passer à un mode authentifié corrige tout, alors qu'une valeur réutilisée rend la clé reconstructible.
+-->
 
 ---
 
@@ -3097,6 +3383,17 @@ def lister_par_salle(
     return session.exec(requete).all()
 ```
 
+<!--
+Construire la route devant le groupe, dans l'IDE, sans recopier la diapositive : le formateur tape la signature, l'apprenant voit l'ordre des paramètres.
+Faire ouvrir la page de documentation après le premier appel, et y faire lire les bornes que le cadre affiche de lui-même.
+Demander ce qui se passerait si le plafond était écrit dans le corps de la fonction plutôt que dans l'annotation.
+Piège : la borne porte sur le paramètre reçu, pas sur la valeur par défaut, qui ne refuse rien.
+-->
+
+---
+
+## La même route, ligne par ligne
+
 - La valeur par défaut ne refuse rien : **seul le maximum est un contrôle**.
 - La borne `le=LIMITE_MAX` est vérifiée avant l'entrée dans la fonction.
 - `limit=500` n'atteint donc jamais la requête SQL.
@@ -3136,6 +3433,13 @@ def lister_par_salle(
 - Sur une date de début, deux réservations partagent la même valeur.
 - L'ordre porte alors sur le couple de la date et de l'identifiant.
 
+<!--
+Comparer cette route à celle du décalage, et faire entourer la seule ligne qui a changé, la condition sur l'identifiant.
+Demander pourquoi la clé d'ordre doit être unique, et faire trouver le cas où une date de début ne suffit pas.
+Faire proposer l'ordre de secours, le couple de la date et de l'identifiant.
+Piège : garder un curseur sur une colonne non unique saute ou répète des lignes sans qu'aucun test ne le voie.
+-->
+
 ---
 
 ## VIII. Deux refus, deux auteurs
@@ -3173,6 +3477,13 @@ def verifier_debit(client: str) -> None:
 
 - La dépendance s'accroche à la seule route visée : `Depends(verifier_debit)`.
 - Le refus remonte par le gestionnaire d'exception, qui garde une seule enveloppe.
+
+<!--
+Faire lire le dictionnaire et la fenêtre fixe, puis demander ce qui se passe à la seconde qui suit la remise à zéro.
+Faire décrire le pic de requêtes possible à cheval sur deux fenêtres.
+Demander où le refus devient une réponse, et faire constater que la route n'en sait rien.
+Piège : la fenêtre fixe autorise deux fois le plafond en peu de temps, et le compteur en mémoire meurt au redéploiement.
+-->
 
 ---
 
@@ -3428,6 +3739,13 @@ async def erreur_interne_handler(request: Request, exc: Exception) -> JSONRespon
 
 - La réponse au client ne change plus, **la ligne de journal porte tout**.
 
+<!--
+Faire lire le décorateur et demander ce qu'il attrape, puis ce qu'il n'attrape pas.
+Insister sur la trace transmise au journal, et sur le fait qu'elle ne part jamais dans la réponse.
+Demander d'où vient l'identifiant de requête et ce qui se passe s'il est absent.
+Piège : un gestionnaire qui avale l'exception sans la journaliser rend l'incident invisible alors que la réponse est propre.
+-->
+
 ---
 
 ## VII. Ce que le client reçoit, ce que le serveur garde
@@ -3472,6 +3790,13 @@ MOTIFS = (
 - Jeu fermé : horodatage, niveau, evenement, request_id, acteur, route, motif.
 - Un motif inventé le jour de l'incident **ne se compte pas, donc ne déclenche rien**.
 
+<!--
+Faire lire la liste des motifs et demander combien de temps elle tiendra.
+Faire nommer ce qui se passe le jour où quelqu'un écrit un motif de sa façon, et pourquoi un comptage ne le verra pas.
+Demander qui décide de la liste, et à quel moment elle se révise.
+Piège : une liste ouverte laisse passer un motif inventé qui ne sera jamais alerté, ce qui donne une journalisation complète et aveugle.
+-->
+
 ---
 
 ## X. La fonction qui écrit l'événement
@@ -3497,6 +3822,13 @@ def evenement_securite(
 
 Le motif hors liste lève avant d'écrire : **une entrée refusée ne laisse pas de trace trompeuse**.
 
+<!--
+Faire suivre un appel de bout en bout, depuis la route jusqu'à la ligne écrite.
+Demander pourquoi la vérification du motif précède l'écriture, et ce qu'une entrée trompeuse coûterait à l'analyse.
+Faire remarquer les paramètres nommés obligatoires après l'étoile, qui empêchent un appel par position.
+Piège : attraper l'erreur de motif dans un bloc large transforme une faute de code en incident silencieux.
+-->
+
 ---
 
 ## XI. Un refus d'authentification
@@ -3514,6 +3846,13 @@ Le motif hors liste lève avant d'écrire : **une entrée refusée ne laisse pas
 ```
 
 - L'acteur est `anonyme` : la ligne **dit qu'un compte a été visé, pas lequel**.
+
+<!--
+Faire lire la ligne et demander qui est l'acteur, puis ce que la ligne apprend malgré tout.
+Faire constater que le compte visé n'apparaît nulle part, et demander où cette information existe encore.
+Annoncer la comparaison avec la ligne de la diapositive suivante.
+Piège : ajouter le courriel essayé pour faciliter l'enquête constitue un fichier des tentatives sur des comptes réels.
+-->
 
 ---
 
@@ -3533,6 +3872,13 @@ Le motif hors liste lève avant d'écrire : **une entrée refusée ne laisse pas
 
 - Ici l'appelant est authentifié : la ligne dit qui a demandé l'objet d'un autre.
 - Ni l'une ni l'autre ne dit ce qui a été essayé.
+
+<!--
+Poser les deux lignes côte à côte et faire entourer la seule différence qui compte : l'acteur.
+Demander à quoi sert de distinguer les deux événements pour l'alerte.
+Faire dire ce que ni l'une ni l'autre ne contient, et pourquoi c'est voulu.
+Piège : fusionner les deux événements empêche de compter séparément les tentatives d'authentification et les atteintes à la propriété.
+-->
 
 ---
 
@@ -3586,6 +3932,13 @@ def reservations_de_la_salle(salle_id: int, session: SessionDep):
 ```
 
 - L'intention est défendable : **ne jamais rendre une erreur brute au client**.
+
+<!--
+Faire lire la fonction et demander ce qu'elle attrape exactement, puis ce qui reste à la trace.
+Faire constater que l'intention est bonne et que le résultat est pire que l'absence de traitement.
+Demander quel statut le client reçoit, et ce qu'un analyseur en fait.
+Piège : croire qu'attraper tout protège la route, alors que cela affirme qu'elle n'a pas de panne imprévue et jette la seule trace disponible.
+-->
 
 ---
 
@@ -3641,6 +3994,13 @@ X-Request-ID: b04d5e
 
 - Le second corps ne perd rien d'utile : le client peut seulement signaler.
 - Le premier donne un vocabulaire : l'appel suivant nomme routes, tables, versions.
+
+<!--
+Faire comparer les deux réponses ligne à ligne, et demander laquelle laisse le client signaler l'incident.
+Faire l'inventaire de ce que la première nomme, et pourquoi c'est une invitation.
+Demander ce qui, côté serveur, porte la même information et lui survit.
+Piège : masquer la trace dans la réponse ne la supprime pas, elle doit être écrite au journal avec son identifiant de requête.
+-->
 
 ---
 
